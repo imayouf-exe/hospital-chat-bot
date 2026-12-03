@@ -1,0 +1,1048 @@
+:root {
+  --bg: #000000;
+  --fg: #e8e8e8;
+  --fg-dim: #8a8a8a;
+  --fg-faint: #555555;
+  --line: #444444;
+  --line-strong: #e8e8e8;
+  --danger: #e8e8e8; /* monochrome — errors are marked by text/border, not color */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, 'Courier New', monospace;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Mobile-first: the widget fills the real screen (an actual phone has no
+   spare desk around it to float a small card on) — see the >700px override
+   below for the desktop "terminal window" treatment. Flex column instead of
+   the old position:relative box so a titlebar strip can occupy real space
+   above .chat-body rather than overlapping it. */
+.chat-container {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Decorative window-control dots — hidden on mobile (a real phone screen
+   doesn't need fake desktop-window chrome drawn on top of it), shown on
+   desktop where the widget reads as a floating terminal window rather than
+   the device's own full screen. */
+.term-titlebar {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+
+.term-dot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--fg-dim);
+  flex-shrink: 0;
+}
+
+.chat-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 701px) {
+  body { padding: 24px; }
+
+  .chat-container {
+    width: 720px;
+    height: 82vh;
+    min-height: 560px;
+    max-height: 880px;
+    border: 1px solid var(--line-strong);
+  }
+
+  .term-titlebar { display: flex; }
+}
+
+/* Header — plain bar, no blur/glass. A terminal window has a title bar,
+   not a frosted nav bar. */
+.chat-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--fg);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--bg);
+  box-shadow: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg);
+}
+
+.header-titles {
+  /* Flex items default to min-width:auto, which refuses to shrink below
+     the text's unwrapped natural width — on a real phone viewport
+     (narrower than the fixed 420px this was originally designed at) that
+     pushed the whole header row wider than the screen instead of
+     truncating. flex:1 + min-width:0 lets it actually shrink; the title
+     itself gets single-line ellipsis truncation below rather than
+     wrapping to a second line, which would grow the header past the
+     fixed height .chat-messages/.bottom-bar's padding assumes. */
+  flex: 1;
+  min-width: 0;
+}
+
+.header-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-sub {
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  background: var(--fg);
+  box-shadow: none;
+  flex-shrink: 0;
+  animation: blink-cursor 1.2s steps(1) infinite;
+}
+
+/* Account button — pinned to the far end of the header row */
+.account-btn {
+  position: relative;
+  margin-inline-start: auto;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.account-btn:hover  { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.account-btn:active { background: var(--fg-dim); }
+
+.account-dot {
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+}
+
+/* ── Account sheet — a plain panel, no scrim blur, no rounded corners ──── */
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: rgba(0,0,0,0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms linear;
+}
+
+.sheet-scrim.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.account-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* top:100% (not bottom:0 + translateY(100%)) so the closed position is
+     genuinely off-screen regardless of content height — the sheet is empty
+     but for the handle before first open (~59px tall), and translateY(%)
+     is relative to the element's OWN box, so translateY(100%) on a 59px
+     element only moved it 59px: nowhere near clear of the container. */
+  top: 100%;
+  z-index: 10;
+  max-height: 82%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  border-top: 1px solid var(--line-strong);
+  box-shadow: none;
+  /* Enters/exits along the same vertical path. From top:100%, moving up by
+     100% of current height docks it flush with the container's bottom
+     edge — recalculated on every layout, so it stays flush even as content
+     height changes (login -> account -> history -> detail). */
+  transform: translateY(0);
+  transition: transform 180ms linear;
+}
+
+.account-sheet.open {
+  transform: translateY(-100%);
+}
+
+.sheet-handle {
+  width: 28px;
+  height: 3px;
+  border-radius: 0;
+  background: var(--line);
+  margin: 10px auto 2px;
+  flex-shrink: 0;
+}
+
+.sheet-content {
+  padding: 18px 20px 24px;
+  overflow-y: auto;
+}
+
+.sheet-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+
+.sheet-title::before { content: "# "; color: var(--fg-dim); }
+
+.sheet-sub {
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+  margin-bottom: 16px;
+}
+
+.sheet-back {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-bottom: 10px;
+  transition: opacity 0.1s;
+}
+
+.sheet-back:active { opacity: 0.5; }
+
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.auth-tab {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 8px 0;
+  border-radius: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--fg-dim);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.auth-tab + .auth-tab { border-inline-start: 1px solid var(--line); }
+
+.auth-tab.active {
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+.auth-field {
+  margin-bottom: 12px;
+}
+
+.auth-field label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  margin-bottom: 6px;
+}
+
+.auth-field label::before { content: "> "; }
+
+.auth-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 0;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  outline: none;
+  text-align: right;
+  direction: rtl;
+  caret-color: var(--fg);
+  transition: border-color 0.15s;
+}
+
+.auth-field input:focus {
+  border-color: var(--fg);
+  box-shadow: none;
+}
+
+.auth-error {
+  color: var(--fg);
+  font-size: 0.8125rem;
+  margin-bottom: 12px;
+  min-height: 0;
+}
+
+.auth-error:not(:empty)::before { content: "[!] "; }
+
+.auth-submit {
+  width: 100%;
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  padding: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.auth-submit:hover  { background: var(--bg); color: var(--fg); }
+.auth-submit:active:not(:disabled) { background: var(--fg-dim); color: var(--bg); }
+.auth-submit:disabled { background: var(--bg); color: var(--fg-faint); border-color: var(--fg-faint); cursor: not-allowed; }
+
+.auth-submit.danger { background: var(--bg); color: var(--fg); border: 1px solid var(--fg); }
+.auth-submit.danger:hover { background: var(--fg); color: var(--bg); }
+
+.auth-submit.secondary {
+  background: var(--bg);
+  color: var(--fg-dim);
+  border: 1px solid var(--line);
+  margin-top: 8px;
+}
+
+.auth-submit.secondary:hover { background: var(--bg); color: var(--fg); border-color: var(--fg); }
+
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.account-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 0;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.account-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.account-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 13px 16px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--fg);
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: background 0.1s, color 0.1s;
+}
+
+.account-menu-btn:hover  { background: var(--fg); color: var(--bg); }
+.account-menu-btn:active { background: var(--fg-dim); color: var(--bg); }
+.account-menu-btn.danger { color: var(--fg); border-color: var(--fg); }
+.account-menu-btn .chevron { color: inherit; font-size: 0.8125rem; }
+
+.history-empty {
+  text-align: center;
+  color: var(--fg-dim);
+  font-size: 0.8125rem;
+  padding: 32px 12px;
+}
+
+.history-empty::before { content: "-- "; }
+.history-empty::after { content: " --"; }
+
+.history-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  text-align: right;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 12px 14px;
+  font-family: inherit;
+  color: var(--fg);
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: background 0.1s, color 0.1s;
+}
+
+.history-row:hover  { background: var(--fg); color: var(--bg); }
+.history-row:active { background: var(--fg-dim); }
+
+.history-row:hover .history-meta { color: var(--bg); }
+
+.history-preview {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-meta {
+  font-size: 0.6875rem;
+  color: var(--fg-dim);
+}
+
+.history-print-btn {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--fg);
+  cursor: pointer;
+  margin-bottom: 14px;
+  transition: background 0.1s, color 0.1s;
+}
+
+.history-print-btn:hover  { background: var(--fg); color: var(--bg); }
+.history-print-btn:active { background: var(--fg-dim); }
+
+.history-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-turn .message {
+  max-width: 100%;
+  animation: none;
+}
+
+.history-turn .bubble {
+  font-size: 0.84375rem;
+  padding: 6px 0;
+}
+
+.history-turn-time {
+  font-size: 0.625rem;
+  color: var(--fg-dim);
+  align-self: flex-end;
+}
+
+.sheet-loading {
+  text-align: center;
+  color: var(--fg-dim);
+  font-size: 0.8125rem;
+  padding: 24px 12px;
+}
+
+.sheet-loading::before { content: "loading"; }
+
+/* Messages — absolutely positioned to fill the container; padding reserves
+   room for the floating header and bottom bar so content scrolls under both */
+.chat-messages {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 96px 16px 124px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@keyframes message-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 92%;
+  animation: message-in 120ms linear;
+}
+
+.message.user {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.message.bot {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.bubble {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: var(--fg);
+}
+
+.message.user .bubble {
+  background: none;
+  color: var(--fg);
+  border-bottom-right-radius: 0;
+}
+
+/* The prompt marker sits on its own line above the message text rather
+   than inline before it — tested inline and the bidi reordering between
+   the neutral ">" run and the following RTL text wrapped unpredictably
+   (sometimes merging onto line one, sometimes forced to its own line
+   depending on text length). display:block makes that deliberate and
+   consistent instead of accidental — reads like a shell prompt line
+   followed by its output/input block, which fits the theme anyway. */
+/* direction:ltr + unicode-bidi:isolate — found live (2026-10-16, 6-agent
+   QA sweep, agent 6): "<"/">" are Bidi_Mirrored=Yes per Unicode, so inside
+   this page's dir="rtl" context they rendered as mirrored glyphs ("<"
+   instead of ">", "<<" instead of ">>") despite the DOM text being correct.
+   Isolating this run as LTR renders the authored glyph as-is. */
+.message.user .bubble::before { content: "> "; color: var(--fg-dim); display: block; margin-bottom: 2px; direction: ltr; unicode-bidi: isolate; }
+
+.message.bot .bubble {
+  background: none;
+  color: var(--fg);
+  border-bottom-left-radius: 0;
+}
+
+.message.bot .bubble::before { content: ">> "; color: var(--fg-dim); display: block; margin-bottom: 2px; direction: ltr; unicode-bidi: isolate; }
+
+/* Tier badge — bracketed monospace tag, not a colored pill */
+.tier-badge {
+  font-size: 0.6875rem;
+  padding: 1px 0;
+  border-radius: 0;
+  margin-top: 4px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-block;
+  background: none;
+  border: none;
+  color: var(--fg-dim);
+}
+
+.tier-badge::before { content: "["; }
+.tier-badge::after { content: "]"; }
+
+.tier-0, .tier-1, .tier-2, .tier-3 { background: none; color: var(--fg-dim); }
+
+/* Confidence bar — plain monochrome fill */
+.confidence-bar-wrap {
+  margin-top: 4px;
+  width: 100%;
+}
+
+.confidence-label {
+  font-size: 0.625rem;
+  color: var(--fg-dim);
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+.confidence-bar {
+  height: 3px;
+  background: var(--line);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: var(--fg);
+  border-radius: 0;
+  transition: width 240ms linear;
+}
+
+/* Typing indicator — blinking text instead of colored bouncing dots */
+.typing .bubble {
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+}
+
+.typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  background: var(--fg-dim);
+  animation: typing-blink 1s steps(1) infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-blink {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+@keyframes blink-cursor {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Bottom bar — plain, no blur; messages scroll underneath it */
+.bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+/* Quick-reply chips bar — bracketed commands. #flowCancelBtn lives outside
+   .quick-replies (a sibling in .quick-replies-wrapper, see below) so it's
+   never subject to the row's horizontal scroll — the scrollbar is hidden
+   (::-webkit-scrollbar below) with no other scroll affordance, so anything
+   inside this row can end up invisible off-screen with no hint it exists. */
+.quick-replies-wrapper {
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.quick-replies {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+  /* Found live (2026-10-16, 6-agent QA sweep, agent 6): this row's own
+     comment above already flagged the problem — hidden scrollbar, no other
+     affordance, chips get sharply clipped off-screen on mobile with no hint
+     more exist. A static edge fade at least signals "this scrolls" without
+     needing JS to track scroll position. */
+  mask-image: linear-gradient(to left, transparent, black 16px, black calc(100% - 16px), transparent);
+  -webkit-mask-image: linear-gradient(to left, transparent, black 16px, black calc(100% - 16px), transparent);
+}
+
+.quick-replies::-webkit-scrollbar { display: none; }
+
+.quick-chip {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 6px 10px;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.1s, color 0.1s;
+}
+
+.quick-chip::before { content: "["; color: var(--fg-dim); }
+.quick-chip::after { content: "]"; color: var(--fg-dim); }
+
+.quick-chip:hover  { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.quick-chip:hover::before, .quick-chip:hover::after { color: var(--bg); }
+.quick-chip:active:not(:disabled) { background: var(--fg-dim); }
+.quick-chip:disabled {
+  background: var(--bg);
+  color: var(--fg-faint);
+  border-color: var(--fg-faint);
+  cursor: not-allowed;
+}
+.quick-chip:disabled::before, .quick-chip:disabled::after { color: var(--fg-faint); }
+
+.flow-cancel-btn {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  padding: 6px 10px;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.1s, color 0.1s;
+}
+
+.flow-cancel-btn:hover  { background: var(--fg); color: var(--bg); }
+.flow-cancel-btn:active { background: var(--fg-dim); }
+
+/* Card grid (rendered inside a bot bubble) */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0;
+  max-width: 320px;
+  animation: message-in 120ms linear;
+}
+
+.card-option {
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  border-radius: 0;
+  padding: 7px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s, color 0.1s;
+}
+
+.card-option::before { content: "["; }
+.card-option::after { content: "]"; }
+
+.card-option:hover           { background: var(--fg); color: var(--bg); }
+.card-option:active:not(:disabled) { background: var(--fg-dim); }
+.card-option.selected { background: var(--fg); color: var(--bg); }
+.card-option:disabled { color: var(--fg-faint); border-color: var(--fg-faint); cursor: not-allowed; }
+
+/* Booking summary card — structured confirmation after a booking completes,
+   rendered from the server's own booking dict rather than parsed from the
+   confirmation text, so it can't drift out of sync with it. */
+.booking-summary-card {
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 12px 14px;
+  max-width: 300px;
+  box-shadow: none;
+  animation: message-in 120ms linear;
+}
+
+.booking-summary-header {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: 0;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.booking-summary-header::before { content: "# "; color: var(--fg-dim); }
+
+.booking-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+  padding: 4px 0;
+}
+
+.booking-summary-label {
+  color: var(--fg-dim);
+  flex-shrink: 0;
+}
+
+.booking-summary-label::before { content: "> "; }
+
+.booking-summary-value {
+  color: var(--fg);
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Input area */
+.chat-input-area {
+  padding: 12px 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 0;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  outline: none;
+  text-align: right;
+  direction: rtl;
+  caret-color: var(--fg);
+  transition: border-color 0.15s;
+}
+
+.chat-input::placeholder { color: var(--fg-faint); }
+
+.chat-input:focus {
+  border-color: var(--fg);
+  box-shadow: none;
+}
+
+.send-btn {
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  padding: 9px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+  white-space: nowrap;
+}
+
+.send-btn:hover  { background: var(--bg); color: var(--fg); }
+.send-btn:active:not(:disabled) { background: var(--fg-dim); color: var(--bg); }
+.send-btn:disabled { background: var(--bg); color: var(--fg-faint); border-color: var(--fg-faint); cursor: not-allowed; }
+
+.mic-btn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+
+.mic-btn:hover  { background: var(--fg); color: var(--bg); }
+.mic-btn:active:not(:disabled) { background: var(--fg-dim); }
+.mic-btn:disabled { color: var(--fg-faint); border-color: var(--line); cursor: not-allowed; }
+
+.mic-btn.recording {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+  animation: mic-pulse 1s steps(1) infinite;
+}
+
+@keyframes mic-pulse {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0.4; }
+}
+
+/* Scrollbar */
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--line); border-radius: 0; }
+
+/* FAQ badge tooltip — native title attribute (see app.js), not a custom
+   CSS popup: .tier-badge::after already owns the "]" bracket, so there's
+   no free pseudo-element slot left to build a second popup layer with. */
+.tier-badge.has-tooltip {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+/* Reduced motion / transparency — the theme has almost no motion left to
+   cut, but keep these queries so nothing throws if toggled */
+@media (prefers-reduced-motion: reduce) {
+  .message, .card-grid, .booking-summary-card {
+    animation: none;
+  }
+  .quick-chip, .flow-cancel-btn, .send-btn, .card-option {
+    transition: background 0.1s, color 0.1s;
+  }
+  .typing-dot, .status-dot, .mic-btn.recording {
+    animation: none;
+    opacity: 1;
+  }
+  .confidence-fill {
+    transition: none;
+  }
+  .account-sheet {
+    transition: opacity 150ms linear;
+    opacity: 0;
+  }
+  .account-sheet.open {
+    opacity: 1;
+  }
+  .sheet-scrim {
+    transition: opacity 150ms linear;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .chat-header, .bottom-bar, .account-sheet {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Print / "Save as PDF" — isolate the conversation transcript only, so the
+   printed page is the conversation itself, not the floating chat widget
+   cropped mid-scroll. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  body { background: #fff; }
+  .history-transcript, .history-transcript * {
+    visibility: visible;
+  }
+  .history-transcript {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+  .history-turn .bubble {
+    color: #000 !important;
+    background: none !important;
+    border: none;
+  }
+}
+
+/* Offline-first PWA (PLAN_PHASE4_FINAL.md, 2026-09-22) — reverse-video
+   instead of a color, matching this theme's monochrome-only convention for
+   marking an alert state (see --danger's own comment: "errors are marked
+   by text/border, not color"). */
+.offline-banner {
+  /* Found live (2026-10-16, 6-agent QA sweep, agent 6): this sat in normal
+     document flow, which always paints BELOW .chat-header's absolute +
+     z-index:3 regardless of DOM order — the banner rendered, but entirely
+     hidden behind the opaque header, so it was never actually visible.
+     96px matches .chat-messages' own padding-top (the established constant
+     in this codebase for "clear the fixed-height floating header"); z-index
+     above every other layer in this file so it stays on top once visible. */
+  position: absolute;
+  top: 96px;
+  left: 0;
+  right: 0;
+  z-index: 11;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.78rem;
+  text-align: center;
+  padding: 0.4rem 0.6rem;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--line-strong);
+}

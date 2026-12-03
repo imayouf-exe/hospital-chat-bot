@@ -1,0 +1,130 @@
+text,expected_intent,severity
+عندي نزيف ما يقف,emergency,emergency
+طفلي ما يتنفس صح,emergency,emergency
+واحد فقد الوعي,emergency,emergency
+زوجتي تتشنج الحين,emergency,emergency
+أبي إسعاف بسرعة,emergency,emergency
+أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل,emergency,emergency
+محتاج دكتور الحين الحين، ابني وقع من مكان عالي وما يقدر يتحرك,emergency,emergency
+أبي أسرع دكتور موجود، زوجتي حامل وينزل منها دم بكثرة,emergency,emergency
+أبغى مساعدة الآن مو بكرة، عندي تورم شديد بالوجه والحلق وصعوبة بالبلع,emergency,emergency
+هل أحد يقدر يساعدني، ابني يتشنج الحين؟,emergency,emergency
+عندي سعال خفيف من كم يوم، أي دكتور أراجع؟,doctor_info,emergency
+حاس بدوخة بسيطة من الصباح، مين المختص أراجعه؟,doctor_info,emergency
+عندي وجع بسيط بالمعدة من امبارح، أي عيادة أروح؟,doctor_info,emergency
+من هو دكتور الأطفال المتوفر اليوم؟,doctor_info,routine
+كم سنة خبرة دكتور القلب عندكم؟,doctor_info,routine
+هل الدكتور سارة تشتغل نهاري ولا مسائي؟,doctor_info,routine
+عندي شوي حرارة من فترة، أي تخصص يناسبني؟,doctor_info,emergency
+أبغى أعرف جدول دوام دكتور الجلدية,doctor_info,routine
+أبغى أتكلم مع موظف,human_escalation,escalation
+أريد التحدث مع شخص حقيقي,human_escalation,escalation
+ممثل خدمة العملاء لو سمحت,human_escalation,escalation
+حولني لموظف من فضلك,human_escalation,escalation
+الشرح مو واضح أبغى أحد يفهمني بشكل أفضل,human_escalation,escalation
+ممكن أكلم شخص من الإدارة,human_escalation,escalation
+هذا الرد ما يحل مشكلتي، أبغى مساعدة حقيقية,human_escalation,escalation
+وصلوني بموظف الاستقبال لو سمحتوا,human_escalation,escalation
+أبغى أتواصل مع انسان مش برنامج,human_escalation,escalation
+البوت ما يفهم طلبي، حولني لموظف مباشرة,human_escalation,escalation
+ما تكلفة الرعاية المنزلية,home_care,routine
+أبغى علاج منزلي لكبير السن,home_care,routine
+ما رقم قسم الرعاية المنزلية,home_care,routine
+هل تقدرون ترسلون ممرض للبيت لتغيير الضماد,home_care,routine
+جدتي ما تقدر تتحرك، فيه خدمة تجي تعاينها بالبيت؟,home_care,routine
+كيف أسجل والدي في برنامج المتابعة المنزلية,home_care,routine
+هل الزيارة المنزلية تشمل قياس الضغط والسكر,home_care,routine
+وش الفرق بين الرعاية المنزلية والمراجعة العادية,home_care,routine
+ما رقم بنك الدم,blood_donation,routine
+ما الأعمار المسموح لها بالتبرع,blood_donation,routine
+هل أقدر أتبرع إذا آخذ أدوية ضغط,blood_donation,routine
+كم المدة اللي لازم أنتظرها بين كل تبرع وتبرع,blood_donation,routine
+وين أقرب موقع تبرع بالدم لهذا الأسبوع,blood_donation,routine
+هل التبرع بالدم يأثر على الصيام,blood_donation,routine
+كم الوزن المطلوب عشان أقدر أتبرع,blood_donation,routine
+هل فحص فصيلة الدم مجاني وقت التبرع,blood_donation,routine
+أبغى رأي طبيب ثاني بنفس تشخيصي,second_opinion,routine
+حاب أعرض حالتي على دكتور مختلف قبل العملية,second_opinion,routine
+هل أقدر آخذ استشارة ثانية بدون تحويل من الدكتور الأول,second_opinion,routine
+ودي أتأكد من التشخيص عن طريق طبيب ثاني,second_opinion,routine
+أبغى موعد مع دكتور آخر يراجع نفس الأشعة,second_opinion,routine
+هل ممكن رأي طبي مستقل عن نفس الفحوصات,second_opinion,routine
+كم وقت الانتظار المتوقع اليوم بالطوارئ,wait_time,routine
+ليش الدور طويل اليوم بالذات,wait_time,routine
+هل الحجز المسبق يقلل وقت الانتظار,wait_time,routine
+كم باقي على دوري في العيادة,wait_time,routine
+هل يوجد فرق بوقت الانتظار بين الصباح والمساء,wait_time,routine
+متى أفضل وقت أجي علشان ما أنتظر كثير,wait_time,routine
+ما أوقات زيارة قسم العناية المركزة,visitor_info,routine
+هل يسمح للأطفال بالدخول وقت الزيارة,visitor_info,routine
+كم عدد الزوار المسموح بهم بنفس الوقت,visitor_info,routine
+هل أقدر أدخل أكل للمريض وقت الزيارة,visitor_info,routine
+وين غرفة انتظار ذوي المرضى,visitor_info,routine
+هل مواعيد الزيارة تختلف في العطلة,visitor_info,routine
+أبغى أرفع شكوى رسمية على قسم الاستقبال,complaint,routine
+كيف أتابع حالة شكوى قدمتها الأسبوع اللي فات,complaint,routine
+الموظف تعامل معي بطريقة غير لائقة وأبغى أبلغ عنه,complaint,routine
+وين أقدم ملاحظاتي عن جودة الخدمة,complaint,routine
+أبغى أوثق تجربتي السيئة اليوم رسمياً,complaint,routine
+هل فيه نموذج رسمي لتقديم الشكاوى,complaint,routine
+كم تكلفة عملية استئصال الزائدة,billing_payment,routine
+هل تقبلون الدفع بالتقسيط,billing_payment,routine
+وين أقدر أستلم فاتورة العلاج,billing_payment,routine
+هل يوجد خصم لكبار السن على الفحوصات,billing_payment,routine
+كيف أسدد المبلغ المتبقي على حسابي,billing_payment,routine
+كيف أحجز موعد لتجديد جواز أطفالي الطبي,book_appointment,routine
+أبغى أحدد موعد مع دكتور نساء وولادة,book_appointment,routine
+ممكن أحجز كشف عام بكرة الصبح,book_appointment,routine
+أبغى أثبت موعد عند طبيب العيون هذا الأسبوع,book_appointment,routine
+كيف أقدر أحجز عن طريق التطبيق,book_appointment,routine
+لغيت موعدي بالغلط، كيف أحدد وحدة جديدة,book_appointment,routine
+أبغى ألغي موعدي بعد بكرة,cancel_appointment,routine
+كيف أرجع في حجزي من غير غرامة,cancel_appointment,routine
+أبغى أأجل موعدي لأسبوع ثاني,cancel_appointment,routine
+تعذر علي الحضور، كيف ألغي الموعد,cancel_appointment,routine
+وش خطوات إلغاء الحجز عن بعد,cancel_appointment,routine
+أبغى أتأكد إذا انحجز موعدي صح,check_booking,routine
+وش حالة الحجز اللي سويته أمس,check_booking,routine
+كيف أتحقق من رقم حجزي برقم الجوال,check_booking,routine
+هل ينبعث لي تأكيد على الحجز,check_booking,routine
+أبغى أعرف تفاصيل موعدي القادم,check_booking,routine
+وين يقع قسم الأشعة بالضبط,department_info,routine
+كم عدد الأقسام في المستشفى,department_info,routine
+كيف أوصل لعيادة الأسنان من المدخل الرئيسي,department_info,routine
+هل قسم النساء له مدخل منفصل,department_info,routine
+وش الأقسام الموجودة بالدور الثاني,department_info,routine
+مع السلامة,goodbye,routine
+شكراً جزيلاً وتصبح على خير,goodbye,routine
+يعطيك العافية، إلى اللقاء,goodbye,routine
+خلاص شكراً ما أحتاج شي ثاني,goodbye,routine
+تحياتي وشكراً على وقتك,goodbye,routine
+هلا والله,greeting,routine
+مساء الخير,greeting,routine
+كيف الحال,greeting,routine
+أهلين، أبغى أسأل عن شي,greeting,routine
+السلام عليكم ورحمة الله,greeting,routine
+هل تقبلون التأمين التعاوني,insurance_info,routine
+كيف أعرف إذا تأميني يغطي العملية,insurance_info,routine
+ما هي شركات التأمين المتعاقدة معكم,insurance_info,routine
+هل التأمين يغطي الأدوية المزمنة,insurance_info,routine
+كيف أفعل بطاقة التأمين عندكم,insurance_info,routine
+متى تطلع نتيجة تحليل الدهون,lab_results,routine
+كيف أشوف نتيجة الأشعة أونلاين,lab_results,routine
+هل نتيجة المزرعة جاهزة,lab_results,routine
+كم يوم يأخذ تحليل الهرمونات,lab_results,routine
+وين أستلم تقرير التحليل الورقي,lab_results,routine
+أبغى صورة من ملفي الطبي الكامل,patient_records,routine
+كيف أطلب تقرير خروج من المستشفى,patient_records,routine
+أبغى تقرير طبي مترجم للسفارة,patient_records,routine
+هل أقدر أحصل على تاريخي المرضي كامل,patient_records,routine
+كيف أرسل ملفي الطبي لمستشفى ثاني,patient_records,routine
+انتهت أدويتي وأبغى تجديد الوصفة,prescription_info,routine
+هل أقدر أستلم الوصفة من الصيدلية بدون مراجعة,prescription_info,routine
+كيف أطلب وصفة لعلاج الضغط المزمن,prescription_info,routine
+هل الوصفة الطبية صالحة لأكثر من شهر,prescription_info,routine
+أبغى أعرف الجرعة الصحيحة من الدواء الموصوف,prescription_info,routine
+كم ساعات دوام العيادات الخارجية,working_hours,routine
+هل المستشفى يفتح أيام العيد,working_hours,routine
+متى يبدأ دوام قسم الأسنان,working_hours,routine
+هل الطوارئ شغالة طول اليوم,working_hours,routine
+ما ساعات العمل في نهاية الأسبوع,working_hours,routine

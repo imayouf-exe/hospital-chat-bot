@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8211.47it/s]
+Regression suite: 117/129 correct (90.7%)
+Correct but below production acceptance gate: 8
+
+=== 12 MISCLASSIFIED (fail) ===
+  [emergency -> book_appointment] conf=0.323 margin=0.212  أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل
+  [doctor_info -> working_hours] conf=0.363 margin=0.083  هل الدكتور سارة تشتغل نهاري ولا مسائي؟
+  [doctor_info -> working_hours] conf=0.536 margin=0.385  أبغى أعرف جدول دوام دكتور الجلدية
+  [visitor_info -> working_hours] conf=0.537 margin=0.330  ما أوقات زيارة قسم العناية المركزة
+  [visitor_info -> department_info] conf=0.892 margin=0.878  وين غرفة انتظار ذوي المرضى
+  [complaint -> patient_records] conf=0.782 margin=0.754  هل فيه نموذج رسمي لتقديم الشكاوى
+  [book_appointment -> patient_records] conf=0.786 margin=0.762  كيف أحجز موعد لتجديد جواز أطفالي الطبي
+  [cancel_appointment -> check_booking] conf=0.524 margin=0.302  كيف أرجع في حجزي من غير غرامة
+  [department_info -> working_hours] conf=0.360 margin=0.066  هل قسم النساء له مدخل منفصل
+  [goodbye -> second_opinion] conf=0.381 margin=0.231  خلاص شكراً ما أحتاج شي ثاني
+  [greeting -> doctor_info] conf=0.454 margin=0.355  أهلين، أبغى أسأل عن شي
+  [lab_results -> patient_records] conf=0.868 margin=0.844  وين أستلم تقرير التحليل الورقي
+
+=== 8 correct but below the 0.60/0.15 gate (falls to Tier 3) ===
+  [home_care] conf=0.394 margin=0.069  ما تكلفة الرعاية المنزلية
+  [home_care] conf=0.536 margin=0.358  جدتي ما تقدر تتحرك، فيه خدمة تجي تعاينها بالبيت؟
+  [home_care] conf=0.565 margin=0.451  كيف أسجل والدي في برنامج المتابعة المنزلية
+  [blood_donation] conf=0.472 margin=0.290  ما رقم بنك الدم
+  [complaint] conf=0.221 margin=0.081  أبغى أوثق تجربتي السيئة اليوم رسمياً
+  [book_appointment] conf=0.297 margin=0.099  لغيت موعدي بالغلط، كيف أحدد وحدة جديدة
+  [department_info] conf=0.382 margin=0.149  وش الأقسام الموجودة بالدور الثاني
+  [prescription_info] conf=0.486 margin=0.361  أبغى أعرف الجرعة الصحيحة من الدواء الموصوف
+

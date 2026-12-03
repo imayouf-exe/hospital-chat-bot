@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Seed test database
+        # data/hospital.db is gitignored (regenerated, not committed) — a
+        # fresh checkout has no DB at all, so tests touching it (test_db.py,
+        # test_refill_flow.py, test_persistent_dict.py, test_api_auth.py)
+        # need this run first.
+        run: python3 data/seed_db.py
+
+      - name: Run tests
+        env:
+          JWT_SECRET: ci-test-secret-not-for-production-use-only-32bytes
+          DB_ENCRYPTION_KEY: s6Td1gUzUjZLZUh5ZxDX_h6vCgkCxDspb2lYm-8PW3A=
+        run: pytest tests/ -v

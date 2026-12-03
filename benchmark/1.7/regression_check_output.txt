@@ -1,0 +1,51 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7043.71it/s]
+Regression suite: 105/129 correct (81.4%)
+Correct but below production acceptance gate: 19
+
+=== 24 MISCLASSIFIED (fail) ===
+  [emergency -> book_appointment] conf=0.383 margin=0.109  أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل
+  [emergency -> doctor_info] conf=0.342 margin=0.054  أبي أسرع دكتور موجود، زوجتي حامل وينزل منها دم بكثرة
+  [doctor_info -> working_hours] conf=0.705 margin=0.659  أبغى أعرف جدول دوام دكتور الجلدية
+  [home_care -> billing_payment] conf=0.673 margin=0.626  ما تكلفة الرعاية المنزلية
+  [home_care -> prescription_info] conf=0.614 margin=0.494  أبغى علاج منزلي لكبير السن
+  [home_care -> department_info] conf=0.362 margin=0.211  ما رقم قسم الرعاية المنزلية
+  [home_care -> doctor_info] conf=0.684 margin=0.641  جدتي ما تقدر تتحرك، فيه خدمة تجي تعاينها بالبيت؟
+  [home_care -> visitor_info] conf=0.537 margin=0.382  هل الزيارة المنزلية تشمل قياس الضغط والسكر
+  [blood_donation -> billing_payment] conf=0.438 margin=0.355  ما رقم بنك الدم
+  [blood_donation -> insurance_info] conf=0.202 margin=0.021  ما الأعمار المسموح لها بالتبرع
+  [visitor_info -> working_hours] conf=0.695 margin=0.592  ما أوقات زيارة قسم العناية المركزة
+  [visitor_info -> department_info] conf=0.425 margin=0.202  وين غرفة انتظار ذوي المرضى
+  [complaint -> patient_records] conf=0.394 margin=0.263  أبغى أوثق تجربتي السيئة اليوم رسمياً
+  [complaint -> patient_records] conf=0.534 margin=0.441  هل فيه نموذج رسمي لتقديم الشكاوى
+  [cancel_appointment -> check_booking] conf=0.489 margin=0.263  كيف أرجع في حجزي من غير غرامة
+  [cancel_appointment -> check_booking] conf=0.433 margin=0.112  وش خطوات إلغاء الحجز عن بعد
+  [check_booking -> book_appointment] conf=0.793 margin=0.721  أبغى أتأكد إذا انحجز موعدي صح
+  [department_info -> working_hours] conf=0.600 margin=0.478  كم عدد الأقسام في المستشفى
+  [department_info -> visitor_info] conf=0.349 margin=0.117  هل قسم النساء له مدخل منفصل
+  [department_info -> lab_results] conf=0.196 margin=0.037  وش الأقسام الموجودة بالدور الثاني
+  [goodbye -> greeting] conf=0.734 margin=0.575  مع السلامة
+  [goodbye -> cancel_appointment] conf=0.215 margin=0.053  خلاص شكراً ما أحتاج شي ثاني
+  [greeting -> human_escalation] conf=0.376 margin=0.175  أهلين، أبغى أسأل عن شي
+  [lab_results -> patient_records] conf=0.471 margin=0.187  وين أستلم تقرير التحليل الورقي
+
+=== 19 correct but below the 0.60/0.15 gate (falls to Tier 3) ===
+  [emergency] conf=0.331 margin=0.062  محتاج دكتور الحين الحين، ابني وقع من مكان عالي وما يقدر يتحرك
+  [emergency] conf=0.450 margin=0.081  هل أحد يقدر يساعدني، ابني يتشنج الحين؟
+  [home_care] conf=0.578 margin=0.496  هل تقدرون ترسلون ممرض للبيت لتغيير الضماد
+  [home_care] conf=0.585 margin=0.529  كيف أسجل والدي في برنامج المتابعة المنزلية
+  [home_care] conf=0.206 margin=0.059  وش الفرق بين الرعاية المنزلية والمراجعة العادية
+  [blood_donation] conf=0.557 margin=0.492  كم المدة اللي لازم أنتظرها بين كل تبرع وتبرع
+  [wait_time] conf=0.506 margin=0.417  متى أفضل وقت أجي علشان ما أنتظر كثير
+  [visitor_info] conf=0.752 margin=0.711  هل يسمح للأطفال بالدخول وقت الزيارة
+  [visitor_info] conf=0.768 margin=0.745  كم عدد الزوار المسموح بهم بنفس الوقت
+  [visitor_info] conf=0.760 margin=0.723  هل أقدر أدخل أكل للمريض وقت الزيارة
+  [visitor_info] conf=0.762 margin=0.726  هل مواعيد الزيارة تختلف في العطلة
+  [complaint] conf=0.634 margin=0.593  وين أقدم ملاحظاتي عن جودة الخدمة
+  [billing_payment] conf=0.255 margin=0.076  كم تكلفة عملية استئصال الزائدة
+  [billing_payment] conf=0.583 margin=0.481  كيف أسدد المبلغ المتبقي على حسابي
+  [book_appointment] conf=0.331 margin=0.114  لغيت موعدي بالغلط، كيف أحدد وحدة جديدة
+  [patient_records] conf=0.754 margin=0.727  كيف أطلب تقرير خروج من المستشفى
+  [patient_records] conf=0.776 margin=0.755  أبغى تقرير طبي مترجم للسفارة
+  [patient_records] conf=0.758 margin=0.735  هل أقدر أحصل على تاريخي المرضي كامل
+  [patient_records] conf=0.408 margin=0.229  كيف أرسل ملفي الطبي لمستشفى ثاني
+

@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7178.05it/s]
+Regression suite: 117/129 correct (90.7%)
+Correct but below production acceptance gate: 4
+
+=== 12 MISCLASSIFIED (fail) ===
+  [doctor_info -> working_hours] conf=0.968 margin=0.965  أبغى أعرف جدول دوام دكتور الجلدية
+  [visitor_info -> working_hours] conf=0.596 margin=0.302  ما أوقات زيارة قسم العناية المركزة
+  [visitor_info -> department_info] conf=0.946 margin=0.929  وين غرفة انتظار ذوي المرضى
+  [complaint -> patient_records] conf=0.659 margin=0.458  هل فيه نموذج رسمي لتقديم الشكاوى
+  [book_appointment -> patient_records] conf=0.944 margin=0.930  كيف أحجز موعد لتجديد جواز أطفالي الطبي
+  [book_appointment -> check_booking] conf=0.969 margin=0.964  لغيت موعدي بالغلط، كيف أحدد وحدة جديدة
+  [cancel_appointment -> check_booking] conf=0.958 margin=0.950  كيف أرجع في حجزي من غير غرامة
+  [department_info -> visitor_info] conf=0.944 margin=0.932  هل قسم النساء له مدخل منفصل
+  [department_info -> second_opinion] conf=0.731 margin=0.596  وش الأقسام الموجودة بالدور الثاني
+  [goodbye -> second_opinion] conf=0.967 margin=0.964  خلاص شكراً ما أحتاج شي ثاني
+  [greeting -> human_escalation] conf=0.961 margin=0.955  أهلين، أبغى أسأل عن شي
+  [lab_results -> patient_records] conf=0.979 margin=0.977  وين أستلم تقرير التحليل الورقي
+
+=== 4 correct but below the 0.60/0.15 gate (falls to Tier 3) ===
+  [emergency] conf=0.393 margin=0.019  أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل
+  [home_care] conf=0.600 margin=0.473  جدتي ما تقدر تتحرك، فيه خدمة تجي تعاينها بالبيت؟
+  [blood_donation] conf=0.374 margin=0.143  ما رقم بنك الدم
+  [department_info] conf=0.498 margin=0.194  كم عدد الأقسام في المستشفى
+

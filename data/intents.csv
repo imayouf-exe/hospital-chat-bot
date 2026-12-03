@@ -1,0 +1,1708 @@
+text,intent
+ابي احجز موعد مع طبيب,book_appointment
+ابي مراجعه عند دكتور,book_appointment
+كيف احجز موعد في العيادة,book_appointment
+أحتاج موعد عند طبيب الأسنان,book_appointment
+ممكن أحجز موعد عند طبيب الأطفال,book_appointment
+أبي أشوف دكتور هذا الأسبوع,book_appointment
+هل فيه مواعيد متاحة اليوم,book_appointment
+أريد حجز كشف عند طبيب عيون,book_appointment
+أبغى موعد عند طبيب جلدية,book_appointment
+كيف أسجل في العيادة,book_appointment
+أبغى أزور الدكتور الأسبوع الجاي,book_appointment
+محتاج كشف طبي عاجل,book_appointment
+هل يمكنني الحجز الآن,book_appointment
+أريد تحديد موعد للفحص الدوري,book_appointment
+أحتاج موعد عند اخصائي العظام,book_appointment
+أبي احجز لأمي عند الدكتور,book_appointment
+عندي ألم وأبي أشوف دكتور,book_appointment
+أحتاج موعد في أقرب وقت,book_appointment
+ابغى اشوف دكتور قلب,book_appointment
+هل يمكنني حجز موعد لغد,book_appointment
+فيه طبيب متاح اليوم,book_appointment
+أبغى أراجع الدكتور بكرة,book_appointment
+أريد حجز عيادة الباطنية,book_appointment
+أبي أشوف دكتور نساء وولادة,book_appointment
+أبغى أحجز موعد لأبي عند طبيب القلب,book_appointment
+عندي حساسية وأبي أشوف دكتور,book_appointment
+أريد موعد عند طبيب الكلى,book_appointment
+كيف أحجز موعد اونلاين,book_appointment
+أبغى كشف طبي شامل,book_appointment
+عندي مشكلة في الظهر أبي دكتور,book_appointment
+أريد موعد في أقرب عيادة,book_appointment
+أبي أحجز موعد لأخوي,book_appointment
+هل يمكن الحجز عن طريق الهاتف,book_appointment
+أحتاج موعد عند طبيب الروماتيزم,book_appointment
+أبغى موعد عاجل اليوم,book_appointment
+أريد أراجع طبيب الجهاز الهضمي,book_appointment
+عندي صداع مزمن أبي دكتور مخ وأعصاب,book_appointment
+أبي أحجز كشف في عيادة خاصة,book_appointment
+هل عندكم طبيب متخصص في السكري,book_appointment
+أريد حجز موعد للمتابعة,book_appointment
+أبغى موعد لطبيب المسالك البولية,book_appointment
+أحتاج أشوف دكتور تغذية,book_appointment
+كيف أحجز موعد للفحص قبل العملية,book_appointment
+أبغى موعد عند طبيب الأنف والأذن والحنجرة,book_appointment
+أريد كشف دوري للاطمئنان,book_appointment
+أبي أحجز موعد لطفلي عند طبيب أطفال,book_appointment
+هل تقدر تحجز لي موعد في أسرع وقت,book_appointment
+أريد موعد عند طبيب الأوعية الدموية,book_appointment
+أبغى أراجع طبيب الصدر والجهاز التنفسي,book_appointment
+عندي تقرير من الدكتور أبي موعد متابعة,book_appointment
+أبي أحجز موعد بأقرب وقت ممكن مو الحين,book_appointment
+عندي وجع لكن مو طارئ أبي أشوف دكتور,book_appointment
+أريد أحجز موعد ليوم الأحد,book_appointment
+ممكن تعطيني موعد هذا الأسبوع,book_appointment
+أبغى أسجل في العيادة لأشوف دكتور,book_appointment
+عندي مشكلة صحية أبي موعد مع متخصص,book_appointment
+هل فيه موعد متاح الأسبوع الجاي,book_appointment
+أريد حجز زيارة للدكتور قبل السفر,book_appointment
+أبغى موعد لفحص روتيني ما في استعجال,book_appointment
+كيف أسجل اسمي في قائمة الانتظار,book_appointment
+أريد إلغاء الموعد,cancel_appointment
+الغي موعدي من فضلك,cancel_appointment
+أبغى الغي الحجز,cancel_appointment
+كيف اتراجع عن الموعد,cancel_appointment
+ما عندي وقت أحضر بدي أفسخ,cancel_appointment
+أريد تأجيل موعدي لوقت ثاني,cancel_appointment
+أبغى أغير موعدي,cancel_appointment
+ممكن تلغي حجزي,cancel_appointment
+ما راح أقدر أجي بكرة,cancel_appointment
+أبغى أفسخ الموعد وأحجز بوقت ثاني,cancel_appointment
+أريد إلغاء موعد أمي,cancel_appointment
+كيف أوقف الحجز,cancel_appointment
+أبغى أعيد جدولة الموعد,cancel_appointment
+ما أقدر أحضر في الموعد,cancel_appointment
+أريد تغيير موعد الكشف,cancel_appointment
+أبغى أبدل موعدي,cancel_appointment
+هل أقدر أفسخ الحجز أونلاين,cancel_appointment
+أريد إلغاء زيارة الدكتور,cancel_appointment
+أحتاج أغير وقت الموعد,cancel_appointment
+مرضت ما أقدر أجي,cancel_appointment
+أبي أرجئ الموعد لأسبوع ثاني,cancel_appointment
+أرجو إلغاء حجزي اليوم,cancel_appointment
+أبغى أغير الموعد من الصباح للمساء,cancel_appointment
+ما قادر أحضر أرجو الإلغاء,cancel_appointment
+أريد إلغاء موعد أخوي,cancel_appointment
+هل أقدر أفسخ قبل الموعد بساعة,cancel_appointment
+أبغى تأجيل الكشف لأسبوعين,cancel_appointment
+أرجو نقل الموعد ليوم الإثنين,cancel_appointment
+عندي ظرف طارئ وأبغى أفسخ,cancel_appointment
+ما أبغى أكمل الحجز,cancel_appointment
+أبغى أنقل موعدي للأسبوع الجاي,cancel_appointment
+أريد إلغاء الكشف بكرة الصبح,cancel_appointment
+السفر اضطرني أفسخ الموعد,cancel_appointment
+هل يوجد غرامة لو فسخت الموعد,cancel_appointment
+أبغى أؤجل موعد أمي,cancel_appointment
+ما قدرت أحضر الموعد السابق وأبي أحجز من جديد,cancel_appointment
+أريد تغيير موعد العملية,cancel_appointment
+أرجو تأجيل موعد المتابعة,cancel_appointment
+أبغى إلغاء الحجز المسائي,cancel_appointment
+كيف أغير موعدي من التطبيق,cancel_appointment
+أريد فسخ الحجز وحجز بيوم ثاني,cancel_appointment
+من هو الطبيب المختص بالقلب,doctor_info
+أبغى أعرف عن الدكتور أحمد,doctor_info
+ما تخصص الدكتور في قسم العظام,doctor_info
+أريد معلومات عن طبيب الجلدية,doctor_info
+من هو أفضل طبيب أسنان عندكم,doctor_info
+من يعالج أمراض السكري,doctor_info
+أريد أعرف مواعيد الدكتور سعد,doctor_info
+أبغى دكتور متخصص في الأعصاب,doctor_info
+هل الدكتور خالد يقبل مرضى جدد,doctor_info
+ما اسم طبيب العيون,doctor_info
+أبغى أعرف عن تخصصات الأطباء,doctor_info
+هل يوجد دكتور نساء,doctor_info
+من هو رئيس قسم الجراحة,doctor_info
+أبغى دكتور متخصص في الأورام,doctor_info
+ما رقم الدكتور محمد,doctor_info
+هل الدكتورة فاطمة متاحة,doctor_info
+من يعالج أمراض الكلى,doctor_info
+أبغى دكتور للأطفال عنده خبرة,doctor_info
+هل عندكم طبيب تغذية,doctor_info
+من المختص بأمراض الدم,doctor_info
+كم سنة خبرة عند الدكتور علي,doctor_info
+أبغى دكتور اتخصص في جراحة المسالك,doctor_info
+من هو الدكتور المناوب الليلة,doctor_info
+هل يوجد استشاري في قسم الباطنية,doctor_info
+ما تخصص الدكتورة نورة,doctor_info
+من يعالج مشاكل الغدة الدرقية,doctor_info
+هل عندكم دكتور متخصص في الربو,doctor_info
+هل الدكتور أجنبي أو سعودي,doctor_info
+من يعالج آلام المفاصل,doctor_info
+أبغى اعرف عن دكتور الأمراض المعدية,doctor_info
+من هو طبيب الطوارئ المناوب,doctor_info
+هل عندكم دكتور نفسي,doctor_info
+أبغى دكتور متخصص في جراحة الأوعية,doctor_info
+من يعالج مشاكل ضغط الدم,doctor_info
+ما تخصص الدكتور في قسم الرعاية المركزة,doctor_info
+هل عندكم طبيب تأهيل وعلاج طبيعي,doctor_info
+أبغى أعرف عن خبرة دكتور الجراحة العامة,doctor_info
+من هو أفضل دكتور للعمليات,doctor_info
+هل يوجد دكتور متخصص في سرطان الثدي,doctor_info
+ما هي مؤهلات الدكتور في قسم العيون,doctor_info
+ما هو قسم الطوارئ,department_info
+وين قسم الأطفال,department_info
+كيف أوصل لقسم الأشعة,department_info
+في أي طابق العيادات الخارجية,department_info
+أين قسم النساء والولادة,department_info
+وين استقبال المستشفى,department_info
+وين قسم الطوارئ,department_info
+كيف أروح للمختبر,department_info
+وين صيدلية المستشفى,department_info
+في أي دور قسم القلب,department_info
+أبغى أعرف وين قسم الباطنية,department_info
+وين أسجل دخول المريض,department_info
+كيف أوصل للطابق الثالث,department_info
+أين غرفة العمليات,department_info
+وين قسم العيون,department_info
+كيف أروح للعيادات الخارجية,department_info
+وين قسم الأعصاب,department_info
+كيف أوصل لمبنى ب,department_info
+وين قسم الأشعة التداخلية,department_info
+أين قسم العلاج الطبيعي,department_info
+وين أقدر أوصل لقسم الجراحة,department_info
+في أي طابق المختبر,department_info
+كيف أروح لقسم طب الأسنان,department_info
+وين قسم الأمراض الجلدية,department_info
+أين تسجيل المرضى الجدد,department_info
+كيف أوصل للمبنى الرئيسي,department_info
+وين مواقف السيارات,department_info
+في أي دور قسم الأورام,department_info
+كيف أروح لوحدة العناية المركزة,department_info
+أين قسم طب العيون,department_info
+وين غرف الاستراحة,department_info
+كيف أوصل لقسم التغذية,department_info
+وين قسم العلاج الكيماوي,department_info
+في أي طابق المسجد,department_info
+وين كافتيريا المستشفى,department_info
+كيف أوصل لغرف المرضى المقيمين,department_info
+أين وحدة الغسيل الكلوي,department_info
+وين قسم الأمراض الصدرية,department_info
+كيف أوصل للمبنى الملحق,department_info
+في أي دور قسم جراحة العظام,department_info
+أريد نتيجة تحليل الدم,lab_results
+متى تجهز نتائج التحاليل,lab_results
+كيف أشوف نتائج الأشعة,lab_results
+هل نتيجتي جاهزة,lab_results
+من وين استلم نتائج الفحص,lab_results
+ممكن أعرف نتيجة التحليل الروتيني,lab_results
+متى تنزل نتيجة الصورة,lab_results
+هل النتائج جاهزة قبل الموعد,lab_results
+أبغى نتيجة تحليل الكلى,lab_results
+كيف أحصل على تقرير الأشعة,lab_results
+هل أقدر أشوف النتائج أونلاين,lab_results
+متى يجهز تحليل الدم الكامل,lab_results
+أبغى نسخة من نتائجي,lab_results
+وين أستلم نتيجة المسحة,lab_results
+هل نتائج تحليل الحمل جاهزة,lab_results
+أريد نتيجة فحص السكر,lab_results
+كم يستغرق وقت التحليل,lab_results
+هل التحاليل جاهزة اليوم,lab_results
+أريد نتيجة تحليل الغدة,lab_results
+أبغى نتيجة فحص الكوليسترول,lab_results
+متى تجهز نتيجة فحص الكلى,lab_results
+هل أقدر أرسل النتيجة للبريد الإلكتروني,lab_results
+أبغى نتيجة السونار,lab_results
+كم يستغرق تحليل الهرمونات,lab_results
+هل نتيجة الأشعة السينية جاهزة,lab_results
+أريد نتيجة تحليل البول,lab_results
+متى أقدر آخذ نتائج التنظير,lab_results
+أبغى نتيجة فحص الحديد,lab_results
+متى تجهز نتيجة خزعة الأنسجة,lab_results
+هل نتيجة المزرعة البكتيرية جاهزة,lab_results
+أبغى نتيجة فحص فيتامين د,lab_results
+متى يجهز تحليل وظائف الكبد,lab_results
+كيف أقرأ نتيجة تحليل الدم,lab_results
+هل أقدر أشوف النتيجة من التطبيق,lab_results
+أبغى نسخة إلكترونية من نتائجي,lab_results
+متى تجهز نتيجة اختبار الحساسية,lab_results
+هل نتيجة الرنين المغناطيسي جاهزة,lab_results
+أريد نتيجة فحص الغدة الدرقية,lab_results
+كيف أطلب نتائجي من المختبر,lab_results
+هل تحاليل العمليات جاهزة,lab_results
+كيف أجدد وصفتي الطبية,prescription_info
+أريد وصفة طبية جديدة,prescription_info
+انتهت أدويتي وأحتاج وصفة,prescription_info
+هل يمكن تجديد الوصفة أونلاين,prescription_info
+من أين أحصل على الدواء,prescription_info
+انتهت حبوبي وأبغى وصفة,prescription_info
+كيف أحصل على وصفتي,prescription_info
+أبغى أجدد دواء الضغط,prescription_info
+ما الإجراءات لتجديد الوصفة,prescription_info
+أريد دواء السكري من الصيدلية,prescription_info
+هل الوصفة تنفع في أي صيدلية,prescription_info
+كيف أطلب تجديد الدواء,prescription_info
+أبغى وصفة لدواء النوم,prescription_info
+كم مرة أقدر أجدد الوصفة,prescription_info
+هل أحتاج موعد عشان أجدد الوصفة,prescription_info
+أبغى دواء المناعة,prescription_info
+وين أصرف الوصفة الطبية,prescription_info
+أريد بديل للدواء المتوقف,prescription_info
+كيف أحصل على دواء مزمن,prescription_info
+هل الوصفة الإلكترونية تنفع,prescription_info
+أبغى وصفة مضادات حيوية,prescription_info
+انتهى دواء الغدة أبي وصفة جديدة,prescription_info
+هل أقدر أجدد الوصفة بدون موعد,prescription_info
+أبغى وصفة لمسكن الألم,prescription_info
+كيف أجدد دواء الروماتيزم,prescription_info
+هل الدكتور يكتب الوصفة أونلاين,prescription_info
+أريد وصفة لقطرة العين,prescription_info
+أبغى أجدد دواء الكوليسترول,prescription_info
+هل أقدر آخذ الدواء بدون وصفة,prescription_info
+أريد وصفة لدواء الحساسية,prescription_info
+أبغى وصفة لبخاخ الربو,prescription_info
+كيف أجدد دواء الاكتئاب,prescription_info
+هل الصيدلية عندها نفس الدواء,prescription_info
+أريد وصفة لمضاد الفطريات,prescription_info
+أبغى وصفة لدواء قرحة المعدة,prescription_info
+هل أقدر أجدد وصفة أبي,prescription_info
+أريد تجديد وصفة دواء الأعصاب,prescription_info
+كيف أحصل على دواء بدون وصفة للسفر,prescription_info
+أبغى وصفة لحبوب الفيتامينات,prescription_info
+هل الوصفة صالحة لكم من الوقت,prescription_info
+ما مواعيد الدوام,working_hours
+متى تفتح العيادة,working_hours
+هل المستشفى مفتوح يوم الجمعة,working_hours
+ما ساعات عمل قسم الطوارئ,working_hours
+متى ينتهي الدوام الصباحي,working_hours
+هل عندكم خدمة في العيد,working_hours
+ايمتى يفتح المستشفى,working_hours
+هل العيادة مفتوحة السبت,working_hours
+ما أوقات العمل,working_hours
+هل فيه دوام مسائي,working_hours
+متى يبدأ الدوام الصباحي,working_hours
+هل العيادة مفتوحة في الإجازات,working_hours
+ما آخر وقت للحجز,working_hours
+متى يغلق الاستقبال,working_hours
+هل يوجد خدمة ليلية,working_hours
+من أيام الدوام,working_hours
+هل المستشفى يشتغل ٢٤ ساعة,working_hours
+ما مواعيد العيادات الخارجية,working_hours
+هل فيه دوام يوم الأحد,working_hours
+متى يفتح قسم الأشعة,working_hours
+هل الصيدلية مفتوحة الآن,working_hours
+هل يوجد دوام في رمضان,working_hours
+ما مواعيد عيادة الأسنان,working_hours
+هل الاستقبال يعمل الليل,working_hours
+متى يفتح المختبر,working_hours
+هل عندكم دوام ليلة الخميس,working_hours
+ما ساعات عمل قسم الأطفال,working_hours
+هل المستشفى مفتوح في اليوم الوطني,working_hours
+متى ينتهي الدوام المسائي,working_hours
+هل فيه دوام خلال إجازة الصيف,working_hours
+متى يبدأ دوام العيادات الخارجية,working_hours
+هل عيادة العظام تعمل يوم الثلاثاء,working_hours
+ما أوقات زيارة المرضى,working_hours
+هل الطوارئ تعمل في العطلة الرسمية,working_hours
+متى أقدر أحجز في أول الأسبوع,working_hours
+ما آخر موعد في الدوام المسائي,working_hours
+هل قسم الأسنان مفتوح اليوم,working_hours
+متى تفتح عيادة العيون,working_hours
+هل يوجد دوام الخميس بالمساء,working_hours
+ما وقت بداية استقبال المرضى,working_hours
+هل المستشفى يعمل يوم الجمعة صبحا,working_hours
+ما ساعات دوام العيادة الخاصة,working_hours
+هل فيه دوام في أيام الأعياد,working_hours
+متى يبدأ استقبال المرضى الصبح,working_hours
+هل الصيدلية تشتغل بعد العصر,working_hours
+ما آخر وقت تقدر أزور المريض,working_hours
+كم ساعة دوام الدكتور يوميا,working_hours
+هل المختبر مفتوح بكرة الجمعة,working_hours
+متى يقفل باب الطوارئ,working_hours
+هل فيه مواعيد ليلية للكشف,working_hours
+ما مواعيد القسم الخارجي,working_hours
+هل العيادة تفتح قبل الثامنة صباحا,working_hours
+ما وقت انتهاء دوام الممرضين,working_hours
+هل يوجد دوام نهاية الأسبوع,working_hours
+ما أيام توقف العيادة,working_hours
+هل قسم الطوارئ يعمل يوم العيد,working_hours
+هل التأمين الصحي مقبول عندكم,insurance_info
+ما هي شركات التأمين المعتمدة,insurance_info
+هل تقبلون تأمين بوبا,insurance_info
+كيف أستخدم تأميني في المستشفى,insurance_info
+هل التأمين يغطي الأسنان,insurance_info
+ما الوثائق المطلوبة للتأمين,insurance_info
+هل يغطي التأمين العمليات,insurance_info
+هل تأمين ميدغلف مقبول,insurance_info
+كيف أعرف ما يغطيه تأميني,insurance_info
+هل التأمين يشمل الأدوية,insurance_info
+هل يقبلون تأمين المجموعة الطبية,insurance_info
+هل تأمين أوريكس مقبول,insurance_info
+كيف أقدم مطالبة تأمين,insurance_info
+هل التأمين يغطي الفحص الدوري,insurance_info
+هل يقبلون تأمين نجم,insurance_info
+ما هي خطط التأمين المقبولة,insurance_info
+هل التأمين يشمل أشعة الرنين,insurance_info
+كيف أعرف غطاء تأميني,insurance_info
+هل التأمين يغطي الولادة,insurance_info
+هل يقبلون تأمين ساب,insurance_info
+هل التأمين يشمل التحاليل,insurance_info
+كيف أجدد بطاقة التأمين,insurance_info
+هل تأمين الراجحي مقبول عندكم,insurance_info
+ما هي الخدمات التي يغطيها التأمين,insurance_info
+هل يوجد خصم لغير المؤمنين,insurance_info
+هل التأمين يغطي المتابعة بعد العملية,insurance_info
+كيف أضيف فرد لبوليصة التأمين,insurance_info
+هل التأمين يشمل العلاج الطبيعي,insurance_info
+ما حد الغطاء السنوي للتأمين,insurance_info
+هل تأمين الدكتور مقبول,insurance_info
+كم تكلفة الكشف عند الدكتور,billing_payment
+ما سعر تحليل الدم,billing_payment
+كيف أدفع الفاتورة,billing_payment
+هل يقبلون مدى,billing_payment
+ما طرق الدفع المتاحة,billing_payment
+كيف أحصل على فاتورة,billing_payment
+كم سعر الكشف في العيادة,billing_payment
+هل يقبلون الدفع نقدا,billing_payment
+ما تكلفة العملية,billing_payment
+كيف أدفع بدون تأمين,billing_payment
+هل يوجد أقساط للعلاج,billing_payment
+كم رسوم الاستشارة الطبية,billing_payment
+هل يقبلون فيزا وماستر,billing_payment
+ما تكلفة الأشعة,billing_payment
+كيف أعترض على فاتورة خاطئة,billing_payment
+هل يوجد خصم للمرضى المزمنين,billing_payment
+ما رسوم حجز الغرفة في المستشفى,billing_payment
+كيف أطلع نسخة من الفاتورة,billing_payment
+هل يقبلون أبل باي,billing_payment
+ما تكلفة السونار,billing_payment
+هل يوجد باقات للفحص الدوري,billing_payment
+كيف أدفع عن طريق التطبيق,billing_payment
+ما رسوم دخول الطوارئ,billing_payment
+هل تكلفة العلاج تشمل الدواء,billing_payment
+كيف أسدد فاتورتي أونلاين,billing_payment
+ما تكلفة التخدير في العملية,billing_payment
+هل يوجد خصم للمراجعين الجدد,billing_payment
+كيف أحصل على إيصال الدفع,billing_payment
+ما رسوم الكشف المنزلي,billing_payment
+هل يقبلون stc pay,billing_payment
+عندي طارئ طبي,emergency
+اتصلوا بالإسعاف,emergency
+أبي مساعدة عاجلة,emergency
+فيه حادث سيارة أبي نقل سريع,emergency
+واحد فقد الوعي,emergency
+عندي ألم شديد في الصدر,emergency
+أبي إسعاف الآن,emergency
+شخص سقط ومو قادر يقوم,emergency
+عندي نوبة ربو شديدة,emergency
+أبي دكتور عاجل جدا,emergency
+فيه حريق في المستشفى,emergency
+عندي حساسية شديدة وأتنفس بصعوبة,emergency
+أبي مساعدة طارئة الآن,emergency
+واحد أكل شيء مسموم,emergency
+طفل ابتلع شيء خطير,emergency
+عندي نزيف ما يقف,emergency
+شخص يشكو ألم القلب,emergency
+فيه إغماء في الانتظار,emergency
+أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل,emergency
+عندي كسر وأبي إسعاف,emergency
+طفلي ما يتنفس صح,emergency
+فيه شخص يختنق,emergency
+عندي أعراض جلطة دماغية,emergency
+واحد تعرض لصعقة كهربائية,emergency
+عندي ضيق تنفس شديد,emergency
+شخص فقد الإحساس في نصف جسمه,emergency
+أبي رقم الإسعاف,emergency
+عندي ألم شديد ما أقدر أتحرك,emergency
+طفلي عنده تشنجات,emergency
+محتاج دكتور الحين الحين، ابني وقع من مكان عالي وما يقدر يتحرك,emergency
+شخص يغرق في المسبح,emergency
+في انفجار قريب من المستشفى,emergency
+عندي جرح عميق والدم ما يوقف,emergency
+مريض فقد ذاكرته فجأة,emergency
+الطفل ابتلع دواء بكميات كبيرة,emergency
+شخص يتألم من البطن بشكل حاد,emergency
+عندي حمى شديدة جدا,emergency
+واحد تعرض لحادث وكسرت أضلاعه,emergency
+أبي تدخل طبي فوري,emergency
+عندي ارتفاع حاد في ضغط الدم,emergency
+الحالة خطيرة وتحتاج طوارئ,emergency
+شخص فقد القدرة على الكلام فجأة,emergency
+عندي نزيف داخلي أظن,emergency
+طفلي يحترق من الحرارة,emergency
+واحد تعرض لحرق شديد,emergency
+أبي أسرع دكتور موجود، زوجتي حامل وينزل منها دم بكثرة,emergency
+عندي تسمم غذائي شديد,emergency
+شخص يعاني من أزمة قلبية,emergency
+الوضع خطير ما يحتمل التأجيل,emergency
+شخص فقد وعيه الآن أمامي,emergency
+نزيف حاد ولازم تدخل فوري,emergency
+طفل يختنق الحين,emergency
+حالة إسعاف عاجلة جدا,emergency
+شخص يرتجف ومو قادر يتكلم,emergency
+أبغى مساعدة الآن مو بكرة، عندي تورم شديد بالوجه والحلق وصعوبة بالبلع,emergency
+الحالة حرجة ومحتاج طبيب الآن,emergency
+واحد سقط من الدرج وفقد الوعي,emergency
+أبي تدخل طارئ فوري الآن,emergency
+أريد سجلاتي الطبية,patient_records
+كيف أحصل على تقريري الطبي,patient_records
+أبغى نسخة من ملفي الطبي,patient_records
+كيف أطلب تقرير الخروج من المستشفى,patient_records
+أريد سجل عمليتي السابقة,patient_records
+كيف أحصل على تاريخي الطبي,patient_records
+أبغى نسخة من نتائج الفحوصات السابقة,patient_records
+كيف أطلب ملف طبي للسفر,patient_records
+أريد تقرير طبي للعمل,patient_records
+كيف أحصل على صورة من الأشعة,patient_records
+أبغى تقرير يثبت عمليتي,patient_records
+كيف أطلب سجل الأدوية القديمة,patient_records
+أريد تقرير طبي للتأمين,patient_records
+وين أقدر أطلب ملفي الطبي,patient_records
+كيف أحصل على تاريخ التطعيمات,patient_records
+أبغى نسخة من تشخيصي القديم,patient_records
+كيف أنقل ملفي لمستشفى ثاني,patient_records
+أريد تقرير طبي للجهة الحكومية,patient_records
+كم يستغرق إصدار التقرير الطبي,patient_records
+هل التقرير الطبي إلكتروني,patient_records
+أبغى سجل زياراتي للمستشفى,patient_records
+كيف أطلب كشف حساب علاجي,patient_records
+أريد نسخة من وصفاتي القديمة,patient_records
+هل أقدر أشوف ملفي أونلاين,patient_records
+أبغى تقرير طبي للسفارة,patient_records
+كيف أحصل على شهادة اللياقة الطبية,patient_records
+أريد تقرير متابعة بعد العملية,patient_records
+وين مكتب السجلات الطبية,patient_records
+كم رسوم استخراج التقرير الطبي,patient_records
+هل أقدر أوكل شخص يطلب ملفي,patient_records
+مرحبا,greeting
+السلام عليكم,greeting
+أهلا وسهلا,greeting
+صباح الخير,greeting
+مساء النور,greeting
+هلا,greeting
+هلا والله,greeting
+أهلين,greeting
+صباح الفل,greeting
+مساء الخير,greeting
+حياك الله,greeting
+يهلا,greeting
+هلا فيك,greeting
+كيف الحال,greeting
+أهلا بك,greeting
+مرحبا كيفك,greeting
+هلا بك,greeting
+ألو مرحبا,greeting
+السلام عليكم ورحمة الله,greeting
+طاب صباحك,greeting
+طابت أوقاتك,greeting
+هلا هلا,greeting
+مرحبا بك,greeting
+يسعد مساك,greeting
+ألو,greeting
+تفضل,greeting
+هلا عزيزي,greeting
+هلا شو أخبارك,greeting
+وعليكم السلام,greeting
+وش أخبارك,greeting
+صبحت على خير,greeting
+حياكم,greeting
+ألو مساء الخير,greeting
+هلا ومرحبا,greeting
+أهلين كيفك,greeting
+يسعد صباحك,greeting
+نورت,greeting
+أهلا سهلا ومرحبا,greeting
+يسعد أوقاتك,greeting
+تشرفنا,greeting
+هلا كيف أقدر أخدمك,greeting
+مرحبا وش تحتاج,greeting
+أهلا بك كيف حالك,greeting
+السلام عليكم ورحمة الله وبركاته,greeting
+هلا بيك وش تبغى,greeting
+مع السلامة,goodbye
+شكرا وإلى اللقاء,goodbye
+وداعا,goodbye
+شكرا على المساعدة,goodbye
+باي,goodbye
+تصبح على خير,goodbye
+الله يسلمك,goodbye
+شكرا جزيلا,goodbye
+يعطيك العافية,goodbye
+بالتوفيق,goodbye
+مشكور وإلى اللقاء,goodbye
+الله يحفظك,goodbye
+تصبح على خير وسلامة,goodbye
+شكرا ومع السلامة,goodbye
+في أمان الله,goodbye
+الله يعافيك,goodbye
+تسلم وتعيش,goodbye
+شكرا لك على وقتك,goodbye
+مشكور ربي يوفقك,goodbye
+إلى اللقاء,goodbye
+الله يبارك فيك,goodbye
+يسلمو,goodbye
+ربي يحفظك,goodbye
+شكرا كثير,goodbye
+انتهى الكلام شكرا,goodbye
+تمام شكرا وسلامة,goodbye
+نورتوا مع السلامة,goodbye
+الله يوفقك وداعا,goodbye
+شكرا مع السلامة الله يحفظك,goodbye
+يعطيك العافية ومع السلامة,goodbye
+مشكور على مساعدتك,goodbye
+كفيت ووفيت شكرا,goodbye
+ربي يسلمك,goodbye
+تسلم وربي يوفقك,goodbye
+باي باي شكرا,goodbye
+مشكور وتصبح على خير,goodbye
+الله يسلمكم جميعا,goodbye
+تمت المساعدة شكرا,goodbye
+يكفي هذا شكرا,goodbye
+وداعا وإلى اللقاء,goodbye
+أبغى أشوف موعدي,check_booking
+وش صار بحجزي,check_booking
+حالة حجزي,check_booking
+أبغى أتحقق من موعدي,check_booking
+رقم حجزي كام,check_booking
+هل حجزي مؤكد,check_booking
+كيف أعرف إذا موعدي اتأكد,check_booking
+أبغى أعرف حالة طلب الحجز,check_booking
+ودي أشوف حجوزاتي,check_booking
+أبغى استعلام عن موعدي,check_booking
+كيف أتحقق من حجزي,check_booking
+هل تم تسجيل حجزي,check_booking
+أبغى أعرف وقت موعدي بالضبط,check_booking
+ما حالة حجزي مع الدكتور,check_booking
+وش صار بموعدي,check_booking
+أبغى أتأكد إن حجزي تم,check_booking
+هل أكدتم موعدي,check_booking
+عندي حجز قديم أبغى أشوفه,check_booking
+ابغى اشوف مواعيدي كلها,check_booking
+أريد معرفة حالة موعدي,check_booking
+هل موعدي محجوز,check_booking
+متى موعدي القادم,check_booking
+أبغى أستعلم عن حجزي,check_booking
+كيف أعرف رقم حجزي,check_booking
+وش اسم الدكتور في حجزي,check_booking
+أبغى أتأكد من الموعد المسجل,check_booking
+هل سجلتم بياناتي في الحجز,check_booking
+أريد الاستعلام عن موعدي,check_booking
+أبغى أعرف موعد الدكتور اللي حجزته,check_booking
+وين أشوف حجزي,check_booking
+أبغى أشوف تفاصيل حجزي,check_booking
+هل الحجز لا يزال موجود,check_booking
+ابغى اعرف حجزي معلق ولا مؤكد,check_booking
+كيف أعرف إذا الموعد اتأكد,check_booking
+أبغى أعرف موعدي الأسبوع الجاي,check_booking
+استعلام عن موعد,check_booking
+تحقق من الحجز,check_booking
+اريد مراجعة تفاصيل حجزي,check_booking
+هل تم قبول طلب الحجز,check_booking
+أبغى أعرف هل الحجز وصل,check_booking
+متى يتصل بي فريق الاستقبال,check_booking
+متى أقدر أزور المريض,visitor_info
+ما أوقات الزيارة,visitor_info
+هل أقدر أزور أخوي في المستشفى,visitor_info
+كم عدد الزوار المسموح بهم,visitor_info
+هل الزيارة مفتوحة اليوم,visitor_info
+أبغى أزور مريض في المستشفى,visitor_info
+ما قواعد الزيارة في المستشفى,visitor_info
+هل الأطفال مسموح لهم بالزيارة,visitor_info
+ما وقت بداية الزيارة,visitor_info
+هل الزيارة مسموح بها في الزوارة المركزة,visitor_info
+متى ينتهي وقت الزيارة,visitor_info
+هل أقدر أبيت مع المريض,visitor_info
+هل يوجد مرافق للمريض,visitor_info
+ما شروط الزيارة في المستشفى,visitor_info
+هل مسموح بالزيارة في الإجازات,visitor_info
+كيف أسجل زيارة للمريض,visitor_info
+هل يوجد تصريح زيارة,visitor_info
+أبغى أزور والدي في الطابق الثالث,visitor_info
+متى أقدر أشوف أمي في المستشفى,visitor_info
+هل الزيارة مسموح بها الليل,visitor_info
+كم ساعة الزيارة المسموح بها,visitor_info
+هل يوجد قيود على الزيارة,visitor_info
+أبغى أعرف أوقات زيارة المرضى,visitor_info
+ممكن أجيب طعام للمريض,visitor_info
+ما الممنوعات في الزيارة,visitor_info
+هل مسموح بالجوال في الغرف,visitor_info
+أبغى أشوف زوجتي في المستشفى متى,visitor_info
+هل يوجد غرفة انتظار للزوار,visitor_info
+كيف أعرف غرفة المريض,visitor_info
+هل الزيارة محددة بأشخاص معينين,visitor_info
+ايمتى اقدر ادخل على المريض,visitor_info
+وش شروط الزيارة,visitor_info
+هل أقدر أزوره بكرة الصبح,visitor_info
+وش أوقات الزيارة في قسم الأطفال,visitor_info
+أبغى أقدم شكوى,complaint
+عندي شكوى على الخدمة,complaint
+كيف أرفع شكوى في المستشفى,complaint
+أبغى أبلغ عن إهمال طبي,complaint
+الخدمة كانت سيئة أبغى أشتكي,complaint
+أين قسم الشكاوى,complaint
+كيف أقدم اقتراح للمستشفى,complaint
+أبغى أشتكي على ممرضة,complaint
+عندي تجربة سلبية أبغى أبلغ عنها,complaint
+كيف أتواصل مع إدارة المستشفى,complaint
+أريد تقديم شكوى رسمية,complaint
+أبغى أشتكي على الانتظار الطويل,complaint
+كيف أرفع شكوى على طبيب,complaint
+أبغى أشتكي على فاتورة خاطئة,complaint
+وين أقدم شكواي,complaint
+ابغى ابلغ عن خطأ طبي,complaint
+أريد التحدث مع مسؤول,complaint
+عندي ملاحظة على الخدمة,complaint
+أبغى أرسل اقتراح لتحسين الخدمة,complaint
+كيف أرفع تظلم,complaint
+أبغى أعبر عن عدم رضاي,complaint
+هل يوجد مكتب شكاوى,complaint
+أريد التحدث مع مدير المستشفى,complaint
+أبغى أشتكي على التأخير في الخدمة,complaint
+كيف أبلغ عن تصرف غير لائق من موظف,complaint
+أبغى أقيم الخدمة في المستشفى,complaint
+هل يوجد استبيان رضا,complaint
+أبغى أرسل ملاحظاتي على الخدمة الطبية,complaint
+كيف أتابع شكواي,complaint
+ما رقم قسم الشكاوى,complaint
+أبغى أبلغ عن نظافة الغرف,complaint
+عندي اعتراض على التشخيص,complaint
+أريد إعادة النظر في علاجي,complaint
+أبغى أشتكي على موعد متأخر,complaint
+ما الجهة المسؤولة عن الشكاوى,complaint
+كيف أتبرع بالدم,blood_donation
+أبغى أتبرع بدمي,blood_donation
+هل عندكم بنك دم,blood_donation
+وين مركز التبرع بالدم,blood_donation
+ما شروط التبرع بالدم,blood_donation
+ما فصيلة الدم المطلوبة,blood_donation
+كم مرة أقدر أتبرع بالدم,blood_donation
+هل أقدر أتبرع إذا كنت مريض,blood_donation
+متى يكون مركز التبرع مفتوح,blood_donation
+هل التبرع بالدم مجاني,blood_donation
+أبغى أعرف فصيلة دمي,blood_donation
+هل يوجد نقص في الدم,blood_donation
+كيف أسجل للتبرع بالدم,blood_donation
+ما الفحوصات قبل التبرع بالدم,blood_donation
+هل التبرع بالدم آمن,blood_donation
+كم وزني لازم يكون عشان أتبرع,blood_donation
+هل ممكن التبرع بعد الأكل,blood_donation
+ما الأعمار المسموح لها بالتبرع,blood_donation
+أبغى أتبرع لصالح مريض معين,blood_donation
+هل التبرع بالصفائح الدموية متاح,blood_donation
+كيف أحجز موعد للتبرع بالدم,blood_donation
+هل يوجد مكافأة للتبرع بالدم,blood_donation
+أبغى أتبرع لأخوي,blood_donation
+ما مدة عملية التبرع,blood_donation
+هل أقدر أتبرع وأنا آخذ دواء,blood_donation
+ما الفترة بين تبرعين,blood_donation
+هل يوجد حملة تبرع بالدم,blood_donation
+أبغى أنظم حملة تبرع,blood_donation
+هل مسموح للنساء بالتبرع,blood_donation
+ما رقم بنك الدم,blood_donation
+كم وقت الانتظار في العيادة,wait_time
+متى دوري,wait_time
+كم الانتظار في الطوارئ,wait_time
+أبغى أعرف كم وقت باقي على دوري,wait_time
+كم عدد المرضى قبلي,wait_time
+الانتظار طويل,wait_time
+متى يجيني دوري,wait_time
+كم وقت الانتظار عند الدكتور,wait_time
+هل الانتظار طويل اليوم,wait_time
+أبغى أعرف متى يشوفني الدكتور,wait_time
+كم الوقت المتوقع للكشف,wait_time
+هل فيه ازدحام في العيادة,wait_time
+كم ساعة الانتظار في الاستقبال,wait_time
+متى يحين دوري في الطوارئ,wait_time
+أبغى أعرف وقت الانتظار المتوقع,wait_time
+هل الانتظار أكثر من ساعة,wait_time
+كيف أعرف رقم دوري,wait_time
+أبغى رقم الانتظار,wait_time
+هل يوجد نظام أرقام انتظار,wait_time
+كم وقت الانتظار في المختبر,wait_time
+أبغى أعرف ازدحام العيادة,wait_time
+ما متوسط وقت الانتظار,wait_time
+كم وقت الفحص يأخذ,wait_time
+متى يكون الدوام أقل ازدحاماً,wait_time
+هل الصباح أفضل من المساء للمجيء,wait_time
+هل عندكم رعاية منزلية,home_care
+أبغى دكتور يزورني في البيت,home_care
+هل الممرضة تجي للبيت,home_care
+كيف أطلب خدمة العناية المنزلية,home_care
+هل عندكم خدمة علاج في المنزل,home_care
+أبغى تمريض منزلي لوالدي,home_care
+هل يمكن تغيير الضمادة في البيت,home_care
+كيف أحجز زيارة منزلية من المستشفى,home_care
+هل عندكم خدمة العلاج الطبيعي المنزلي,home_care
+أبغى حقنة في البيت,home_care
+هل يمكن متابعة المريض في المنزل بعد العملية,home_care
+كم تكلفة الزيارة المنزلية,home_care
+هل طاقم التمريض يزور المنزل,home_care
+أبغى علاج منزلي لكبير السن,home_care
+هل عندكم خدمة قياس الضغط في البيت,home_care
+ما الخدمات التي تقدمونها في المنزل,home_care
+كيف أشترك في برنامج الرعاية المنزلية,home_care
+هل أقدر أطلب ممرضة تجي البيت,home_care
+أبغى خدمة جلسات العلاج الطبيعي في المنزل,home_care
+هل عندكم برنامج للمرضى المزمنين في المنزل,home_care
+ما رقم قسم الرعاية المنزلية,home_care
+أبغى رأي طبيب ثاني,second_opinion
+كيف آخذ رأي دكتور ثاني,second_opinion
+هل أقدر أراجع دكتور آخر لنفس الحالة,second_opinion
+أبغى استشارة طبية ثانية,second_opinion
+لا أثق بالتشخيص أبغى رأي آخر,second_opinion
+كيف أحصل على رأي متخصص آخر,second_opinion
+هل عندكم خدمة الرأي الثاني,second_opinion
+أبغى دكتور آخر يشوف تشخيصي,second_opinion
+الدكتور قال شيء مو متأكد منه أبغى رأي ثاني,second_opinion
+كيف أطلب مراجعة الحالة من متخصص آخر,second_opinion
+أبغى استشارة ثانية قبل العملية,second_opinion
+هل أقدر أتشاور مع أكثر من دكتور,second_opinion
+كيف أحجز استشارة رأي ثاني,second_opinion
+أبغى متخصص آخر يراجع ملفي الطبي,second_opinion
+هل خدمة الرأي الثاني مجانية,second_opinion
+أبغى رأي دكتور متخصص في نفس التخصص,second_opinion
+كيف أنقل ملفي لدكتور ثاني,second_opinion
+هل يمكن الحصول على رأي ثاني أونلاين,second_opinion
+أبغى استشارة دكتور ثاني في القلب,second_opinion
+ما هي إجراءات طلب الرأي الثاني,second_opinion
+أبغى دكتور يجي البيت,home_care
+هل عندكم ممرضة تجي المنزل,home_care
+أبغى رعاية منزلية لأمي بعد العملية,home_care
+خدمة المتابعة المنزلية متوفرة عندكم,home_care
+أبغى أحجز جلسة علاج طبيعي في البيت,home_care
+هل تقدمون خدمة التمريض المنزلي,home_care
+كيف أطلب ممرضة تزور والدي,home_care
+أبغى خدمة منزلية لمريض كبير السن,home_care
+هل يمكن قياس السكر في المنزل من قبلكم,home_care
+ما تكلفة الرعاية المنزلية,home_care
+هل تغطي الرعاية المنزلية الحقن اليومية,home_care
+أبغى برنامج رعاية منزلية لمريض مزمن,home_care
+كيف أتواصل مع قسم الرعاية المنزلية,home_care
+هل عندكم خدمة الغسيل الكلوي المنزلي,home_care
+أبغى طبيب يراجع والدتي في البيت,home_care
+أبغى رأي دكتور ثاني على التشخيص,second_opinion
+كيف أطلب استشارة ثانية,second_opinion
+هل يمكن مراجعة تشخيصي من متخصص آخر,second_opinion
+أبغى متخصص آخر يشوف تقريري,second_opinion
+هل خدمة الرأي الثاني متاحة عندكم,second_opinion
+أبغى دكتور ثاني يراجع ملفي قبل العملية,second_opinion
+كيف أحجز استشارة رأي طبي ثاني,second_opinion
+هل يوجد دكتور ثاني يراجع أشعتي,second_opinion
+أبغى رأي طبيب ثاني في الأورام,second_opinion
+هل أقدر آخذ رأي ثاني في نفس المستشفى,second_opinion
+أبغى تأكيد تشخيص من متخصص ثاني,second_opinion
+كم وقت الانتظار عند الدكتور اليوم,wait_time
+هل فيه ازدحام الحين في العيادة,wait_time
+كم رقم دوري في الانتظار,wait_time
+ايمتى يجيني دوري,wait_time
+كم الزمن المتبقي على موعدي,wait_time
+ودي أحجز موعد عند دكتور,book_appointment
+حابب أشوف دكتور هذا الأسبوع,book_appointment
+بغيت كشف طبي عاجل,book_appointment
+تكفى ساعدني أحجز موعد,book_appointment
+كيف أسوي حجز عند دكتور قلب,book_appointment
+ودي أسجل عند طبيب أسنان,book_appointment
+حابة أروح دكتور نساء,book_appointment
+بغيت موعد عند دكتور الحين,book_appointment
+وش أسوي عشان أحجز موعد,book_appointment
+ودي أتفق مع دكتور عظام,book_appointment
+أبي موعد بكرة الصبح,book_appointment
+ودي كشف روتيني بدون استعجال,book_appointment
+بغيت أراجع دكتور الجلدية,book_appointment
+كيف أحجز لأمي عند الدكتور,book_appointment
+أبغى أشوف دكتور مو بعدين الحين,book_appointment
+بغيت إلغاء حجزي,cancel_appointment
+ودي أفسخ الموعد وأحجز بوقت ثاني,cancel_appointment
+ما قادر أجي تكفى الغ الحجز,cancel_appointment
+كيف أسوي إلغاء موعدي,cancel_appointment
+أبغى أبدل موعدي لأسبوع ثاني,cancel_appointment
+وش أسوي عشان أغير الموعد,cancel_appointment
+بغيت أؤجل موعد أمي للأسبوع الجاي,cancel_appointment
+وش تخصص الأطباء عندكم,doctor_info
+ودي أعرف مين الدكتور الكفو في العظام,doctor_info
+فيه دكتور نساء الحين متاح,doctor_info
+وش تخصص الدكتور في الباطنية,doctor_info
+بغيت دكتور متخصص في أمراض السكري,doctor_info
+مين يعالج مشاكل الكلى عندكم,doctor_info
+وش أيام الدكتور سعد,doctor_info
+وين قسم الولادة بالضبط,department_info
+وش أقسام المستشفى,department_info
+بغيت أعرف وين المختبر,department_info
+وين الاستقبال الرئيسي,department_info
+نتائجي وش صار فيها,lab_results
+بغيت نتيجة تحليل الدم الكامل,lab_results
+امتى تجهز نتيجة فحص السكر,lab_results
+وش أسوي عشان أشوف نتائجي,lab_results
+كيف أحصل على نتيجة تحليل الغدة,lab_results
+ودي أجدد دوائي المزمن,prescription_info
+بغيت وصفة لدواء الضغط,prescription_info
+وش أسوي عشان أجدد الوصفة,prescription_info
+الحين المستشفى مفتوح,working_hours
+امتى يبدأ الدوام الصبح,working_hours
+وش أوقات الزيارة,working_hours
+يشتغلون يوم الجمعة الصبح,working_hours
+امتى يقفل الاستقبال,working_hours
+تأميني يشتغل عندكم,insurance_info
+وش شركات التأمين المقبولة,insurance_info
+بغيت أعرف إذا تأميني مقبول,insurance_info
+وش طرق الدفع عندكم,billing_payment
+كم تكلفة الكشف بدون تأمين,billing_payment
+بغيت أسوي فاتورة,billing_payment
+ودي أطلع سجلاتي الطبية,patient_records
+وش أسوي عشان أحصل على ملفي الطبي,patient_records
+بغيت تقرير لجهة العمل,patient_records
+هيه,greeting
+هلا شلونك,greeting
+زين وش تبغى,greeting
+هلا بيك وش تحتاج,greeting
+خلاص شكرا,goodbye
+زين ثانكيو,goodbye
+تمام خلاص مع السلامة,goodbye
+بالتوفيق يسلمو,goodbye
+عندي صداع خفيف بين فترة وفترة، أي دكتور أراجع؟,doctor_info
+من عندي طفح جلدي بسيط مين أشوف؟,doctor_info
+اذني توجعني شوي من امس، أي قسم أروح له؟,doctor_info
+عندي دوخة خفيفة بعد الأكل أحياناً مين يعالجني؟,doctor_info
+صوتي بح من كم يوم، أي دكتور مناسب؟,doctor_info
+عندي حكة بسيطة بالعين مين أراجع؟,doctor_info
+طفلي عنده سعال خفيف من يومين، أي دكتور أطفال أشوف؟,doctor_info
+عندي ألم بسيط في الركبة، مين أفضل دكتور أراجعه؟,doctor_info
+أحس بتعب خفيف من فترة، أي تخصص يناسب حالتي؟,doctor_info
+عندي حرقان بسيط بالمعدة أحياناً، مين الدكتور المناسب؟,doctor_info
+ظهري يوجعني شوي من الجلوس الطويل، أي دكتور أروح له؟,doctor_info
+بنتي عندها طفح بسيط بالجلد، أي دكتور تناسبها؟,doctor_info
+عندي احتقان بسيط بالحلق من يومين، مين أشوف؟,doctor_info
+أشعر بوخز خفيف في يدي أحياناً، أي تخصص مناسب؟,doctor_info
+عندي انتفاخ بسيط بالبطن بعد الأكل، مين الدكتور المناسب؟,doctor_info
+أعاني من أرق خفيف من فترة، أي دكتور أراجع؟,doctor_info
+عندي جفاف بسيط بالعين، مين دكتور العيون المناسب؟,doctor_info
+أحس بألم خفيف بالأسنان أحياناً، أي دكتور أروح له؟,doctor_info
+كتفي يوجعني من فترة كل ما أرفع شي، أي دكتور أناسب؟,doctor_info
+أحس بغثيان بعد الأكل من فترة، مين يشوفني؟,doctor_info
+والدي رجله تخدر من يومين بين فترة وفترة، أي قسم يناسبه؟,doctor_info
+حاس بحرقان بسيط بالعين من الشاشة كثير، مين أراجع؟,doctor_info
+عندي تساقط شعر ملاحظ من فترة، أي دكتور أروح له؟,doctor_info
+بس أبي أستفسر، عندي إمساك خفيف من كم يوم، مو شي مقلق بس حاب أتأكد,doctor_info
+جدتي تشتكي من دوخة بسيطة بس وهي واقفة، أي تخصص يناسبها؟,doctor_info
+الكحة ذابحتني من اسبوعين، أي دكتور أروح له؟,doctor_info
+رجلي تتورم شوي بنهاية اليوم من فترة، أي دكتور مناسب؟,doctor_info
+عندي حساسية جلدية تطلع وتروح من فترة طويلة، مين الدكتور المختص؟,doctor_info
+أختي دايماً تشتكي من معدتها بعد الأكل الحار، أي قسم تراجع؟,doctor_info
+صار لي شهرين وعندي وخز بسيط بالأصابع أحياناً، مين أراجع؟,doctor_info
+عندي رعشة خفيفة باليد أحياناً بس مو دايم، أي تخصص يشخصها؟,doctor_info
+محتاج مراجعة لأن نبضي يسرع شوي أحياناً بدون سبب واضح، مين المختص؟,doctor_info
+عندي جفاف بالجلد ملاحظ من الشتاء، أي دكتور أروح له؟,doctor_info
+زوجتي ظهرها يوجعها مع الحمل، تراجع مين؟,doctor_info
+ابني الصغير يشتكي من وجع بسيط بالأذن أحياناً، أي قسم أطفال يناسبه؟,doctor_info
+عندي رائحة فم مزعجة رغم التنظيف، مين الدكتور المناسب؟,doctor_info
+أشعر بثقل خفيف بالمعدة بعد الوجبات الكبيرة، أي تخصص يناسب؟,doctor_info
+عندي حكة خفيفة بفروة الراس من فترة، مين أراجع؟,doctor_info
+صوتي يتغير شوي أحياناً من الصباح، أي دكتور مختص أشوف؟,doctor_info
+عيني منتفخة من فترة من قلة النوم، مين يعالجها؟,doctor_info
+جفن عيني يرمش لحاله أحياناً من فترة، أي قسم يناسب هالحالة؟,doctor_info
+فكي يعورني وقت الأكل، مين المختص المناسب؟,doctor_info
+حاب أستفسر عن دوار بسيط يجيني وأنا أقوم بسرعة، أي دكتور أراجع؟,doctor_info
+أخوي دايماً يطلع له طفح بعد الحلاقة، أي دكتور جلدية يناسبه؟,doctor_info
+عندي برودة بأطراف أصابعي أحياناً بالشتاء، مين أشوف؟,doctor_info
+أحس بضيق بسيط بالتنفس بس وقت الرياضة فقط، أي تخصص يفحصه؟,doctor_info
+صوتي رايح من كثر الكلام، أي عيادة أروح؟,doctor_info
+جدي صار ينسى الأشياء الحديثة من فترة، أي قسم يناسبه؟,doctor_info
+لسعتني نحلة وجسمي كله متورم وما أقدر أتنفس زين,emergency
+زوجتي حامل وبدأ لها مخاض مبكر ووجع شديد,emergency
+انحرقت بمادة كيميائية والجلد يتقشر,emergency
+صداع قوي جدا ما صار لي مثله بحياتي مع تنميل باليد,emergency
+ابني عمره سنتين حرارته وصلت 40 ومتشنج,emergency
+تعرضت لضربة قوية على راسي وأتقيأ باستمرار، ايش أسوي؟,emergency
+أبي يتألم بشدة من بطنه ما يقدر يقف، وين أروح فيه بسرعة؟,emergency
+انقطع نفسي فجأة وصدري يضغط علي بشدة,emergency
+جروح عميقة من اعتداء والدم كثير,emergency
+زميلي عنده ضربة شمس شديدة وفاقد وعيه جزئياً، وش أسوي الحين؟,emergency
+أبغى أتكلم مع موظف,human_escalation
+أريد التحدث مع شخص حقيقي,human_escalation
+ممثل خدمة العملاء لو سمحت,human_escalation
+حولني لموظف من فضلك,human_escalation
+أبغى إنسان مو بوت,human_escalation
+ما أبغى أتكلم مع الروبوت أبغى موظف,human_escalation
+تعبت من الشات بوت أبغى حد يساعدني,human_escalation
+البوت ما يفهمني حولني لشخص,human_escalation
+أبغى أتكلم مع المسؤول,human_escalation
+ممكن أتكلم مع أحد الموظفين,human_escalation
+أبغى الدعم البشري,human_escalation
+هل يمكن التحدث مع موظف حقيقي؟,human_escalation
+بس أبغى حد يرد علي مو رد آلي,human_escalation
+أبغى شخص من فريق الدعم,human_escalation
+حولوني لموظف استقبال,human_escalation
+أبغى أكلم مشرف,human_escalation
+عايز أتكلم مع إنسان مو نظام آلي,human_escalation
+أنا محتاج مساعدة من شخص حقيقي مو بوت,human_escalation
+الرد الآلي ما يكفيني أبغى موظف,human_escalation
+أبغى التحدث مع فريق الدعم مباشرة,human_escalation
+ما تقدر تساعدني، أبغى أتكلم مع حد ثاني,human_escalation
+أبغى موظف يتابع طلبي بنفسه,human_escalation
+رجاءً وصلني بموظف,human_escalation
+أبي حد من البشر يرد علي,human_escalation
+أبغى أتواصل مع شخص من المستشفى مباشرة,human_escalation
+الذكاء الاصطناعي ما يفيدني أبغى موظف,human_escalation
+أبغى أتحدث مع شخص يقدر يساعدني فعلياً,human_escalation
+عندي استفسار معقد أبغى موظف مختص,human_escalation
+البوت ما يقدر يحل مشكلتي أبغى موظف,human_escalation
+من فضلك أبغى أتكلم مع أحد غير البوت,human_escalation
+أبغى أوصل لموظف بشري الحين,human_escalation
+حد يقدر يكلمني من غير ما يكون بوت؟,human_escalation
+أبغى الدردشة مع موظف مباشرة,human_escalation
+ممكن تحولني لشخص مختص بدل الرد التلقائي,human_escalation
+أفضل التحدث مع موظف عن البوت,human_escalation
+أبغى أشتكي على موظف الاستقبال,complaint
+موظف كان فظ معي أبغى أبلغ عنه,complaint
+من الموظف المسؤول عن قسم الأشعة,doctor_info
+كم عدد الأطباء المناوبين الليلة,doctor_info
+أبغى أحجز مع دكتور ثاني يراجع نفس تشخيصي,second_opinion
+ودي أحدد موعد مع طبيب آخر يشوف حالتي اللي شخصوها,second_opinion
+أبغى موعد عند دكتور ثاني بخصوص نفس مرضي الحالي,second_opinion
+التشخيص اللي عندي مب مرتاح له أبغى دكتور ثاني يتأكد منه,second_opinion
+حاب دكتور مختلف يراجع نفس ملفي قبل ما أسوي القرار,second_opinion
+أبغى أعرف رأي طبيب ثاني في نفس الفحوصات اللي سويتها,second_opinion
+ودي أسمع من دكتور ثاني قبل أوافق على العملية المقترحة,second_opinion
+هل أقدر أاخذ موعد ثاني عند مختص غير اللي شخص حالتي,second_opinion
+أبغى أتأكد من كلام الدكتور الأول عن طريق دكتور ثاني,second_opinion
+حابة أعرض ملفي على طبيب آخر يعطيني رأيه المستقل,second_opinion
+ليش الانتظار طويل اليوم بالذات,wait_time
+هل يمديني أحجز وقت محدد بدل الانتظار العشوائي,wait_time
+كم يفرق الوقت بين الانتظار صباحاً ومساءً,wait_time
+متى أفضل وقت أجي علشان الانتظار يكون أقل,wait_time
+هل الانتظار يطول أكثر في نهاية الأسبوع,wait_time
+كم يستغرق الانتظار لو جيت بدون موعد مسبق,wait_time
+هل فيه أولوية انتظار للحالات الطارئة بس,wait_time
+وش سبب تأخر الدور اليوم,wait_time
+هل أقدر أجيب أكل بيتي للمريض وقت الزيارة,visitor_info
+وين ألقى غرفة الانتظار المخصصة لأهل المرضى,visitor_info
+هل فيه حد أقصى لعدد مرات الزيارة باليوم,visitor_info
+أبغى أعرف إذا أقدر أزور بدون موعد مسبق,visitor_info
+هل يسمح بدخول أكثر من زائر بنفس الوقت,visitor_info
+وش الأغراض الممنوع إدخالها وقت الزيارة,visitor_info
+هل تختلف أوقات الزيارة حسب القسم,visitor_info
+أبغى أعرف كيف أشتكي رسمياً مو بس أسأل عن القسم,complaint
+التصرف اللي شفته اليوم مو لائق أبغى أوثقه رسمياً,complaint
+حاب أرفع الموضوع لجهة مسؤولة داخل المستشفى,complaint
+كيف أضمن إن شكواي توصل للإدارة مو بس تسجل,complaint
+أبغى أتابع نتيجة شكوى قدمتها بالسابق,complaint
+التجربة اللي مريت فيها اليوم تستاهل شكوى رسمية,complaint
+كم تكلفة زيارة الممرضة لتغيير الضماد بالبيت,home_care
+أبغى أعرف سعر خدمة العناية الصحية المنزلية الشهرية,home_care
+أبغى متابعة علاج والدتي المزمن عن طريق زيارة منزلية دورية,home_care
+هل تقدرون توصلون العلاج الوريدي للمريض في بيته,home_care
+كيف أتواصل مع قسم الرعاية المنزلية لجدولة زيارة ممرض,home_care
+وش رقم قسم متابعة الحالات في المنازل,home_care
+أبغى دكتور يفحص جدي في البيت لأنه ما يقدر يتنقل,home_care
+هل عندكم دكتور مختص يعاين المرضى في منازلهم,home_care
+هل تشمل الزيارة المنزلية قياس السكر والضغط دوري,home_care
+كم مرة أقدر أطلب زيارة منزلية بالأسبوع للمتابعة,home_care
+وين موقع بنك الدم الرئيسي عشان أروح أتبرع,blood_donation
+هل بنك الدم يفتح متأخر عشان أقدر أتبرع بعد الدوام,blood_donation
+كيف أتواصل مع بنك الدم لحجز موعد تبرع,blood_donation
+من عمر كم إلى كم مسموح لي أتبرع بالدم,blood_donation
+هل فيه حد أدنى للعمر عشان أتبرع بدمي,blood_donation
+وش الشروط الصحية المطلوبة قبل التبرع بالدم,blood_donation
+هل كبار السن يقدرون يتبرعون بالدم,blood_donation
+أبغى صورة إلكترونية من ملفي الطبي ترسل على الإيميل,patient_records
+كيف أطلب تقرير طبي مفصل يشمل ملاحظات الطبيب,patient_records
+أبغى نسخة مصدقة من تقريري الطبي لاستخدامها في المحكمة,patient_records
+هل أقدر أطلب ملفي الطبي بعد مرور سنوات من آخر زيارة,patient_records
+أبغى تقرير التخدير الخاص بعمليتي السابقة,patient_records
+كيف أحصل على تقرير التمريض أثناء فترة تنويمي,patient_records
+أبغى نسخة من نموذج الموافقة اللي وقعته قبل العملية,patient_records
+هل يمكن إرسال ملفي الطبي مباشرة لمستشفى ثاني إلكترونياً,patient_records
+أبغى بطاقة التطعيمات الخاصة بابني للمدرسة,patient_records
+كيف أطلب تقرير طبي مترجم للإنجليزي,patient_records
+أبغى ملخص حالتي عشان أراجع دكتور مختص في الخارج,patient_records
+هل أقدر أستلم ملفي الطبي بالبريد,patient_records
+أبغى تصحيح معلومة خاطئة مسجلة في ملفي الطبي,patient_records
+كم المدة اللي يحتفظون فيها بالسجلات الطبية القديمة,patient_records
+هل أقدر أطلب سجلاتي الطبية عن طريق التطبيق,patient_records
+أبغى نسخة ثانية من التقرير لأني فقدت الأصلية,patient_records
+كيف أطلب استخراج ملفي الطبي بشكل مستعجل قبل السفر,patient_records
+هل يوجد رسوم إضافية للاستخراج المستعجل,patient_records
+أبغى إرسال تقريري الطبي مباشرة لشركة التأمين,patient_records
+هل السجلات الطبية سرية ولا أي حد يقدر يطلبها,patient_records
+هل أقدر أطلب ملفي الطبي عن طريق الهاتف,patient_records
+وش المستندات المطلوبة عشان أستلم ملفي الطبي,patient_records
+أبغى تقرير التشريح المرضي لعينة الخزعة,patient_records
+هل يشمل الملف الطبي ملاحظات الممرضات أيضاً,patient_records
+أبغى خطاب تحويل لدكتور مختص خارج المستشفى,patient_records
+كيف أتابع طلب سبق أن قدمته لاستخراج ملفي,patient_records
+أبغى استخراج ملف طبي لابنتي القاصر,patient_records
+هل يقدر قريبي يستلم ملفي الطبي نيابة عني,patient_records
+أبغى نسخة ورقية مو إلكترونية من تقريري,patient_records
+هل فيه إعفاء من رسوم استخراج الملف لأصحاب الدخل المحدود,patient_records
+أبغى تقرير العملية كامل بالتفاصيل الجراحية,patient_records
+كيف أطلب تحديث بياناتي الشخصية في ملفي الطبي,patient_records
+أبغى صورة من تقرير الأشعة القديم من خمس سنوات,patient_records
+هل أقدر أطلع على ملفي الطبي بدون موعد مسبق,patient_records
+أبغى خطاب يثبت تشخيصي لتقديمه للموارد البشرية,patient_records
+كيف أطلب سجل جميع الأدوية اللي وصفت لي من قبل,patient_records
+أبغى تقرير طبي شامل لتقديمه لجهة تأمين خارجية,patient_records
+هل يمكن استلام الملف الطبي في نفس اليوم,patient_records
+أبغى نسخة من تقرير المتابعة بعد الولادة,patient_records
+كيف أطلب إلغاء طلب استخراج ملف سبق أن قدمته,patient_records
+أبغى معرفة حالة طلب ملفي الطبي اللي قدمته أمس,patient_records
+هل أقدر أطلب سجلاتي الطبية من فرع ثاني للمستشفى,patient_records
+أبغى تقرير طبي يوضح فترة الإجازة المرضية,patient_records
+كيف أحصل على نسخة من نتيجة تحليل كنت سويته قبل سنتين,patient_records
+أبغى استخراج شهادة ميلاد طبية لمولودي الجديد,patient_records
+هل تقدرون ترسلون تقريري الطبي عن طريق الفاكس,patient_records
+أبغى معرفة إذا ملفي الطبي يشمل تاريخ العائلة المرضي,patient_records
+هل التأمين يغطي المتابعة الدورية للأمراض المزمنة,insurance_info
+هل يشترط الحصول على موافقة مسبقة من التأمين قبل العملية,insurance_info
+كم نسبة تحمل المريض من الفاتورة مع هذا التأمين,insurance_info
+هل التأمين يغطي جلسات العلاج الطبيعي وكم عدد الجلسات المسموح,insurance_info
+هل يوجد فترة انتظار قبل ما يبدأ التأمين الجديد يغطي,insurance_info
+هل التأمين يغطي الحالات المرضية الموجودة قبل التعاقد,insurance_info
+كيف أضيف أطفالي الرضع لبوليصة التأمين,insurance_info
+ما هو السن الأقصى لتغطية الأبناء ضمن تأمين الوالد,insurance_info
+هل فقدت بطاقة التأمين، كيف أطلب بدل فاقد,insurance_info
+تأميني قارب على الانتهاء، كيف أجدده من عندكم,insurance_info
+هل أقدر أشوف رصيد التغطية المتبقي من تأميني,insurance_info
+كيف أعترض على مطالبة تأمين تم رفضها,insurance_info
+هل التأمين يغطي زيارة غرفة الطوارئ,insurance_info
+هل التأمين يغطي خدمات التمريض المنزلي بعد الخروج من المستشفى,insurance_info
+هل التأمين يشمل الفحوصات النفسية والاستشارات,insurance_info
+هل يغطي التأمين تكلفة النظارات الطبية,insurance_info
+هل يوجد تغطية تأمينية للتطعيمات الموسمية,insurance_info
+هل التأمين يغطي سيارة الإسعاف في حالات الطوارئ,insurance_info
+هل يقبل المستشفى التأمين الحكومي,insurance_info
+أنا على تأشيرة زيارة، هل عندكم تأمين يناسب حالتي,insurance_info
+هل تأمين المتقاعدين له تغطية خاصة عندكم,insurance_info
+هل التأمين يغطي الطب البديل والإبر الصينية,insurance_info
+أبغى ترجمة مستندات التأمين الخاصة بي للإنجليزي,insurance_info
+كيف أحول بوليصتي من فردية إلى عائلية,insurance_info
+هل أقدر أتأكد من أهليتي التأمينية قبل ما أحجز الموعد,insurance_info
+هل التأمين يغطي تحليل سويته في مختبر خارجي,insurance_info
+هل التأمين يغطي عمليات التجميل,insurance_info
+ما هو الحد الأقصى للتغطية في الزيارة الواحدة,insurance_info
+وش رقم خدمة عملاء شركة التأمين المعتمدة عندكم,insurance_info
+هل نسبة التحمل تختلف من قسم لقسم,insurance_info
+هل تحتاجون موافقة مسبقة لعمليات القلب تحديداً,insurance_info
+كم تستغرق شركة التأمين عشان ترد لي المبلغ المدفوع,insurance_info
+هل مولودي الجديد يدخل تلقائياً ضمن تأمين والدته,insurance_info
+غيرت شركة التأمين أثناء فترة العلاج، وش الحل,insurance_info
+هل التأمين يغطي التمريض المنزلي بعد الولادة,insurance_info
+أبغى قائمة بالأطباء المتعاقدين مع شبكة التأمين عندي,insurance_info
+هل يشترط التأمين إحالة من طبيب عام قبل زيارة الأخصائي,insurance_info
+هل التأمين يقبل في الفروع الثانية للمستشفى,insurance_info
+هل يوجد تطبيق أقدر أتابع فيه مطالبات التأمين,insurance_info
+هل التأمين يغطي علاج أمراض الأسنان التجميلية,insurance_info
+هل يوجد حد أدنى من الاشتراك عشان يشمل الوالدين كبار السن,insurance_info
+هل خدمة الدفع المباشر متوفرة بدون ما أدفع من جيبي,insurance_info
+هل التأمين يغطي جراحة العيون بالليزر,insurance_info
+أبغى معرفة إذا تأميني يشمل تكاليف النقل بين المستشفيات,insurance_info
+هل التأمين يغطي جلسات التغذية العلاجية,insurance_info
+كيف أعرف إذا تعاقد التأمين انتهى فعلياً أو لسا فعال,insurance_info
+هل موظفي الشركة المؤمنين معي يقدرون يراجعون بدون تحويل,insurance_info
+هل يرجعون لي مبلغ الوديعة إذا ألغيت العملية,billing_payment
+أبغى فاتورة رسمية تصلح للاستقطاع الضريبي,billing_payment
+الشركة اللي أشتغل فيها تتكفل بالفاتورة، كيف تتم هذي العملية,billing_payment
+هل أقدر أقسم الفاتورة بين التأمين والدفع الشخصي,billing_payment
+أنا مقيم أجنبي، هل الأسعار تختلف بالنسبة لي,billing_payment
+هل يوجد بوابة إلكترونية أقدر أسدد فيها الفواتير أونلاين,billing_payment
+كم مدة خطة التقسيط المتاحة للعلاج,billing_payment
+هل فيه غرامة تأخير إذا ما سددت الفاتورة بوقتها,billing_payment
+أبغى أعرف المبلغ المتبقي على حسابي بالضبط,billing_payment
+كيف أحول من الدفع النقدي إلى تحويل بنكي,billing_payment
+كم تكلفة تنظير المعدة,billing_payment
+كم سعر جلسة العلاج الطبيعي الواحدة,billing_payment
+كم تكلفة الولادة القيصرية,billing_payment
+كم تكلفة حشو ضرس عادي,billing_payment
+كم تكلفة عملية صغيرة تحت التخدير الموضعي,billing_payment
+أبغى فاتورة مفصلة توضح كل بند على حدة,billing_payment
+هل أقدر ألغي رسوم الإلغاء إذا كان الإلغاء لظرف طارئ,billing_payment
+هل التكلفة تختلف للمرضى غير السعوديين,billing_payment
+هل عندكم خصم خاص لموظفي شركات معينة,billing_payment
+كم تكلفة استشارة الرأي الطبي الثاني,billing_payment
+إذا ألغيت العملية بعد دفع العربون، هل أرجع فلوسي,billing_payment
+هل تكلفة الدواء تحسب مع الاستشارة أو بفاتورة منفصلة,billing_payment
+هل التحاليل المخبرية تفوتر منفصلة عن الكشف,billing_payment
+هل يوجد باقة عائلية بسعر مخفض للفحص الشامل,billing_payment
+هل عندكم عروض موسمية على الفحوصات,billing_payment
+هل السعر يختلف بين أيام الأسبوع ونهاية الأسبوع,billing_payment
+هل أقدر أستخدم كوبون خصم عند الدفع,billing_payment
+كم تكلفة نقل المريض بسيارة الإسعاف,billing_payment
+هل فيه دعم حكومي يغطي جزء من تكلفة بعض العلاجات,billing_payment
+أبغى تأكيد التكلفة الكاملة قبل ما أحجز العملية,billing_payment
+هل أقدر أقسم الفاتورة بين أفراد العائلة,billing_payment
+أبغى عرض سعر رسمي قبل إجراء العملية الاختيارية,billing_payment
+هل تختلف التكلفة إذا خرجت من المستشفى نفس اليوم أو بت ليلة,billing_payment
+هل فيه رسوم إضافية لاستعجال نتيجة التحليل,billing_payment
+كيف أعرف سعر الصرف إذا دفعت بعملة أجنبية,billing_payment
+هل تكلفة العملية تشمل جلسة المتابعة بعدها,billing_payment
+هل الدفع نقدا يعطيني خصم عن البطاقة,billing_payment
+أبغى تفاصيل الحساب البنكي عشان أسدد تحويل,billing_payment
+هل يمكن تجزئة سداد الوديعة قبل العملية,billing_payment
+كم تكلفة تركيب الأسنان,billing_payment
+كم رسوم فحص ما قبل الزواج,billing_payment
+هل يوجد رسوم على إعادة جدولة الموعد,billing_payment
+أبغى إيصال إلكتروني يرسل على الجوال مباشرة,billing_payment
+هل تقبلون الدفع بالعملات الأجنبية نقداً,billing_payment
+كم تكلفة إزالة الجبس بعد الكسر,billing_payment
+هل يوجد سقف أقصى للمبلغ اللي أقدر أقسطه,billing_payment
+أبغى معرفة إذا فيه رسوم خدمة إضافية على الدفع الإلكتروني,billing_payment
+أبغى الاتصال المباشر مع أحد الموظفين وليس عن طريق الشات,human_escalation
+حولوني للدعم الفني البشري لو سمحتوا,human_escalation
+أبغى أحد يتصل فيّ من فريق خدمة العملاء,human_escalation
+البوت يكرر نفس الجواب، أبغى موظف يفهم طلبي,human_escalation
+أبغى أتكلم مع مشرف القسم مباشرة,human_escalation
+وش رقم الخط المباشر لموظف بشري,human_escalation
+أبغى دردشة حية مع موظف الآن,human_escalation
+طلبي معقد ومحتاج موظف مختص يتابعه بنفسه,human_escalation
+أبغى إنسان يرد علي عن طريق الواتساب مو بوت,human_escalation
+الشات بوت ما يحل مشكلتي، وصلوني بشخص فوراً,human_escalation
+أبغى موظف يتصل فيّ خلال ربع ساعة,human_escalation
+تكلمت مع البوت أكثر من مرة بدون فايدة، أبغى موظف,human_escalation
+حابب أتواصل مع خدمة العملاء البشرية مباشرة,human_escalation
+أبغى أحد من الإدارة يرد على استفساري بنفسه,human_escalation
+البوت ما يتكلم لهجتي صح، أبغى موظف يفهمني,human_escalation
+أبغى موظف استقبال يكلمني بدل الرد الآلي,human_escalation
+من البداية أبغى موظف مو بوت,human_escalation
+أبغى موظف يشرح لي الموضوع بالتفصيل,human_escalation
+أرسل لي رقم أتواصل عليه مع موظف حقيقي,human_escalation
+أبغى أحد يتابع معي المشكلة شخصياً مو رسالة آلية,human_escalation
+عطاني البوت معلومة غلط أكثر من مرة، أبغى موظف,human_escalation
+أبغى محادثة مباشرة بدون وسيط آلي,human_escalation
+أبغى التحدث مع أحد فريق الجودة,human_escalation
+حد يقدر يحولني لموظف بدل ما أضيع وقتي مع البوت,human_escalation
+أبغى مسؤول يتابع طلبي شخصياً,human_escalation
+أبغى الدعم عن طريق مكالمة هاتفية مو شات,human_escalation
+البوت ما يقدر يساعدني بموضوعي، أبغى شخص فعلي,human_escalation
+أبغى موظف يرد علي بأسرع وقت ممكن,human_escalation
+حولني لخدمة العملاء الحقيقية حالاً,human_escalation
+أبغى أتكلم مع أحد يقدر ياخذ قرار مو بوت,human_escalation
+طلبي حساس وأبغى موظف يتعامل معه مباشرة,human_escalation
+أبغى فريق الدعم يتواصل معي بدل الرسائل الجاهزة,human_escalation
+حد بشري يقدر يرد علي هنا؟,human_escalation
+أبغى موظف يشوف حالتي بنفسه مو نظام آلي,human_escalation
+أبغى التحدث مع أحد الموظفين عبر الهاتف,human_escalation
+البوت مايكفي، وصلوني بموظف الحين لو سمحتوا,human_escalation
+أبغى موظف يتابع معي لين نحل المشكلة,human_escalation
+حابب حد يكلمني شخصياً مو رسائل تلقائية,human_escalation
+أبغى موظف الدعم الفني يتدخل بنفسه,human_escalation
+أبغى إنسان حقيقي يسمعني مو برنامج,human_escalation
+البوت ما يعطيني إجابة واضحة، حولوني لموظف,human_escalation
+أبغى أتواصل مباشرة مع أحد المسؤولين بالمستشفى,human_escalation
+طلبت مرتين من البوت وما تحل، أبغى موظف الآن,human_escalation
+أبغى أحد يتكفل بطلبي شخصياً مو رد جاهز,human_escalation
+ودي أتكلم مع موظف بدل ما أكرر كلامي للبوت,human_escalation
+هل فيه أعراض جانبية بعد التبرع بالدم,blood_donation
+كم مدة الراحة اللازمة بعد التبرع,blood_donation
+هل التبرع بالدم يسبب دوخة أو تعب,blood_donation
+أبغى شهادة تثبت أني تبرعت بالدم,blood_donation
+هل فصيلتي متوافقة مع كل الفصائل عند التبرع,blood_donation
+هل التبرع بالبلازما يختلف عن التبرع بالدم الكامل,blood_donation
+وين تتوفر سيارة التبرع المتنقلة هذا الأسبوع,blood_donation
+هل أقدر أتبرع وأنا صايم في رمضان,blood_donation
+عملت وشم من فترة قريبة، هل أقدر أتبرع,blood_donation
+سافرت قبل شهر، هل يأثر هذا على تبرعي,blood_donation
+آخذ حبوب مضاد حيوي، هل أقدر أتبرع الحين,blood_donation
+أنا مرضعة، هل أقدر أتبرع بالدم,blood_donation
+أدخن، هل التدخين يمنعني من التبرع,blood_donation
+عندي سكري مسيطر عليه، هل أقدر أتبرع,blood_donation
+هل أقدر أتبرع لنفسي قبل عمليتي لاستخدامه لاحقاً,blood_donation
+هل التبرع بالدم يخليني أعرف فصيلة دمي مجاناً,blood_donation
+هل التبرع متاح بدون حجز موعد مسبق,blood_donation
+هل التسجيل للتبرع متاح أونلاين,blood_donation
+هل أستلم تقرير الفحوصات بعد التبرع,blood_donation
+هل عملية التبرع مؤلمة,blood_donation
+كم يوم أحتاج عشان أتعافى بعد التبرع,blood_donation
+هل يتواصلون معي بعد التبرع للمتابعة,blood_donation
+هل التبرع بالدم يأثر على أدائي الرياضي,blood_donation
+أبغى أنظم حملة تبرع لموظفي شركتنا,blood_donation
+هل عندكم بنك دم مخصص للأطفال حديثي الولادة,blood_donation
+محتاجين فصيلة نادرة بشكل عاجل، كيف أتبرع,blood_donation
+كم كيس دم يؤخذ مني في كل مرة أتبرع,blood_donation
+هل شروط التبرع بالصفائح تختلف عن الدم العادي,blood_donation
+هل أقدر أعرف مين استفاد من تبرعي,blood_donation
+هل التبرع بالدم متاح لطلاب الجامعة بخصم أو مزايا,blood_donation
+هل بنك الدم يشتغل على مدار الساعة,blood_donation
+هل فيه توصيل أو مواصلات لمركز التبرع,blood_donation
+سويت عملية جراحية قبل فترة، هل أقدر أتبرع الحين,blood_donation
+أصبت بكورونا قبل شهرين، هل أقدر أتبرع الحين,blood_donation
+كم المدة اللي لازم أنتظرها بعد الوشم عشان أتبرع,blood_donation
+هل نقص الحديد يمنعني من التبرع بالدم,blood_donation
+أبحث عن متبرع بفصيلة نادرة لقريبي، كيف أطلب هذا,blood_donation
+كيف أتأكد إن دمي التبرعي فعلاً استخدم لمريض,blood_donation
+هل عندكم برنامج مكافآت للمتبرعين المتكررين,blood_donation
+هل يوجد تطبيق أتابع فيه سجل تبرعاتي السابقة,blood_donation
+هل الحمل يمنع المرأة من التبرع بالدم مستقبلاً,blood_donation
+كم تستغرق كل مرحلة من مراحل عملية التبرع بالكامل,blood_donation
+هل أقدر أتبرع إذا عندي حساسية موسمية بسيطة,blood_donation
+كم وقت الانتظار المتوقع في قسم الأشعة,wait_time
+كم يستغرق الانتظار عند الصيدلية لاستلام الدواء,wait_time
+هل فيه إشعار على الجوال لما يقرب دوري,wait_time
+هل تقدرون ترسلون رسالة نصية قبل دوري بشوي,wait_time
+هل يعرض وقت الانتظار على شاشة في الاستقبال,wait_time
+هل وقت الانتظار يختلف بين فروع المستشفى,wait_time
+هل الحجز المسبق يضمن عدم الانتظار نهائياً,wait_time
+كم وقت الانتظار في عيادة الأطفال بالذات,wait_time
+هل الانتظار يطول أكثر في رمضان,wait_time
+هل الانتظار يطول في العطلات الرسمية,wait_time
+هل فيه أولوية انتظار لكبار السن وذوي الإعاقة,wait_time
+هل صف الصيدلية منفصل عن صف العيادات,wait_time
+ما متوسط وقت الانتظار حسب أيام الأسبوع,wait_time
+هل أقدر أطلع أشوف وضع الطابور من بعيد قبل ما أوصل,wait_time
+هل انتظار المريض الجديد أطول بسبب التسجيل,wait_time
+هل التأخير اليوم بسبب نقص الموظفين,wait_time
+هل أقدر أطلع من المستشفى وأرجع قبل يجيني دوري,wait_time
+هل وقت الانتظار تحسن بعد النظام الجديد,wait_time
+هل فيه خدمة سريعة مقابل رسوم إضافية,wait_time
+هل يعلن عن الدور بمكبر الصوت,wait_time
+هل وقت الانتظار يعتمد على سرعة الدكتور نفسه,wait_time
+إذا وصلت بدري بموعد متأخر، هل يقدم دوري,wait_time
+هل الوقت المعروض على الشاشة دقيق فعلاً,wait_time
+فيه صالة انتظار مريحة إذا طال الوقت,wait_time
+هل استلام نتائج التحليل من الاستقبال له طابور منفصل,wait_time
+كم وقت انتظار قسم الولادة,wait_time
+هل الانتظار في القطاع الخاص أقل من الحكومي,wait_time
+هل ترسلون تذكير نصي قريب من دوري,wait_time
+هل فيه أولوية للأمهات اللي معهن أطفال رضع,wait_time
+هل فيه عداد تنازلي يوضح كم باقي على دوري,wait_time
+هل الحالات الطارئة تأخر باقي المرضى في الطابور,wait_time
+وين ألقى نظام الأرقام الإلكتروني عشان آخذ دوري,wait_time
+هل متوسط وقت الانتظار منشور بموقعكم,wait_time
+كم وقت انتظار الحالات اللي بدون موعد في الطوارئ تحديداً,wait_time
+هل نظام الأرقام يبدأ من جديد كل يوم,wait_time
+كيف أعرف إذا فاتني دوري وأنا مسجل,wait_time
+هل الانتظار أطول في بداية الدوام أو آخره,wait_time
+هل فيه استراحة للمرضى المنتظرين لفترة طويلة,wait_time
+متى يكون أقل ازدحام لعيادة الأسنان تحديداً,wait_time
+هل أقدر أتابع رقم دوري من التطبيق وأنا في السيارة,wait_time
+هل تختلف مدة الانتظار حسب نوع التأمين,wait_time
+كم متوسط الانتظار لأول مراجعة مقارنة بالمراجعة المتكررة,wait_time
+أبغى رأي ثاني بخصوص حالة نادرة شخصوها لي,second_opinion
+هل أقدر آخذ الرأي الثاني عن طريق مكالمة فيديو,second_opinion
+هل أحتاج تحويل من الدكتور الأول عشان آخذ رأي ثاني,second_opinion
+هل لازم أجيب تقاريري وأشعتي بنفسي للرأي الثاني,second_opinion
+أخذت رأيين مختلفين من دكتورين، كيف أوفق بينهم,second_opinion
+أبغى عرض حالتي على لجنة طبية للمراجعة,second_opinion
+هل يوجد استشاري زائر من الخارج أقدر آخذ رأيه,second_opinion
+أبغى رأي ثاني بخصوص تشخيص ابني,second_opinion
+قالوا لازم عملية، أبغى رأي ثاني قبل ما أوافق,second_opinion
+أبغى رأي ثاني في خطة العلاج المقترحة لي,second_opinion
+أبغى رأي ثاني بخصوص خطة علاج السرطان,second_opinion
+أبغى رأي ثاني في التشخيص النفسي اللي أعطوني إياه,second_opinion
+أبغى تقرير مكتوب من الرأي الثاني,second_opinion
+هل أقدر آخذ الرأي الثاني من دكتور بفرع ثاني للمستشفى,second_opinion
+أبغى رأي ثاني بخصوص شهادة اللياقة الطبية اللي أعطوني,second_opinion
+والدي كبير بالسن وأبغى له رأي ثاني في حالته,second_opinion
+أبغى الرأي الثاني بدون ما أذكر رأي الدكتور الأول عشان ما يتأثر,second_opinion
+أبغى رأي ثاني بسرعة قبل موعد العملية القريب,second_opinion
+هل الدكتور الثاني يعيد نفس الفحوصات أو يكتفي بالموجود,second_opinion
+أبغى رأي ثاني بخصوص إصابة ابني وقت الولادة,second_opinion
+هل هذي الخدمة متاحة لكل المرضى أو حالات معينة بس,second_opinion
+أبغى رأي دكتورة ثانية غير اللي راجعت حالتي,second_opinion
+شخصوا حالتي في مستشفى ثاني، أبغى رأيكم فيها,second_opinion
+أبغى رأي ثاني بخصوص طريقة علاج الكسر,second_opinion
+عندي كتلة صغيرة وأبغى أتأكد برأي ثاني إذا خطيرة,second_opinion
+عندي قلق من أعراض جانبية للدواء، أبغى رأي ثاني,second_opinion
+أبغى الدكتور الأول ما يعرف إني أخذت رأي ثاني,second_opinion
+كم يستغرق ترتيب موعد الرأي الثاني,second_opinion
+أبغى رأي ثاني قبل اتخاذ قرار عملية العيون,second_opinion
+نتيجة السونار مو واضحة، أبغى رأي ثاني فيها,second_opinion
+أبغى رأي ثاني بخصوص حالة جلدية مزمنة,second_opinion
+أبغى رأي ثاني بخصوص ضرورة عملية استبدال المفصل,second_opinion
+هل أقدر أطلب رأي ثاني حتى لو التشخيص من مستشفى حكومي,second_opinion
+أبغى استشارة ثانية توضح لي كل الخيارات المتاحة,second_opinion
+أبغى مقارنة رأي الدكتور الحالي مع رأي متخصص مختلف,second_opinion
+حابب أعرف إذا في تعارض بين رأي الدكتورين قبل القرار,second_opinion
+أبغى رأي ثاني في تشخيص حساسية غامضة عندي من فترة,second_opinion
+هل يحق لي طلب رأي ثاني أكثر من مرة لنفس الحالة,second_opinion
+أبغى موعد استشارة ثانية بأقرب وقت ممكن هذا الأسبوع,second_opinion
+هل يوجد نظام لباس معين وقت الزيارة,visitor_info
+هل يحتاج الزائر يجيب هويته وقت الدخول,visitor_info
+كم شخص مسموح يدخلون الغرفة بنفس اللحظة,visitor_info
+هل مسموح بإدخال الورد والهدايا للمريض,visitor_info
+هل أوقات الزيارة تختلف بين الغرفة الخاصة والمشتركة,visitor_info
+هل يسمح لغير الأقارب بزيارة المريض,visitor_info
+هل التصوير أو الفيديو مسموح وقت الزيارة,visitor_info
+هل الزائر المصاب بزكام يمنع من الدخول,visitor_info
+هل تمدد أوقات الزيارة لأهالي من خارج المدينة,visitor_info
+هل يوجد خيار مكالمة فيديو بدل الحضور الشخصي,visitor_info
+وش أوقات الزيارة في قسم الطب النفسي,visitor_info
+هل يسمح بزيارة مرضى الحجر الصحي,visitor_info
+هل فيه حد أدنى لعمر الطفل عشان يدخل الزيارة,visitor_info
+هل المدخل مهيأ لذوي الإعاقة وقت الزيارة,visitor_info
+هل يتوفر موقف سيارات مخصص للزوار,visitor_info
+هل لازم أبلغ المستشفى قبل الزيارة,visitor_info
+هل يوجد بطاقة أو ملصق تعريف للزوار,visitor_info
+هل يسمح بالزيارة مباشرة بعد العملية أو لازم أنتظر,visitor_info
+هل يقدر الزائر يبيت في الغرفة الخاصة مع المريض,visitor_info
+هل يتوفر مترجم للزوار غير الناطقين بالعربي,visitor_info
+هل أوقات الزيارة نفسها في عطلة نهاية الأسبوع,visitor_info
+هل تتيحون مكالمة فيديو للعائلة المقيمة خارج البلد,visitor_info
+هل يقدر الزائر يجيب ملابس شخصية للمريض,visitor_info
+هل فيه حد أقصى لمدة الزيارة لكل زائر,visitor_info
+هل لازم أسجل عند الأمن قبل الدخول للقسم,visitor_info
+هل مسموح بزيارة المريض في غرفة الإفاقة بعد التخدير,visitor_info
+هل يوجد مكان مخصص للتدخين للزوار خارج المبنى,visitor_info
+هل كبار السن من الزوار لهم أولوية أو مساعدة خاصة,visitor_info
+هل يطلب من الزوار تعقيم أو لبس كمامة,visitor_info
+وش أوقات زيارة الأب في قسم الولادة,visitor_info
+هل يسمح للإخوة الصغار بزيارة المولود الجديد,visitor_info
+هل تقيدون الزيارة وقت انتشار الإنفلونزا الموسمية,visitor_info
+هل تحتاج زيارة العناية المركزة موعد مسبق مختلف,visitor_info
+هل يوجد صالة للزوار فيها مرطبات ومقاعد,visitor_info
+هل أقدر أترك رسالة مكتوبة للمريض إذا ما قدرت أزوره,visitor_info
+هل يوجد قيود خاصة على زيارة قسم الحروق,visitor_info
+هل يفرق عدد الزوار المسموح بين النهار والليل,visitor_info
+هل يمكن للزائر إحضار كرسي متحرك خاص للمريض,visitor_info
+هل هناك جولة إرشادية للزوار الجدد في المستشفى,visitor_info
+أبغى أتحقق من حجزي برمز التأكيد اللي وصلني,check_booking
+أبغى أستعلم عن حجزي برقم الهوية بدل الجوال,check_booking
+حجزت لأمي، كيف أتأكد إن حجزها انسجل صح,check_booking
+أبغى أشوف حجوزات كل أفراد العائلة مرة وحدة,check_booking
+هل يمكن يكون المستشفى ألغى حجزي بدون ما يخبرني,check_booking
+أبغى أعرف في أي فرع محجوز موعدي,check_booking
+هل الدفع المرتبط بحجزي تم بنجاح,check_booking
+حجزت من خلال تطبيق خارجي، كيف أتحقق من حجزي عندكم,check_booking
+هل تم إرسال تذكير لي بخصوص موعدي,check_booking
+عندي حجز قديم من فترة طويلة، أبغى أعرف وضعه,check_booking
+حجزي معلق للموافقة، متى بيتأكد,check_booking
+الموقع كان معطل وقت الحجز، هل الحجز فعلاً تم,check_booking
+هل التحويل الطبي مربوط صح مع حجزي,check_booking
+أبغى أعرف رقم دوري وأنا في البيت قبل ما أطلع,check_booking
+تغير جدول الدكتور، هل حجزي القديم انتقل تلقائياً لموعد جديد,check_booking
+أبغى تفاصيل حجزي ترسل لي على الإيميل,check_booking
+أخاف يكون صار لي حجز مكرر بالغلط,check_booking
+أبغى أعرف هل حجزي مجدول أو أنا بس مسجل بدون موعد ثابت,check_booking
+وصلني إشعار بالتطبيق عن الحجز، أبغى أتأكد منه,check_booking
+هل موافقة التأمين المسبقة مربوطة بحجزي فعلاً,check_booking
+هل الدكتور المحجوز عندي لسا هو نفسه أو تغير,check_booking
+هل تغير وقت موعدي بدون ما يبلغوني,check_booking
+أبغى أتأكد من حجزي قبل لحظات من طلوعي من البيت,check_booking
+أبغى أتحقق من حجز أخوي بعد إذنه,check_booking
+هل يطلبون إثبات هوية عند الوصول للموعد المحجوز,check_booking
+عندي رقم مرجعي للحجز، كيف أستخدمه للاستعلام,check_booking
+تغيبت عن موعد سابق، هل هذا يأثر على حجزي الجديد,check_booking
+حجزي يحتاج تعليمات تحضير مثل الصيام، وين ألقاها,check_booking
+أبغى أتأكد من حجز حالة طارئة سجلوها لي بسرعة,check_booking
+هل الحجز يتلغى تلقائياً إذا ما أكدته خلال مدة معينة,check_booking
+أبغى أتأكد من حجز موعد تحليل المختبر,check_booking
+حجزت عن طريق مكالمة هاتفية، كيف أتحقق منه إلكترونياً,check_booking
+المستشفى قال أرسل تأكيد ولم يوصلني شيء,check_booking
+أبغى أشوف كل حجوزاتي القديمة والجديدة بصفحة وحدة,check_booking
+أبغى أتحقق من حجزي بواجهة الموقع الإنجليزية,check_booking
+حجزي فيه طلب احتياج خاص، هل تم تسجيله صح,check_booking
+أبغى طريقة أتأكد من حجزي بسرعة بدون انتظار على الخط,check_booking
+هل يمكن التأكد من الحجز عن طريق الرد على الرسالة النصية,check_booking
+أبغى أعرف اسم القسم المرتبط بحجزي,check_booking
+أبغى أشتكي على وضع مواقف السيارات,complaint
+جودة الأكل في المستشفى سيئة أبغى أبلغ عنها,complaint
+انتظرت على الهاتف وقت طويل جداً أبغى أشتكي,complaint
+هل أقدر أقدم شكوى بدون ما أذكر اسمي,complaint
+أبغى رقم مرجعي أتابع فيه شكواي,complaint
+كيف أرفع شكواي لوزارة الصحة إذا ما انحلت هنا,complaint
+انخصم مني مبلغ مرتين بالغلط أبغى أشتكي,complaint
+أعطوني دواء غير اللي وصفه الدكتور أبغى أبلغ عن هذا,complaint
+معلوماتي الطبية انكشفت لشخص ثاني أبغى أشتكي رسمياً,complaint
+عندي شكوى عامة على تنظيم قسم الطوارئ كامل,complaint
+كم يستغرق الرد على الشكوى المقدمة,complaint
+خرجوني من المستشفى بسرعة وأنا ما زلت متعب أبغى أشتكي,complaint
+ما وفروا لي مترجم رغم طلبي أبغى أبلغ عن هذا,complaint
+عندي شكوى على أداء تطبيق المستشفى نفسه,complaint
+كم المدة المسموحة لتقديم شكوى بعد الحادثة,complaint
+ألغوا موعدي بدون ما يخبروني أبغى أشتكي,complaint
+أبغى أكتب شكوى رسمية مطولة وأرسلها,complaint
+كيف أرسل شكوى عن طريق الإيميل,complaint
+أبغى شكواي توصل لمدير المستشفى مباشرة,complaint
+قدمت شكوى قبل أسبوعين ولا حد رد علي,complaint
+أعطاني الموظف معلومة غلط تسببت لي بمشكلة أبغى أبلغ,complaint
+انتظرت في الطوارئ وقت طويل جداً وأبغى أشتكي على هذا تحديداً,complaint
+حارس الأمن تعامل معي بطريقة سيئة أبغى أبلغ عنه,complaint
+دورات المياه في القسم مو نظيفة أبغى أشتكي,complaint
+الضوضاء في الغرفة المشتركة مزعجة أبغى أبلغ عنها,complaint
+منعوا أهلي من زيارتي بدون سبب واضح أبغى أشتكي,complaint
+وين أقدر ألقى صندوق الاقتراحات والشكاوى,complaint
+وش رقم الخط الساخن للشكاوى المجهولة,complaint
+وعدوني يتصلون فيّ ولم يتصل أحد أبغى أشتكي,complaint
+الأوراق اللي أعطوني وقت الخروج فيها معلومات غلط,complaint
+الجهاز اللي يفحصونني فيه كان معطل أكثر من مرة أبغى أبلغ,complaint
+تأخرت نتيجة تحليلي وسبب لي مشكلة صحية أبغى أشتكي,complaint
+الموظف كان فظ معي على الهاتف تحديداً أبغى أبلغ عنه,complaint
+أبغى أطالب بتعويض عن الخطأ اللي صار,complaint
+نظام الطابور مو منظم أبد أبغى أشتكي على هذا,complaint
+وعدوني بمترجم وما جاء أحد أبغى أشتكي,complaint
+نفس الجهاز يتعطل معي كل مرة أراجع أبغى أبلغ رسمياً,complaint
+أبغى أجدد وصفتي عن طريق التطبيق مباشرة,prescription_info
+أبغى تجديد وصفة الأنسولين الخاصة بي,prescription_info
+هل أقدر آخذ البديل الجنيس بدل الدواء الأصلي,prescription_info
+هل الوصفة تحتاج ختم أو توقيع الدكتور,prescription_info
+أبغى نسخة من وصفتي عشان أسافر بالدواء,prescription_info
+كيف أجدد دواء والدي المزمن نيابة عنه,prescription_info
+هل أقدر أستلم دواء شخص ثاني بوصفته,prescription_info
+هل عندكم خدمة تذكير بموعد تجديد الوصفة,prescription_info
+أبغى تجديد وصفة دوائي قبل ما يخلص وأنا مسافر,prescription_info
+هل أقدر أجدد الوصفة عن طريق الواتساب,prescription_info
+أبغى تجديد وصفة دواء ابني,prescription_info
+غير الدكتور جرعة دوائي، هل أحتاج وصفة جديدة,prescription_info
+أبغى أجمع كل أدويتي المزمنة بوصفة واحدة,prescription_info
+هل يوجد توصيل للدواء بعد تجديد الوصفة,prescription_info
+الدواء اللي وصف لي غير متوفر، أبغى بديل,prescription_info
+أبغى أعرف حالة طلب تجديد الوصفة اللي قدمته,prescription_info
+أبغى وصفة مترجمة عشان أستخدمها في بلد ثاني,prescription_info
+أبغى تجديد وصفة دواء نادر ما يتوفر إلا عندكم,prescription_info
+أحتاج وصفة لمستلزمات جهاز قياس السكر,prescription_info
+أبغى وصفة لمسكن بعد العملية انتهت مدته,prescription_info
+هل أقدر أستلم الوصفة قبل موعدي الفعلي,prescription_info
+هل ترسلون إشعار لما يكون الدواء جاهز للاستلام,prescription_info
+رجعت من سفر وخلص دوائي أبغى تجديد سريع,prescription_info
+أبغى خطاب يوضح أني آخذ دواء معين لجهة العمل,prescription_info
+وصفتي القديمة محفوظة عندكم، هل أحتاج أعيد كل التفاصيل,prescription_info
+أبغى وصفة قطرة للعين بعد عملية الليزك,prescription_info
+أبغى وصفة لدواء مساعد مع جلسات العلاج الطبيعي,prescription_info
+أبغى تغيير الصيدلية اللي بستلم منها الدواء,prescription_info
+هل الوصفة تتجدد تلقائياً لمرضى البرنامج المزمن,prescription_info
+الدواء الحالي يسبب لي أعراض جانبية أبغى تغييره,prescription_info
+كم أقصى عدد أيام يغطيها الدواء بوصفة واحدة,prescription_info
+أبغى تجديد وصفتي عن طريق الاتصال بمركز الاتصال,prescription_info
+أبغى وصفة لكريم علاج حساسية جلدية,prescription_info
+هل يمكن تجديد أكثر من وصفة دفعة وحدة,prescription_info
+أبغى استبدال دوائي بنوع آخر بنفس المفعول,prescription_info
+هل أحتاج مراجعة الدكتور شخصياً كل مرة أجدد الوصفة,prescription_info
+أبغى دواء بديل لأن النوع الحالي توقف تصنيعه,prescription_info
+وين قسم الغدد الصماء,department_info
+في أي طابق عيادة الروماتيزم,department_info
+كيف أوصل لقسم أمراض الدم,department_info
+وين عيادة الخصوبة وأطفال الأنابيب,department_info
+أين وحدة دراسات النوم,department_info
+كيف أروح لعيادة الأنف والأذن والحنجرة,department_info
+وين قسم المسالك البولية,department_info
+في أي دور قسم جراحة الأوعية الدموية,department_info
+أين عيادة الطب النفسي,department_info
+كيف أوصل لوحدة جراحة اليوم الواحد,department_info
+وين عيادة علاج النطق والتخاطب,department_info
+أين قسم العلاج الوظيفي,department_info
+كيف أروح لعيادة السكري والغدد,department_info
+وين مكتب الاستعلامات العام,department_info
+أين أقرب صراف آلي داخل المستشفى,department_info
+وين المتجر أو الكافيه الصغير غير الكافتيريا الرئيسية,department_info
+كيف أوصل لمصاعد المبنى الرئيسي,department_info
+وين دورة مياه لذوي الإعاقة في هذا الطابق,department_info
+أين مدخل سيارات الإسعاف,department_info
+كيف أفرق بين مدخل الموظفين ومدخل المرضى,department_info
+وين قسم العزل للحالات المعدية,department_info
+أين وحدة الإقامة القصيرة,department_info
+وين الجناح الخاص للنزلاء,department_info
+كيف أوصل لمكتب خدمة العملاء داخل المستشفى,department_info
+وين قسم طوارئ الأطفال المنفصل عن طوارئ الكبار,department_info
+في أي طابق بالضبط جناح الولادة,department_info
+وين الفرق بين الرعاية العاجلة وقسم الطوارئ من ناحية الموقع,department_info
+كيف أوصل للبرج الثاني من المستشفى,department_info
+وين عيادة الغدد الصماء للأطفال تحديداً,department_info
+أين تقع عيادة أمراض الروماتيزم للبالغين,department_info
+وين قسم علاج الأورام النهاري,department_info
+كيف أوصل لمصلى النساء تحديداً,department_info
+أين غرفة تبديل الملابس للمرضى قبل الأشعة,department_info
+وين قسم استقبال الحالات شبه الحرجة,department_info
+كيف أوصل لمبنى العيادات التخصصية المنفصل,department_info
+وين مكتب متابعة التأمين داخل المستشفى,department_info
+الله يعطيك العافية ومع السلامة,goodbye
+تسلم يا غالي,goodbye
+ربي يجزاك خير,goodbye
+مشكورين على كل شي,goodbye
+خلاص كفاية شكراً لكم,goodbye
+يعطيكم العافية جميعاً,goodbye
+الله يوفقكم في خدمتكم,goodbye
+أشكركم وبكل احترام مع السلامة,goodbye
+تم الأمر شكراً جزيلاً,goodbye
+الله يخليك ومع السلامة,goodbye
+طيب تمام شكراً,goodbye
+يسلم عمرك,goodbye
+الله يكتب أجركم,goodbye
+تسلمون على المساعدة,goodbye
+حياكم الله ومع السلامة,goodbye
+ماقصرتوا شكراً لكم,goodbye
+الله يعطيكم الصحة والعافية,goodbye
+تسلم إيدك,goodbye
+أشكرك من قلبي,goodbye
+الله يحفظكم جميعاً,goodbye
+طيب يعطيك العافية,goodbye
+مع السلامة وربي يوفقكم,goodbye
+تمام كذا خلاص شكراً,goodbye
+الله يجزاكم خير الجزاء,goodbye
+شكراً وربي يسعدكم,goodbye
+اوكي تمام مع السلامة,goodbye
+تسلمون ودمتم بخير,goodbye
+الله يبارك في جهودكم,goodbye
+تم شكراً لمساعدتكم لي,goodbye
+ربي يوفقك في شغلك,goodbye
+خلصنا شكراً جزيلاً لكم,goodbye
+الله يعافيكم ومع السلامة,goodbye
+يعطيكم ألف عافية,goodbye
+تسلم على كل حرف,goodbye
+طيب خلاص كذا تمام,goodbye
+أشكركم جداً وأتمنى لكم يوم سعيد,goodbye
+متى تطلع نتيجة تحليل السكر التراكمي,lab_results
+أبغى نتيجة فحص فيتامين ب12,lab_results
+أبغى نتيجة تحليل الكالسيوم,lab_results
+متى تجهز نتيجة تحليل السائل المنوي,lab_results
+أبغى نتيجة الفحص الجيني,lab_results
+هل نتيجة الدلالات الورمية جاهزة,lab_results
+متى تطلع نتيجة تحليل البراز,lab_results
+هل نتيجة فحص كورونا جاهزة,lab_results
+أبغى نتيجة مزرعة الدم,lab_results
+متى تجهز نتيجة تخطيط القلب,lab_results
+هل نتيجة تخطيط المخ جاهزة,lab_results
+أبغى نتيجة فحص كثافة العظام,lab_results
+هل ترسلون النتيجة برسالة نصية,lab_results
+مين غيري يقدر يشوف نتيجة تحليلي,lab_results
+هل الفحص المستعجل نتيجته أسرع من الروتيني,lab_results
+أبغى مقارنة نتيجتي الحالية بالتحليل اللي سويته قبل شهر,lab_results
+إذا كانت النتيجة غير طبيعية هل يتصلون فيّ مباشرة,lab_results
+أثر عدم الصيام اليوم على دقة نتيجة تحليلي,lab_results
+أبغى نتيجة تحليل ابني الصغير,lab_results
+سويت التحليل في فرع ثاني، وين ألقى نتيجته عندكم,lab_results
+هل تعطون نسخة ورقية مع النسخة الإلكترونية,lab_results
+أبغى أسوي تحليل مباشرة بدون تحويل من دكتور,lab_results
+أبغى نتيجة الفحص الطبي لجهة العمل,lab_results
+أبغى نتيجة فحص اللياقة لرخصة القيادة,lab_results
+أبغى نتيجة فحص ما قبل الزواج,lab_results
+عندي رقم تتبع للنتيجة، كيف أستخدمه,lab_results
+ليش تأخرت نتيجة تحليلي عن الموعد المتوقع,lab_results
+سويت التحليل بعينة من البيت متى تطلع نتيجته,lab_results
+أبغى نتيجة تحليل فقر الدم,lab_results
+متى تجهز نتيجة مسحة الحلق,lab_results
+أبغى نتيجة فحص وظائف القلب الشامل,lab_results
+هل يقدر الدكتور المعالج يشوف نتيجتي مباشرة بدون ما أرسلها له,lab_results
+أبغى نتيجة تحليل السائل الشوكي,lab_results
+متى تطلع نتيجة أشعة البطلة بالصبغة,lab_results
+أبغى معرفة نسبة السكر في آخر تحليل سويته,lab_results
+أبغى عناية بالجرح بعد العملية وأنا في البيت,home_care
+هل تقدرون ترسلون معالج طبيعي للبيت لمريض جلطة,home_care
+أبغى توصيل أسطوانة أكسجين لمنزل المريض,home_care
+هل عندكم خدمة تقليب المريض طريح الفراش بالبيت,home_care
+أبغى متابعة القسطرة البولية للمريض في البيت,home_care
+هل تقدرون تساعدون بتركيب أنبوب التغذية بالمنزل,home_care
+أبغى ممرضة متخصصة برعاية كبار السن المصابين بالخرف,home_care
+هل عندكم متابعة منزلية لمريض بعد جلسات الكيماوي,home_care
+أبغى رعاية تلطيفية مريحة لمريض في البيت,home_care
+هل تقدرون تسحبون عينة الدم من البيت مباشرة,home_care
+أبغى دكتور يفحص طفلي المصاب بحرارة في البيت,home_care
+أبغى متابعة منزلية للأم بعد الولادة مباشرة,home_care
+أبغى جلسات علاج طبيعي بالمنزل بعد كسر ساقي,home_care
+هل تأجرون معدات طبية مثل السرير الطبي للبيت,home_care
+هل تقدرون تأجرون كرسي متحرك للاستخدام المنزلي,home_care
+أبغى تدريب أحد أفراد عائلتي على تقديم الرعاية بالمنزل,home_care
+وش مؤهلات الطاقم اللي يجي يعالج بالبيت,home_care
+كيف ألغي موعد الخدمة المنزلية المجدول,home_care
+أبغى ممرضة تتكلم لغة معينة تجي البيت,home_care
+هل يفضل تحديد جنس الممرض أو الممرضة اللي يجي البيت,home_care
+أبغى إعطاء محلول وريدي للمريض في المنزل,home_care
+كم مرة أحتاج تغيير الضماد بالمنزل أسبوعياً,home_care
+أبغى خدمة منزلية عاجلة اليوم نفسه لحالة غير طارئة,home_care
+أبغى جدولة متابعة منزلية أسبوعية ثابتة لوالدي,home_care
+هل تعطون تقرير مكتوب بعد كل متابعة منزلية,home_care
+هل الخدمة المنزلية تغطي كل أحياء المدينة,home_care
+أبغى طاقم يتكلم إنجليزي للمتابعة المنزلية,home_care
+أبغى خدمة منزلية لمريض خرج من المستشفى اليوم,home_care
+أبغى جهاز لقياس العلامات الحيوية في البيت,home_care
+أبغى منسق الرعاية المنزلية يتصل فيّ لترتيب التفاصيل,home_care
+هل تقدرون تدربون أحد أهل المريض على إعطاء الحقن بدل ما يجي الطاقم كل مرة,home_care
+لو ساءت حالة المريض أثناء المتابعة المنزلية مين أتصل عليه,home_care
+هل الطاقم يجيب معداته الخاصة أو لازم أوفرها أنا,home_care
+هل عندكم برنامج رعاية منزلية لمرضى المراحل الأخيرة,home_care
+أبغى ألغي كل مواعيدي المتكررة مع أخصائي العلاج الطبيعي,cancel_appointment
+حاب ألغي الموعد عن طريق مكالمة هاتفية,cancel_appointment
+أبغى رقم تأكيد يثبت إن الإلغاء تم,cancel_appointment
+أبغى ألغي حجز العائلة كامل لهذا الأسبوع,cancel_appointment
+لقيت مستشفى ثاني أقرب لي أبغى ألغي موعدي هنا,cancel_appointment
+أبغى ألغي موعدي اليوم بالذات قبل شوي من وقته,cancel_appointment
+إذا ألغيت هل ترجعون لي العربون اللي دفعته,cancel_appointment
+أبغى إلغاء جميع جلسات العلاج الطبيعي المجدولة,cancel_appointment
+أبغى ألغي موعدي الحالي وتحطوني على قائمة الانتظار لموعد أقرب,cancel_appointment
+موافقة التأمين ما طلعت أبغى ألغي الموعد لين تجهز,cancel_appointment
+عندي موعدين نفس اليوم أبغى ألغي وحد منهم بس,cancel_appointment
+أبغى ألغي الموعد بدون ما أذكر السبب,cancel_appointment
+هل أقدر ألغي في نفس يوم الموعد,cancel_appointment
+تعطلت رحلتي بسبب الطقس أبغى ألغي موعدي,cancel_appointment
+أبغى ألغي موعد العملية الاختيارية المقبل,cancel_appointment
+تحسنت حالتي ولا أحتاج الموعد أبغى ألغيه,cancel_appointment
+انحجز لي موعدين بالغلط أبغى ألغي وحد,cancel_appointment
+أبغى ألغي موعدي وأحجز مع دكتور ثاني بدل منه,cancel_appointment
+أبغى ألغي موعد التطعيم الجماعي المسجل له,cancel_appointment
+كيف ألغي موعد حجزته بالغلط لشخص ثاني,cancel_appointment
+أبغى ألغي الموعد وأرجع أحجز بعد ما أتأكد من جدولي,cancel_appointment
+طرأ لي ظرف عائلي أبغى ألغي موعدي,cancel_appointment
+أبغى ألغي موعد الأشعة المقرر لي,cancel_appointment
+هل الإلغاء المتكرر يأثر على حجوزاتي القادمة,cancel_appointment
+أبغى ألغي موعدي لأني حجزت بالخطأ نوع كشف غلط,cancel_appointment
+كيف ألغي موعد محجوز من قبل شخص ثاني نيابة عني,cancel_appointment
+أبغى إلغاء موعد المتابعة بعد ما تعافيت تماماً,cancel_appointment
+أبغى ألغي حجز الفحص الدوري السنوي,cancel_appointment
+تغيرت ظروف عملي أبغى ألغي كل مواعيدي هذا الشهر,cancel_appointment
+أبغى ألغي موعد استشارة التغذية,cancel_appointment
+هل فيه رسوم إذا ألغيت أكثر من موعد بنفس الشهر,cancel_appointment
+أبغى ألغي الحجز وأبلغكم إذا احتجت موعد جديد لاحقاً,cancel_appointment
+صباح النور,greeting
+مساء الورد,greeting
+هلا بك أخوي,greeting
+حياك الله وسهلا,greeting
+صباح الورد,greeting
+تحية طيبة,greeting
+أهلا ومرحبا بك,greeting
+الله يسعد صباحك,greeting
+هلا فيك أختي,greeting
+مرحبتين,greeting
+يا هلا وسهلا فيك,greeting
+أهلاً كيف أقدر أساعدك اليوم,greeting
+مساكم الله بالخير,greeting
+صبحكم الله بالخير,greeting
+هلا وغلا,greeting
+سلام عليكم ورحمة الله,greeting
+أهلا بحضورك,greeting
+تحياتي لك,greeting
+طاب مساؤك,greeting
+هلا بالغالي,greeting
+صباح الخيرات,greeting
+مساء الفل,greeting
+أهلا فيكم,greeting
+حياكم الله جميعا,greeting
+مرحبا بيك في أي وقت,greeting
+هلا كيف الأحوال,greeting
+سلامات وش الأخبار,greeting
+أهلا يسعدني تواصلك,greeting
+هلا وربي يسعد وقتك,greeting
+صباحو,greeting
+معاك مرحبا وش عندك اليوم,greeting
+هل صيدلية الطوارئ تشتغل ٢٤ ساعة بشكل منفصل عن الصيدلية الرئيسية,working_hours
+هل مكتب التأمين له دوام مختلف عن العيادات,working_hours
+هل نظام الحجز الإلكتروني متاح على مدار الساعة,working_hours
+هل قسم العلاج الطبيعي يفتح مساءً,working_hours
+هل دوام المستشفى يختلف بين الصيف والشتاء,working_hours
+هل يوجد دكتور مناوب متاح بعد انتهاء الدوام الرسمي,working_hours
+متى تفتح عيادة التطعيمات,working_hours
+هل يتوقف الاستقبال وقت صلاة الجمعة,working_hours
+هل دوام الجناح الخاص يختلف عن باقي الأقسام,working_hours
+هل يبدأ الدوام أبكر في رمضان بسبب السحور,working_hours
+هل الاستقبال يعمل في الإجازات الرسمية اللي تقع بمنتصف الأسبوع,working_hours
+هل ساعات العمل تختلف من طابق لطابق,working_hours
+متى يبدأ دوام قسم الأشعة التداخلية,working_hours
+هل مركز الاتصال يشتغل بساعات مختلفة عن المستشفى,working_hours
+هل عيادة الجلدية مفتوحة كل أيام الأسبوع,working_hours
+متى يفتح قسم سحب العينات الصباحي للصائمين,working_hours
+هل خدمة العملاء متاحة بعد منتصف الليل,working_hours
+هل دوام قسم النساء والولادة يختلف عن باقي الأقسام,working_hours
+متى ينتهي دوام قسم التغذية العلاجية,working_hours
+جاري تعرض لطلق ناري ويحتاج نقل عاجل للمستشفى,emergency
+ابتلع طفلي قطعة لعبة صغيرة ولونه يتغير للأزرق,emergency
+أكلت شي وطلع لي طفح جلدي شديد بعد دواء جديد وصعوبة تنفس,emergency
+انقطعت إصبع زميلي في العمل بسبب آلة ونزيف شديد,emergency
+سقط عامل من سطح البناء وظهر كسر واضح في ساقه,emergency
+وجه أبوي مايل فجأة وكلامه غير مفهوم من دقيقة,emergency
+عضتني أفعى في البر ومكان العضة متورم بسرعة,emergency
+زوجتي فقدت وعيها فجأة وعندها ألم حاد أسفل البطن,emergency
+ابنتي المراهقة حاولت تؤذي نفسها وتحتاج مساعدة فورية,emergency
+انسكب زيت مغلي على يد طفلي والجلد بدأ يتقشر,emergency
+غرق شخص في البحر وطلعناه ولا يتنفس,emergency
+فقدت البصر فجأة في عين وحدة قبل شوي,emergency
+أبغى أحجز موعد لتركيب تقويم الأسنان,book_appointment
+أحتاج موعد عند طبيب الرئة لمتابعة الربو,book_appointment
+أبغى أحجز كشف عند طبيبة نساء تفضل التعامل مع مريضات فقط,book_appointment
+ودي أثبت موعد عند طبيب الأورام للمتابعة الدورية,book_appointment
+أبغى أحجز أول موعد متاح عند أي طبيب باطنية,book_appointment
+عندي شكوى على تأخير الموعد,complaint
+أبغى أشتكي من تأخير موعدي اليوم,complaint
+اشتكي من تأخير موعدي كثيرا,complaint
+الخدمة كانت بطيئة وصار تأخير بموعدي، أبغى أرفع شكوى,complaint
+تأخير مواعيدكم صار يضايقني وأبي أشتكي رسميًا,complaint
+ودي أشتكي بخصوص تأخير الدكتور عن الموعد المحدد,complaint
+كل مرة فيه تأخير بالموعد وما حد يرد علينا، أبغى أقدم شكوى,complaint
+شكوى: موعدي تأخر عن وقته المحدد بدون أي تنبيه,complaint
+أبي أأخر موعدي لاسبوع الجاي,cancel_appointment
+ممكن نأخر الموعد يوم أو يومين,cancel_appointment

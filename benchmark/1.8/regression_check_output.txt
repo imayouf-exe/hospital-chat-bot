@@ -1,0 +1,41 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7048.90it/s]
+Regression suite: 115/129 correct (89.1%)
+Correct but below production acceptance gate: 19
+
+=== 14 MISCLASSIFIED (fail) ===
+  [doctor_info -> working_hours] conf=0.807 margin=0.777  أبغى أعرف جدول دوام دكتور الجلدية
+  [home_care -> billing_payment] conf=0.468 margin=0.226  ما تكلفة الرعاية المنزلية
+  [home_care -> prescription_info] conf=0.852 margin=0.826  أبغى علاج منزلي لكبير السن
+  [blood_donation -> prescription_info] conf=0.275 margin=0.033  ما الأعمار المسموح لها بالتبرع
+  [visitor_info -> working_hours] conf=0.684 margin=0.612  ما أوقات زيارة قسم العناية المركزة
+  [visitor_info -> department_info] conf=0.678 margin=0.609  وين غرفة انتظار ذوي المرضى
+  [complaint -> home_care] conf=0.160 margin=0.016  أبغى أوثق تجربتي السيئة اليوم رسمياً
+  [complaint -> patient_records] conf=0.503 margin=0.414  هل فيه نموذج رسمي لتقديم الشكاوى
+  [book_appointment -> patient_records] conf=0.460 margin=0.271  كيف أحجز موعد لتجديد جواز أطفالي الطبي
+  [check_booking -> book_appointment] conf=0.461 margin=0.109  أبغى أتأكد إذا انحجز موعدي صح
+  [department_info -> wait_time] conf=0.204 margin=0.002  كم عدد الأقسام في المستشفى
+  [goodbye -> second_opinion] conf=0.351 margin=0.168  خلاص شكراً ما أحتاج شي ثاني
+  [greeting -> human_escalation] conf=0.713 margin=0.645  أهلين، أبغى أسأل عن شي
+  [patient_records -> second_opinion] conf=0.710 margin=0.623  كيف أرسل ملفي الطبي لمستشفى ثاني
+
+=== 19 correct but below the 0.60/0.15 gate (falls to Tier 3) ===
+  [emergency] conf=0.541 margin=0.461  أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل
+  [doctor_info] conf=0.598 margin=0.429  هل الدكتور سارة تشتغل نهاري ولا مسائي؟
+  [home_care] conf=0.773 margin=0.750  ما رقم قسم الرعاية المنزلية
+  [home_care] conf=0.708 margin=0.661  هل تقدرون ترسلون ممرض للبيت لتغيير الضماد
+  [home_care] conf=0.343 margin=0.240  جدتي ما تقدر تتحرك، فيه خدمة تجي تعاينها بالبيت؟
+  [home_care] conf=0.786 margin=0.731  هل الزيارة المنزلية تشمل قياس الضغط والسكر
+  [blood_donation] conf=0.479 margin=0.375  هل فحص فصيلة الدم مجاني وقت التبرع
+  [wait_time] conf=0.686 margin=0.593  هل الحجز المسبق يقلل وقت الانتظار
+  [visitor_info] conf=0.759 margin=0.723  هل يسمح للأطفال بالدخول وقت الزيارة
+  [visitor_info] conf=0.508 margin=0.369  كم عدد الزوار المسموح بهم بنفس الوقت
+  [visitor_info] conf=0.752 margin=0.702  هل أقدر أدخل أكل للمريض وقت الزيارة
+  [book_appointment] conf=0.289 margin=0.127  لغيت موعدي بالغلط، كيف أحدد وحدة جديدة
+  [check_booking] conf=0.548 margin=0.472  وش حالة الحجز اللي سويته أمس
+  [department_info] conf=0.337 margin=0.045  هل قسم النساء له مدخل منفصل
+  [department_info] conf=0.259 margin=0.011  وش الأقسام الموجودة بالدور الثاني
+  [lab_results] conf=0.391 margin=0.230  كم يوم يأخذ تحليل الهرمونات
+  [patient_records] conf=0.763 margin=0.733  كيف أطلب تقرير خروج من المستشفى
+  [patient_records] conf=0.748 margin=0.689  هل أقدر أحصل على تاريخي المرضي كامل
+  [prescription_info] conf=0.560 margin=0.419  أبغى أعرف الجرعة الصحيحة من الدواء الموصوف
+

@@ -1,0 +1,47 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Model weights (large binary files)
+model/model.safetensors
+model/training_args.bin
+
+# Database (and its WAL-mode sidecar files, and any file-sync duplicate like
+# "hospital 2.db-shm" — a real one showed up from a conflict during a rapid
+# server-restart cycle)
+data/hospital*.db*
+# Stray empty file from early testing (wrong cwd when sqlite3.connect() ran)
+chatbot/hospital.db
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+
+# Generated docs / old model rollback snapshots
+graphify-out/
+model_backup_v1.*/
+new-model/
+new/
+GEMINI.md
+CLAUDE.md
+# Internal docs (plans, research, audits) — kept local, not published
+docs/
+
+# Generated promptfoo run output (contains local absolute paths)
+eval/results.json
+
+# Personal Claude Code tooling (graphify skill + hooks)
+.claude/

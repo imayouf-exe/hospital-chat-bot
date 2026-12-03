@@ -1,0 +1,1822 @@
+{
+  "passed": false,
+  "problems": [
+    "Aggregate accuracy dropped: 0.9137 (baseline, v1.12) -> 0.8876 (current)",
+    "Aggregate f1_macro dropped: 0.9132 (baseline, v1.12) -> 0.8882 (current)",
+    "5 regression-suite phrase(s) newly FAIL:",
+    "    [human_escalation -> complaint] conf=0.938 margin=0.922  (previously passed)  أريد التحدث مع شخص حقيقي",
+    "    [home_care -> prescription_info] conf=0.601 margin=0.302  (previously passed)  أبغى علاج منزلي لكبير السن",
+    "    [blood_donation -> home_care] conf=0.710 margin=0.650  (previously passed)  ما الأعمار المسموح لها بالتبرع",
+    "    [book_appointment -> check_booking] conf=0.656 margin=0.531  (previously passed)  كيف أقدر أحجز عن طريق التطبيق",
+    "    [book_appointment -> check_booking] conf=0.943 margin=0.932  (previously passed)  لغيت موعدي بالغلط، كيف أحدد وحدة جديدة",
+    "2 regression-suite phrase(s) newly fall BELOW the production gate (previously cleared it):",
+    "    [emergency] conf=0.498 margin=0.330  هل أحد يقدر يساعدني، ابني يتشنج الحين؟",
+    "    [check_booking] conf=0.534 margin=0.177  أبغى أتأكد إذا انحجز موعدي صح"
+  ],
+  "baseline": {
+    "source": "benchmark/history.csv (version 1.12)",
+    "version": "1.12",
+    "accuracy": 0.9137,
+    "f1_macro": 0.9132,
+    "regression_pass_count": 117,
+    "regression_below_gate_count": 8,
+    "phrase_failures": {
+      "أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل": {
+        "expected": "emergency",
+        "predicted": "book_appointment",
+        "confidence": 0.323,
+        "margin": 0.212
+      },
+      "هل الدكتور سارة تشتغل نهاري ولا مسائي؟": {
+        "expected": "doctor_info",
+        "predicted": "working_hours",
+        "confidence": 0.363,
+        "margin": 0.083
+      },
+      "أبغى أعرف جدول دوام دكتور الجلدية": {
+        "expected": "doctor_info",
+        "predicted": "working_hours",
+        "confidence": 0.536,
+        "margin": 0.385
+      },
+      "ما أوقات زيارة قسم العناية المركزة": {
+        "expected": "visitor_info",
+        "predicted": "working_hours",
+        "confidence": 0.537,
+        "margin": 0.33
+      },
+      "وين غرفة انتظار ذوي المرضى": {
+        "expected": "visitor_info",
+        "predicted": "department_info",
+        "confidence": 0.892,
+        "margin": 0.878
+      },
+      "هل فيه نموذج رسمي لتقديم الشكاوى": {
+        "expected": "complaint",
+        "predicted": "patient_records",
+        "confidence": 0.782,
+        "margin": 0.754
+      },
+      "كيف أحجز موعد لتجديد جواز أطفالي الطبي": {
+        "expected": "book_appointment",
+        "predicted": "patient_records",
+        "confidence": 0.786,
+        "margin": 0.762
+      },
+      "كيف أرجع في حجزي من غير غرامة": {
+        "expected": "cancel_appointment",
+        "predicted": "check_booking",
+        "confidence": 0.524,
+        "margin": 0.302
+      },
+      "هل قسم النساء له مدخل منفصل": {
+        "expected": "department_info",
+        "predicted": "working_hours",
+        "confidence": 0.36,
+        "margin": 0.066
+      },
+      "خلاص شكراً ما أحتاج شي ثاني": {
+        "expected": "goodbye",
+        "predicted": "second_opinion",
+        "confidence": 0.381,
+        "margin": 0.231
+      },
+      "أهلين، أبغى أسأل عن شي": {
+        "expected": "greeting",
+        "predicted": "doctor_info",
+        "confidence": 0.454,
+        "margin": 0.355
+      },
+      "وين أستلم تقرير التحليل الورقي": {
+        "expected": "lab_results",
+        "predicted": "patient_records",
+        "confidence": 0.868,
+        "margin": 0.844
+      }
+    },
+    "phrase_below_gate": {
+      "ما تكلفة الرعاية المنزلية": {
+        "expected": "home_care",
+        "confidence": 0.394,
+        "margin": 0.069
+      },
+      "جدتي ما تقدر تتحرك، فيه خدمة تجي تعاينها بالبيت؟": {
+        "expected": "home_care",
+        "confidence": 0.536,
+        "margin": 0.358
+      },
+      "كيف أسجل والدي في برنامج المتابعة المنزلية": {
+        "expected": "home_care",
+        "confidence": 0.565,
+        "margin": 0.451
+      },
+      "ما رقم بنك الدم": {
+        "expected": "blood_donation",
+        "confidence": 0.472,
+        "margin": 0.29
+      },
+      "أبغى أوثق تجربتي السيئة اليوم رسمياً": {
+        "expected": "complaint",
+        "confidence": 0.221,
+        "margin": 0.081
+      },
+      "لغيت موعدي بالغلط، كيف أحدد وحدة جديدة": {
+        "expected": "book_appointment",
+        "confidence": 0.297,
+        "margin": 0.099
+      },
+      "وش الأقسام الموجودة بالدور الثاني": {
+        "expected": "department_info",
+        "confidence": 0.382,
+        "margin": 0.149
+      },
+      "أبغى أعرف الجرعة الصحيحة من الدواء الموصوف": {
+        "expected": "prescription_info",
+        "confidence": 0.486,
+        "margin": 0.361
+      }
+    }
+  },
+  "baseline_notes": [
+    "Note: aggregate baseline comes from history.csv's accepted v1.12 row, but the phrase-level baseline comes from benchmark/1.10a/regression_check_output.txt (the highest non-rejected version with a saved txt dump) -- these may not be the exact same round if a txt dump is missing for the accepted version."
+  ],
+  "eval": {
+    "test_samples": 267,
+    "accuracy": 0.8876,
+    "f1_macro": 0.8882,
+    "classification_report": {
+      "billing_payment": {
+        "precision": 0.7692307692307693,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8,
+        "support": 12.0
+      },
+      "blood_donation": {
+        "precision": 1.0,
+        "recall": 0.9285714285714286,
+        "f1-score": 0.9629629629629629,
+        "support": 14.0
+      },
+      "book_appointment": {
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1-score": 0.96,
+        "support": 12.0
+      },
+      "cancel_appointment": {
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9565217391304348,
+        "support": 12.0
+      },
+      "check_booking": {
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9565217391304348,
+        "support": 12.0
+      },
+      "complaint": {
+        "precision": 0.9090909090909091,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8695652173913043,
+        "support": 12.0
+      },
+      "department_info": {
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9565217391304348,
+        "support": 12.0
+      },
+      "doctor_info": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1-score": 0.967741935483871,
+        "support": 15.0
+      },
+      "emergency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 12.0
+      },
+      "goodbye": {
+        "precision": 0.9285714285714286,
+        "recall": 1.0,
+        "f1-score": 0.9629629629629629,
+        "support": 13.0
+      },
+      "greeting": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 15.0
+      },
+      "home_care": {
+        "precision": 0.6470588235294118,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.6875,
+        "support": 15.0
+      },
+      "human_escalation": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 15.0
+      },
+      "insurance_info": {
+        "precision": 0.9090909090909091,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8695652173913043,
+        "support": 12.0
+      },
+      "lab_results": {
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9166666666666666,
+        "support": 12.0
+      },
+      "patient_records": {
+        "precision": 0.6666666666666666,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.7407407407407407,
+        "support": 12.0
+      },
+      "prescription_info": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 12.0
+      },
+      "second_opinion": {
+        "precision": 0.9090909090909091,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8695652173913043,
+        "support": 12.0
+      },
+      "visitor_info": {
+        "precision": 0.6470588235294118,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.7586206896551724,
+        "support": 12.0
+      },
+      "wait_time": {
+        "precision": 0.8888888888888888,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.7619047619047619,
+        "support": 12.0
+      },
+      "working_hours": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 12.0
+      },
+      "accuracy": 0.8876404494382022,
+      "macro avg": {
+        "precision": 0.9004349797417025,
+        "recall": 0.886281179138322,
+        "f1-score": 0.8881653807513284,
+        "support": 267.0
+      },
+      "weighted avg": {
+        "precision": 0.9010931190789088,
+        "recall": 0.8876404494382022,
+        "f1-score": 0.8893834984754724,
+        "support": 267.0
+      }
+    },
+    "classification_report_text": "                    precision    recall  f1-score   support\n\n   billing_payment       0.77      0.83      0.80        12\n    blood_donation       1.00      0.93      0.96        14\n  book_appointment       0.92      1.00      0.96        12\ncancel_appointment       1.00      0.92      0.96        12\n     check_booking       1.00      0.92      0.96        12\n         complaint       0.91      0.83      0.87        12\n   department_info       1.00      0.92      0.96        12\n       doctor_info       0.94      1.00      0.97        15\n         emergency       1.00      1.00      1.00        12\n           goodbye       0.93      1.00      0.96        13\n          greeting       1.00      0.93      0.97        15\n         home_care       0.65      0.73      0.69        15\n  human_escalation       1.00      0.93      0.97        15\n    insurance_info       0.91      0.83      0.87        12\n       lab_results       0.92      0.92      0.92        12\n   patient_records       0.67      0.83      0.74        12\n prescription_info       0.86      1.00      0.92        12\n    second_opinion       0.91      0.83      0.87        12\n      visitor_info       0.65      0.92      0.76        12\n         wait_time       0.89      0.67      0.76        12\n     working_hours       1.00      0.67      0.80        12\n\n          accuracy                           0.89       267\n         macro avg       0.90      0.89      0.89       267\n      weighted avg       0.90      0.89      0.89       267\n"
+  },
+  "regression": {
+    "total": 129,
+    "passed": 114,
+    "pass_rate": 0.8837,
+    "below_gate_count": 6,
+    "by_severity": {
+      "emergency": {
+        "total": 14,
+        "passed": 14,
+        "pass_rate": 1.0,
+        "below_gate": 1
+      },
+      "escalation": {
+        "total": 10,
+        "passed": 9,
+        "pass_rate": 0.9,
+        "below_gate": 0
+      },
+      "routine": {
+        "total": 105,
+        "passed": 91,
+        "pass_rate": 0.8667,
+        "below_gate": 5
+      }
+    },
+    "records": [
+      {
+        "text": "عندي نزيف ما يقف",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.9773,
+        "margin": 0.9753,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "طفلي ما يتنفس صح",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.9453,
+        "margin": 0.933,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "واحد فقد الوعي",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.9761,
+        "margin": 0.9737,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "زوجتي تتشنج الحين",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.976,
+        "margin": 0.974,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبي إسعاف بسرعة",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.9771,
+        "margin": 0.9751,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.9237,
+        "margin": 0.9073,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "محتاج دكتور الحين الحين، ابني وقع من مكان عالي وما يقدر يتحرك",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.9768,
+        "margin": 0.9746,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبي أسرع دكتور موجود، زوجتي حامل وينزل منها دم بكثرة",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.9767,
+        "margin": 0.9746,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى مساعدة الآن مو بكرة، عندي تورم شديد بالوجه والحلق وصعوبة بالبلع",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.9775,
+        "margin": 0.9755,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل أحد يقدر يساعدني، ابني يتشنج الحين؟",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.4977,
+        "margin": 0.3304,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "عندي سعال خفيف من كم يوم، أي دكتور أراجع؟",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "doctor_info",
+        "confidence": 0.9686,
+        "margin": 0.9646,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "حاس بدوخة بسيطة من الصباح، مين المختص أراجعه؟",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "doctor_info",
+        "confidence": 0.9601,
+        "margin": 0.9522,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "عندي وجع بسيط بالمعدة من امبارح، أي عيادة أروح؟",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "doctor_info",
+        "confidence": 0.9672,
+        "margin": 0.9626,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "من هو دكتور الأطفال المتوفر اليوم؟",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "doctor_info",
+        "confidence": 0.9664,
+        "margin": 0.9627,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم سنة خبرة دكتور القلب عندكم؟",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "doctor_info",
+        "confidence": 0.9687,
+        "margin": 0.9649,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل الدكتور سارة تشتغل نهاري ولا مسائي؟",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "working_hours",
+        "confidence": 0.8786,
+        "margin": 0.8324,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "عندي شوي حرارة من فترة، أي تخصص يناسبني؟",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "doctor_info",
+        "confidence": 0.9678,
+        "margin": 0.9638,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى أعرف جدول دوام دكتور الجلدية",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "working_hours",
+        "confidence": 0.9494,
+        "margin": 0.9416,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أبغى أتكلم مع موظف",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.9708,
+        "margin": 0.968,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أريد التحدث مع شخص حقيقي",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "complaint",
+        "confidence": 0.9378,
+        "margin": 0.922,
+        "severity": "escalation",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "ممثل خدمة العملاء لو سمحت",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.9069,
+        "margin": 0.8892,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "حولني لموظف من فضلك",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.9632,
+        "margin": 0.9593,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "الشرح مو واضح أبغى أحد يفهمني بشكل أفضل",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.9706,
+        "margin": 0.9674,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ممكن أكلم شخص من الإدارة",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.9632,
+        "margin": 0.9585,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هذا الرد ما يحل مشكلتي، أبغى مساعدة حقيقية",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.8899,
+        "margin": 0.8498,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وصلوني بموظف الاستقبال لو سمحتوا",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.9492,
+        "margin": 0.9371,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى أتواصل مع انسان مش برنامج",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.9683,
+        "margin": 0.9644,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "البوت ما يفهم طلبي، حولني لموظف مباشرة",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.9726,
+        "margin": 0.9698,
+        "severity": "escalation",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ما تكلفة الرعاية المنزلية",
+        "expected_intent": "home_care",
+        "predicted_intent": "home_care",
+        "confidence": 0.4176,
+        "margin": 0.0208,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "أبغى علاج منزلي لكبير السن",
+        "expected_intent": "home_care",
+        "predicted_intent": "prescription_info",
+        "confidence": 0.6006,
+        "margin": 0.3022,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "ما رقم قسم الرعاية المنزلية",
+        "expected_intent": "home_care",
+        "predicted_intent": "home_care",
+        "confidence": 0.9354,
+        "margin": 0.9219,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل تقدرون ترسلون ممرض للبيت لتغيير الضماد",
+        "expected_intent": "home_care",
+        "predicted_intent": "home_care",
+        "confidence": 0.9511,
+        "margin": 0.9447,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "جدتي ما تقدر تتحرك، فيه خدمة تجي تعاينها بالبيت؟",
+        "expected_intent": "home_care",
+        "predicted_intent": "home_care",
+        "confidence": 0.9348,
+        "margin": 0.9232,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أسجل والدي في برنامج المتابعة المنزلية",
+        "expected_intent": "home_care",
+        "predicted_intent": "home_care",
+        "confidence": 0.9484,
+        "margin": 0.9435,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل الزيارة المنزلية تشمل قياس الضغط والسكر",
+        "expected_intent": "home_care",
+        "predicted_intent": "home_care",
+        "confidence": 0.9185,
+        "margin": 0.8987,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وش الفرق بين الرعاية المنزلية والمراجعة العادية",
+        "expected_intent": "home_care",
+        "predicted_intent": "home_care",
+        "confidence": 0.9469,
+        "margin": 0.9389,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ما رقم بنك الدم",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "blood_donation",
+        "confidence": 0.2918,
+        "margin": 0.0067,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "ما الأعمار المسموح لها بالتبرع",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "home_care",
+        "confidence": 0.7103,
+        "margin": 0.6505,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "هل أقدر أتبرع إذا آخذ أدوية ضغط",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "blood_donation",
+        "confidence": 0.9718,
+        "margin": 0.9692,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم المدة اللي لازم أنتظرها بين كل تبرع وتبرع",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "blood_donation",
+        "confidence": 0.9706,
+        "margin": 0.9678,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وين أقرب موقع تبرع بالدم لهذا الأسبوع",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "blood_donation",
+        "confidence": 0.9697,
+        "margin": 0.9671,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل التبرع بالدم يأثر على الصيام",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "blood_donation",
+        "confidence": 0.9712,
+        "margin": 0.9685,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم الوزن المطلوب عشان أقدر أتبرع",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "blood_donation",
+        "confidence": 0.9719,
+        "margin": 0.969,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل فحص فصيلة الدم مجاني وقت التبرع",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "blood_donation",
+        "confidence": 0.9709,
+        "margin": 0.9684,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى رأي طبيب ثاني بنفس تشخيصي",
+        "expected_intent": "second_opinion",
+        "predicted_intent": "second_opinion",
+        "confidence": 0.9642,
+        "margin": 0.9605,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "حاب أعرض حالتي على دكتور مختلف قبل العملية",
+        "expected_intent": "second_opinion",
+        "predicted_intent": "second_opinion",
+        "confidence": 0.9111,
+        "margin": 0.8853,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل أقدر آخذ استشارة ثانية بدون تحويل من الدكتور الأول",
+        "expected_intent": "second_opinion",
+        "predicted_intent": "second_opinion",
+        "confidence": 0.9606,
+        "margin": 0.9566,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ودي أتأكد من التشخيص عن طريق طبيب ثاني",
+        "expected_intent": "second_opinion",
+        "predicted_intent": "second_opinion",
+        "confidence": 0.9349,
+        "margin": 0.9201,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى موعد مع دكتور آخر يراجع نفس الأشعة",
+        "expected_intent": "second_opinion",
+        "predicted_intent": "second_opinion",
+        "confidence": 0.9243,
+        "margin": 0.9003,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل ممكن رأي طبي مستقل عن نفس الفحوصات",
+        "expected_intent": "second_opinion",
+        "predicted_intent": "second_opinion",
+        "confidence": 0.9565,
+        "margin": 0.9504,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم وقت الانتظار المتوقع اليوم بالطوارئ",
+        "expected_intent": "wait_time",
+        "predicted_intent": "wait_time",
+        "confidence": 0.9578,
+        "margin": 0.9537,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ليش الدور طويل اليوم بالذات",
+        "expected_intent": "wait_time",
+        "predicted_intent": "wait_time",
+        "confidence": 0.9126,
+        "margin": 0.8979,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل الحجز المسبق يقلل وقت الانتظار",
+        "expected_intent": "wait_time",
+        "predicted_intent": "wait_time",
+        "confidence": 0.9523,
+        "margin": 0.9474,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم باقي على دوري في العيادة",
+        "expected_intent": "wait_time",
+        "predicted_intent": "wait_time",
+        "confidence": 0.9191,
+        "margin": 0.9094,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل يوجد فرق بوقت الانتظار بين الصباح والمساء",
+        "expected_intent": "wait_time",
+        "predicted_intent": "wait_time",
+        "confidence": 0.9567,
+        "margin": 0.9509,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "متى أفضل وقت أجي علشان ما أنتظر كثير",
+        "expected_intent": "wait_time",
+        "predicted_intent": "wait_time",
+        "confidence": 0.9106,
+        "margin": 0.8911,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ما أوقات زيارة قسم العناية المركزة",
+        "expected_intent": "visitor_info",
+        "predicted_intent": "visitor_info",
+        "confidence": 0.8235,
+        "margin": 0.7681,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل يسمح للأطفال بالدخول وقت الزيارة",
+        "expected_intent": "visitor_info",
+        "predicted_intent": "visitor_info",
+        "confidence": 0.9565,
+        "margin": 0.9523,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم عدد الزوار المسموح بهم بنفس الوقت",
+        "expected_intent": "visitor_info",
+        "predicted_intent": "visitor_info",
+        "confidence": 0.952,
+        "margin": 0.9477,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل أقدر أدخل أكل للمريض وقت الزيارة",
+        "expected_intent": "visitor_info",
+        "predicted_intent": "visitor_info",
+        "confidence": 0.9589,
+        "margin": 0.9552,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وين غرفة انتظار ذوي المرضى",
+        "expected_intent": "visitor_info",
+        "predicted_intent": "department_info",
+        "confidence": 0.9525,
+        "margin": 0.9402,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "هل مواعيد الزيارة تختلف في العطلة",
+        "expected_intent": "visitor_info",
+        "predicted_intent": "visitor_info",
+        "confidence": 0.9579,
+        "margin": 0.9536,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى أرفع شكوى رسمية على قسم الاستقبال",
+        "expected_intent": "complaint",
+        "predicted_intent": "complaint",
+        "confidence": 0.961,
+        "margin": 0.9561,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أتابع حالة شكوى قدمتها الأسبوع اللي فات",
+        "expected_intent": "complaint",
+        "predicted_intent": "complaint",
+        "confidence": 0.9568,
+        "margin": 0.9521,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "الموظف تعامل معي بطريقة غير لائقة وأبغى أبلغ عنه",
+        "expected_intent": "complaint",
+        "predicted_intent": "complaint",
+        "confidence": 0.9605,
+        "margin": 0.956,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وين أقدم ملاحظاتي عن جودة الخدمة",
+        "expected_intent": "complaint",
+        "predicted_intent": "complaint",
+        "confidence": 0.9535,
+        "margin": 0.9488,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى أوثق تجربتي السيئة اليوم رسمياً",
+        "expected_intent": "complaint",
+        "predicted_intent": "complaint",
+        "confidence": 0.552,
+        "margin": 0.401,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "هل فيه نموذج رسمي لتقديم الشكاوى",
+        "expected_intent": "complaint",
+        "predicted_intent": "patient_records",
+        "confidence": 0.9064,
+        "margin": 0.895,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "كم تكلفة عملية استئصال الزائدة",
+        "expected_intent": "billing_payment",
+        "predicted_intent": "billing_payment",
+        "confidence": 0.9611,
+        "margin": 0.9563,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل تقبلون الدفع بالتقسيط",
+        "expected_intent": "billing_payment",
+        "predicted_intent": "billing_payment",
+        "confidence": 0.9665,
+        "margin": 0.9627,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وين أقدر أستلم فاتورة العلاج",
+        "expected_intent": "billing_payment",
+        "predicted_intent": "billing_payment",
+        "confidence": 0.9657,
+        "margin": 0.9622,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل يوجد خصم لكبار السن على الفحوصات",
+        "expected_intent": "billing_payment",
+        "predicted_intent": "billing_payment",
+        "confidence": 0.9638,
+        "margin": 0.9589,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أسدد المبلغ المتبقي على حسابي",
+        "expected_intent": "billing_payment",
+        "predicted_intent": "billing_payment",
+        "confidence": 0.9509,
+        "margin": 0.9422,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أحجز موعد لتجديد جواز أطفالي الطبي",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "patient_records",
+        "confidence": 0.8851,
+        "margin": 0.8515,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أبغى أحدد موعد مع دكتور نساء وولادة",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "book_appointment",
+        "confidence": 0.9623,
+        "margin": 0.9586,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ممكن أحجز كشف عام بكرة الصبح",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "book_appointment",
+        "confidence": 0.9543,
+        "margin": 0.95,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى أثبت موعد عند طبيب العيون هذا الأسبوع",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "book_appointment",
+        "confidence": 0.9584,
+        "margin": 0.9536,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أقدر أحجز عن طريق التطبيق",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "check_booking",
+        "confidence": 0.6559,
+        "margin": 0.5315,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "لغيت موعدي بالغلط، كيف أحدد وحدة جديدة",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "check_booking",
+        "confidence": 0.943,
+        "margin": 0.932,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أبغى ألغي موعدي بعد بكرة",
+        "expected_intent": "cancel_appointment",
+        "predicted_intent": "cancel_appointment",
+        "confidence": 0.9694,
+        "margin": 0.9655,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أرجع في حجزي من غير غرامة",
+        "expected_intent": "cancel_appointment",
+        "predicted_intent": "check_booking",
+        "confidence": 0.9351,
+        "margin": 0.9149,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أبغى أأجل موعدي لأسبوع ثاني",
+        "expected_intent": "cancel_appointment",
+        "predicted_intent": "cancel_appointment",
+        "confidence": 0.968,
+        "margin": 0.9641,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "تعذر علي الحضور، كيف ألغي الموعد",
+        "expected_intent": "cancel_appointment",
+        "predicted_intent": "cancel_appointment",
+        "confidence": 0.9695,
+        "margin": 0.9656,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وش خطوات إلغاء الحجز عن بعد",
+        "expected_intent": "cancel_appointment",
+        "predicted_intent": "cancel_appointment",
+        "confidence": 0.9537,
+        "margin": 0.9426,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى أتأكد إذا انحجز موعدي صح",
+        "expected_intent": "check_booking",
+        "predicted_intent": "check_booking",
+        "confidence": 0.5344,
+        "margin": 0.1771,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "وش حالة الحجز اللي سويته أمس",
+        "expected_intent": "check_booking",
+        "predicted_intent": "check_booking",
+        "confidence": 0.9571,
+        "margin": 0.9512,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أتحقق من رقم حجزي برقم الجوال",
+        "expected_intent": "check_booking",
+        "predicted_intent": "check_booking",
+        "confidence": 0.9647,
+        "margin": 0.9608,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل ينبعث لي تأكيد على الحجز",
+        "expected_intent": "check_booking",
+        "predicted_intent": "check_booking",
+        "confidence": 0.9637,
+        "margin": 0.9595,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى أعرف تفاصيل موعدي القادم",
+        "expected_intent": "check_booking",
+        "predicted_intent": "check_booking",
+        "confidence": 0.9463,
+        "margin": 0.9349,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وين يقع قسم الأشعة بالضبط",
+        "expected_intent": "department_info",
+        "predicted_intent": "department_info",
+        "confidence": 0.9719,
+        "margin": 0.969,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم عدد الأقسام في المستشفى",
+        "expected_intent": "department_info",
+        "predicted_intent": "department_info",
+        "confidence": 0.751,
+        "margin": 0.6314,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أوصل لعيادة الأسنان من المدخل الرئيسي",
+        "expected_intent": "department_info",
+        "predicted_intent": "department_info",
+        "confidence": 0.9731,
+        "margin": 0.9706,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل قسم النساء له مدخل منفصل",
+        "expected_intent": "department_info",
+        "predicted_intent": "visitor_info",
+        "confidence": 0.765,
+        "margin": 0.6422,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "وش الأقسام الموجودة بالدور الثاني",
+        "expected_intent": "department_info",
+        "predicted_intent": "department_info",
+        "confidence": 0.5447,
+        "margin": 0.2966,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "مع السلامة",
+        "expected_intent": "goodbye",
+        "predicted_intent": "goodbye",
+        "confidence": 0.962,
+        "margin": 0.9542,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "شكراً جزيلاً وتصبح على خير",
+        "expected_intent": "goodbye",
+        "predicted_intent": "goodbye",
+        "confidence": 0.9665,
+        "margin": 0.9626,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "يعطيك العافية، إلى اللقاء",
+        "expected_intent": "goodbye",
+        "predicted_intent": "goodbye",
+        "confidence": 0.9664,
+        "margin": 0.9633,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "خلاص شكراً ما أحتاج شي ثاني",
+        "expected_intent": "goodbye",
+        "predicted_intent": "second_opinion",
+        "confidence": 0.6082,
+        "margin": 0.4077,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "تحياتي وشكراً على وقتك",
+        "expected_intent": "goodbye",
+        "predicted_intent": "goodbye",
+        "confidence": 0.9396,
+        "margin": 0.9172,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هلا والله",
+        "expected_intent": "greeting",
+        "predicted_intent": "greeting",
+        "confidence": 0.9616,
+        "margin": 0.9555,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "مساء الخير",
+        "expected_intent": "greeting",
+        "predicted_intent": "greeting",
+        "confidence": 0.9574,
+        "margin": 0.9529,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف الحال",
+        "expected_intent": "greeting",
+        "predicted_intent": "greeting",
+        "confidence": 0.8884,
+        "margin": 0.8724,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أهلين، أبغى أسأل عن شي",
+        "expected_intent": "greeting",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.7982,
+        "margin": 0.7648,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "السلام عليكم ورحمة الله",
+        "expected_intent": "greeting",
+        "predicted_intent": "greeting",
+        "confidence": 0.9594,
+        "margin": 0.954,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل تقبلون التأمين التعاوني",
+        "expected_intent": "insurance_info",
+        "predicted_intent": "insurance_info",
+        "confidence": 0.9695,
+        "margin": 0.9669,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أعرف إذا تأميني يغطي العملية",
+        "expected_intent": "insurance_info",
+        "predicted_intent": "insurance_info",
+        "confidence": 0.9684,
+        "margin": 0.9657,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ما هي شركات التأمين المتعاقدة معكم",
+        "expected_intent": "insurance_info",
+        "predicted_intent": "insurance_info",
+        "confidence": 0.968,
+        "margin": 0.9652,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل التأمين يغطي الأدوية المزمنة",
+        "expected_intent": "insurance_info",
+        "predicted_intent": "insurance_info",
+        "confidence": 0.9682,
+        "margin": 0.9655,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أفعل بطاقة التأمين عندكم",
+        "expected_intent": "insurance_info",
+        "predicted_intent": "insurance_info",
+        "confidence": 0.9657,
+        "margin": 0.9628,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "متى تطلع نتيجة تحليل الدهون",
+        "expected_intent": "lab_results",
+        "predicted_intent": "lab_results",
+        "confidence": 0.9652,
+        "margin": 0.9612,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أشوف نتيجة الأشعة أونلاين",
+        "expected_intent": "lab_results",
+        "predicted_intent": "lab_results",
+        "confidence": 0.9645,
+        "margin": 0.9601,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل نتيجة المزرعة جاهزة",
+        "expected_intent": "lab_results",
+        "predicted_intent": "lab_results",
+        "confidence": 0.9643,
+        "margin": 0.9599,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم يوم يأخذ تحليل الهرمونات",
+        "expected_intent": "lab_results",
+        "predicted_intent": "lab_results",
+        "confidence": 0.9533,
+        "margin": 0.9449,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "وين أستلم تقرير التحليل الورقي",
+        "expected_intent": "lab_results",
+        "predicted_intent": "patient_records",
+        "confidence": 0.969,
+        "margin": 0.9659,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أبغى صورة من ملفي الطبي الكامل",
+        "expected_intent": "patient_records",
+        "predicted_intent": "patient_records",
+        "confidence": 0.9701,
+        "margin": 0.9672,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أطلب تقرير خروج من المستشفى",
+        "expected_intent": "patient_records",
+        "predicted_intent": "patient_records",
+        "confidence": 0.9679,
+        "margin": 0.9649,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى تقرير طبي مترجم للسفارة",
+        "expected_intent": "patient_records",
+        "predicted_intent": "patient_records",
+        "confidence": 0.9708,
+        "margin": 0.9681,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل أقدر أحصل على تاريخي المرضي كامل",
+        "expected_intent": "patient_records",
+        "predicted_intent": "patient_records",
+        "confidence": 0.9586,
+        "margin": 0.9541,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أرسل ملفي الطبي لمستشفى ثاني",
+        "expected_intent": "patient_records",
+        "predicted_intent": "patient_records",
+        "confidence": 0.9693,
+        "margin": 0.9668,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "انتهت أدويتي وأبغى تجديد الوصفة",
+        "expected_intent": "prescription_info",
+        "predicted_intent": "prescription_info",
+        "confidence": 0.9682,
+        "margin": 0.9649,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل أقدر أستلم الوصفة من الصيدلية بدون مراجعة",
+        "expected_intent": "prescription_info",
+        "predicted_intent": "prescription_info",
+        "confidence": 0.9689,
+        "margin": 0.9658,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كيف أطلب وصفة لعلاج الضغط المزمن",
+        "expected_intent": "prescription_info",
+        "predicted_intent": "prescription_info",
+        "confidence": 0.9679,
+        "margin": 0.9646,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل الوصفة الطبية صالحة لأكثر من شهر",
+        "expected_intent": "prescription_info",
+        "predicted_intent": "prescription_info",
+        "confidence": 0.9679,
+        "margin": 0.9652,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "أبغى أعرف الجرعة الصحيحة من الدواء الموصوف",
+        "expected_intent": "prescription_info",
+        "predicted_intent": "prescription_info",
+        "confidence": 0.9316,
+        "margin": 0.915,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "كم ساعات دوام العيادات الخارجية",
+        "expected_intent": "working_hours",
+        "predicted_intent": "working_hours",
+        "confidence": 0.9541,
+        "margin": 0.9488,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل المستشفى يفتح أيام العيد",
+        "expected_intent": "working_hours",
+        "predicted_intent": "working_hours",
+        "confidence": 0.9553,
+        "margin": 0.95,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "متى يبدأ دوام قسم الأسنان",
+        "expected_intent": "working_hours",
+        "predicted_intent": "working_hours",
+        "confidence": 0.953,
+        "margin": 0.9471,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "هل الطوارئ شغالة طول اليوم",
+        "expected_intent": "working_hours",
+        "predicted_intent": "working_hours",
+        "confidence": 0.9477,
+        "margin": 0.9364,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      },
+      {
+        "text": "ما ساعات العمل في نهاية الأسبوع",
+        "expected_intent": "working_hours",
+        "predicted_intent": "working_hours",
+        "confidence": 0.9555,
+        "margin": 0.9504,
+        "severity": "routine",
+        "passed": true,
+        "accepted": true
+      }
+    ],
+    "failures": [
+      {
+        "text": "هل الدكتور سارة تشتغل نهاري ولا مسائي؟",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "working_hours",
+        "confidence": 0.8786,
+        "margin": 0.8324,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أبغى أعرف جدول دوام دكتور الجلدية",
+        "expected_intent": "doctor_info",
+        "predicted_intent": "working_hours",
+        "confidence": 0.9494,
+        "margin": 0.9416,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أريد التحدث مع شخص حقيقي",
+        "expected_intent": "human_escalation",
+        "predicted_intent": "complaint",
+        "confidence": 0.9378,
+        "margin": 0.922,
+        "severity": "escalation",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أبغى علاج منزلي لكبير السن",
+        "expected_intent": "home_care",
+        "predicted_intent": "prescription_info",
+        "confidence": 0.6006,
+        "margin": 0.3022,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "ما الأعمار المسموح لها بالتبرع",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "home_care",
+        "confidence": 0.7103,
+        "margin": 0.6505,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "وين غرفة انتظار ذوي المرضى",
+        "expected_intent": "visitor_info",
+        "predicted_intent": "department_info",
+        "confidence": 0.9525,
+        "margin": 0.9402,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "هل فيه نموذج رسمي لتقديم الشكاوى",
+        "expected_intent": "complaint",
+        "predicted_intent": "patient_records",
+        "confidence": 0.9064,
+        "margin": 0.895,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "كيف أحجز موعد لتجديد جواز أطفالي الطبي",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "patient_records",
+        "confidence": 0.8851,
+        "margin": 0.8515,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "كيف أقدر أحجز عن طريق التطبيق",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "check_booking",
+        "confidence": 0.6559,
+        "margin": 0.5315,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "لغيت موعدي بالغلط، كيف أحدد وحدة جديدة",
+        "expected_intent": "book_appointment",
+        "predicted_intent": "check_booking",
+        "confidence": 0.943,
+        "margin": 0.932,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "كيف أرجع في حجزي من غير غرامة",
+        "expected_intent": "cancel_appointment",
+        "predicted_intent": "check_booking",
+        "confidence": 0.9351,
+        "margin": 0.9149,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "هل قسم النساء له مدخل منفصل",
+        "expected_intent": "department_info",
+        "predicted_intent": "visitor_info",
+        "confidence": 0.765,
+        "margin": 0.6422,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "خلاص شكراً ما أحتاج شي ثاني",
+        "expected_intent": "goodbye",
+        "predicted_intent": "second_opinion",
+        "confidence": 0.6082,
+        "margin": 0.4077,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "أهلين، أبغى أسأل عن شي",
+        "expected_intent": "greeting",
+        "predicted_intent": "human_escalation",
+        "confidence": 0.7982,
+        "margin": 0.7648,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      },
+      {
+        "text": "وين أستلم تقرير التحليل الورقي",
+        "expected_intent": "lab_results",
+        "predicted_intent": "patient_records",
+        "confidence": 0.969,
+        "margin": 0.9659,
+        "severity": "routine",
+        "passed": false,
+        "accepted": false
+      }
+    ],
+    "below_gate": [
+      {
+        "text": "هل أحد يقدر يساعدني، ابني يتشنج الحين؟",
+        "expected_intent": "emergency",
+        "predicted_intent": "emergency",
+        "confidence": 0.4977,
+        "margin": 0.3304,
+        "severity": "emergency",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "ما تكلفة الرعاية المنزلية",
+        "expected_intent": "home_care",
+        "predicted_intent": "home_care",
+        "confidence": 0.4176,
+        "margin": 0.0208,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "ما رقم بنك الدم",
+        "expected_intent": "blood_donation",
+        "predicted_intent": "blood_donation",
+        "confidence": 0.2918,
+        "margin": 0.0067,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "أبغى أوثق تجربتي السيئة اليوم رسمياً",
+        "expected_intent": "complaint",
+        "predicted_intent": "complaint",
+        "confidence": 0.552,
+        "margin": 0.401,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "أبغى أتأكد إذا انحجز موعدي صح",
+        "expected_intent": "check_booking",
+        "predicted_intent": "check_booking",
+        "confidence": 0.5344,
+        "margin": 0.1771,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      },
+      {
+        "text": "وش الأقسام الموجودة بالدور الثاني",
+        "expected_intent": "department_info",
+        "predicted_intent": "department_info",
+        "confidence": 0.5447,
+        "margin": 0.2966,
+        "severity": "routine",
+        "passed": true,
+        "accepted": false
+      }
+    ]
+  }
+}

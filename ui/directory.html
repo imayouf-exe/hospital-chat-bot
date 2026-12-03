@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل الأطباء والأسئلة الشائعة — مستشفى الرعاية</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      display: block;
+      min-height: 100vh;
+      padding: 0 0 3rem;
+    }
+
+    .dir-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .dir-header .avatar {
+      font-size: 1rem;
+      font-weight: 700;
+      border: 1px solid var(--line-strong);
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dir-header-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: var(--fg); }
+    .dir-header-sub    { font-size: 0.78rem; color: var(--fg-dim); margin-top: 2px; }
+
+    .dir-header .back-link {
+      margin-inline-start: auto;
+      font-size: 0.85rem;
+      color: var(--fg-dim);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .dir-header .back-link:hover { color: var(--fg); text-decoration: underline; }
+
+    .dir-tabs {
+      display: flex;
+      gap: 6px;
+      max-width: 720px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .dir-tab {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--fg-dim);
+      padding: 10px 0;
+      border-radius: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.1s, color 0.1s;
+    }
+    .dir-tab.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .dir-tab:active { background: var(--fg-dim); }
+
+    .dir-body {
+      max-width: 720px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .dir-filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .dir-filter-row::-webkit-scrollbar { display: none; }
+
+    .dir-filter-chip {
+      background: var(--bg);
+      color: var(--fg-dim);
+      border: 1px solid var(--line);
+      border-radius: 0;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.1s, color 0.1s;
+    }
+    .dir-filter-chip:hover  { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .dir-filter-chip:active { background: var(--fg-dim); }
+    .dir-filter-chip.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    .dir-search {
+      width: 100%;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 0;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      text-align: right;
+      direction: rtl;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.15s;
+    }
+    .dir-search::placeholder { color: var(--fg-faint); }
+    .dir-search:focus { border-color: var(--fg); }
+
+    .doctor-card, .faq-card {
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      animation: message-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .doctor-name { font-size: 0.95rem; font-weight: 700; color: var(--fg); }
+    .doctor-name-en { font-size: 0.78rem; color: var(--fg-dim); margin-top: 1px; direction: ltr; text-align: right; }
+    .doctor-specialty {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--bg);
+      color: var(--fg-dim);
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 0;
+    }
+    .doctor-meta { margin-top: 8px; font-size: 0.8rem; color: var(--fg-dim); line-height: 1.6; }
+
+    .faq-question { font-size: 0.9rem; font-weight: 700; color: var(--fg); margin-bottom: 6px; }
+    .faq-answer   { font-size: 0.85rem; color: var(--fg); line-height: 1.6; white-space: pre-line; }
+    .faq-category {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--bg);
+      color: var(--fg-dim);
+      border: 1px solid var(--line);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 0;
+    }
+
+    .empty-state { text-align: center; color: var(--fg-dim); padding: 2.5rem 0; font-size: 0.88rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .doctor-card, .faq-card { animation: none; }
+      .dir-filter-chip, .dir-tab { transition: background 0.1s, color 0.1s; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="dir-header">
+    <div class="avatar">+</div>
+    <div>
+      <div class="dir-header-title">دليل الأطباء والأسئلة الشائعة</div>
+      <div class="dir-header-sub">مستشفى الرعاية — بدون تسجيل دخول</div>
+    </div>
+    <a class="back-link" href="index.html">← المحادثة</a>
+  </header>
+
+  <div class="dir-tabs">
+    <button class="dir-tab active" id="tabDoctors" onclick="switchTab('doctors')">الأطباء</button>
+    <button class="dir-tab" id="tabFaq" onclick="switchTab('faq')">الأسئلة الشائعة</button>
+  </div>
+
+  <div class="dir-body">
+    <div id="doctorsView">
+      <input class="dir-search" id="doctorSearch" placeholder="ابحث عن طبيب بالاسم..." oninput="renderDoctors()" />
+      <div class="dir-filter-row" id="specialtyFilters"></div>
+      <div id="doctorsList"></div>
+    </div>
+
+    <div id="faqView" style="display:none">
+      <input class="dir-search" id="faqSearch" placeholder="ابحث في الأسئلة الشائعة..." oninput="renderFaq()" />
+      <div class="dir-filter-row" id="categoryFilters"></div>
+      <div id="faqList"></div>
+    </div>
+  </div>
+
+<script>
+// Derived from the page's own URL, not hardcoded — see ui/app.js's
+// API_BASE comment for why a hardcoded 127.0.0.1 breaks on any other host.
+const API = `${window.location.protocol}//${window.location.hostname}:5000`;
+let allDoctors = [];
+let allFaq = [];
+let activeSpecialty = null;
+let activeCategory = null;
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str ?? "";
+  return div.innerHTML;
+}
+
+function switchTab(tab) {
+  document.getElementById("tabDoctors").classList.toggle("active", tab === "doctors");
+  document.getElementById("tabFaq").classList.toggle("active", tab === "faq");
+  document.getElementById("doctorsView").style.display = tab === "doctors" ? "block" : "none";
+  document.getElementById("faqView").style.display      = tab === "faq"     ? "block" : "none";
+}
+
+function buildFilterChips(container, values, activeGetter, onSelect) {
+  container.innerHTML = "";
+  const allChip = document.createElement("button");
+  allChip.className = "dir-filter-chip" + (activeGetter() === null ? " active" : "");
+  allChip.textContent = "الكل";
+  allChip.onclick = () => onSelect(null);
+  container.appendChild(allChip);
+
+  values.forEach(v => {
+    const chip = document.createElement("button");
+    chip.className = "dir-filter-chip" + (activeGetter() === v ? " active" : "");
+    chip.textContent = v;
+    chip.onclick = () => onSelect(v);
+    container.appendChild(chip);
+  });
+}
+
+function renderDoctors() {
+  const container = document.getElementById("specialtyFilters");
+  const specialties = [...new Set(allDoctors.map(d => d.Specialization))].sort();
+  buildFilterChips(container, specialties, () => activeSpecialty, (v) => { activeSpecialty = v; renderDoctors(); });
+
+  const query = document.getElementById("doctorSearch").value.trim();
+  const list = document.getElementById("doctorsList");
+  const filtered = allDoctors.filter(d =>
+    (!activeSpecialty || d.Specialization === activeSpecialty) &&
+    (!query || d.Doctor_Name.includes(query) || (d.Doctor_Name_EN || "").toLowerCase().includes(query.toLowerCase()))
+  );
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty-state">لا يوجد أطباء مطابقون.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(d => `
+    <div class="doctor-card">
+      <div class="doctor-name">${escapeHtml(d.Doctor_Name)}</div>
+      <div class="doctor-name-en">${escapeHtml(d.Doctor_Name_EN || "")}</div>
+      <span class="doctor-specialty">${escapeHtml(d.Specialization)}</span>
+      <div class="doctor-meta">
+        الأيام: ${escapeHtml(d.Available_Days || "—")}<br/>
+        الأوقات: ${escapeHtml(d.Available_Hours || "—")}
+        ${d.Building ? `<br/>الموقع: ${escapeHtml(d.Building)}${d.Floor ? " — " + escapeHtml(d.Floor) : ""}` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderFaq() {
+  const container = document.getElementById("categoryFilters");
+  const categories = [...new Set(allFaq.map(f => f.category))].sort();
+  buildFilterChips(container, categories, () => activeCategory, (v) => { activeCategory = v; renderFaq(); });
+
+  const query = document.getElementById("faqSearch").value.trim();
+  const list = document.getElementById("faqList");
+  const filtered = allFaq.filter(f =>
+    (!activeCategory || f.category === activeCategory) &&
+    (!query || f.question.includes(query) || f.answer.includes(query))
+  );
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty-state">لا توجد أسئلة مطابقة.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(f => `
+    <div class="faq-card">
+      <div class="faq-question">${escapeHtml(f.question)}</div>
+      <div class="faq-answer">${escapeHtml(f.answer)}</div>
+      <span class="faq-category">${escapeHtml(f.category)}</span>
+    </div>
+  `).join("");
+}
+
+async function loadAll() {
+  try {
+    const [doctorsRes, faqRes] = await Promise.all([
+      fetch(`${API}/doctors`),
+      fetch(`${API}/faq`),
+    ]);
+    allDoctors = (await doctorsRes.json()).doctors || [];
+    allFaq     = (await faqRes.json()).faq || [];
+  } catch {
+    document.getElementById("doctorsList").innerHTML = '<div class="empty-state">تعذر الاتصال بالخادم. تأكد من تشغيل API.</div>';
+    return;
+  }
+  renderDoctors();
+  renderFaq();
+}
+
+loadAll();
+</script>
+
+</body>
+</html>

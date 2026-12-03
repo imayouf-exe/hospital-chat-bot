@@ -1,0 +1,11 @@
+{
+  "name": "مساعد مستشفى الرعاية",
+  "short_name": "مساعد الرعاية",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": []
+}

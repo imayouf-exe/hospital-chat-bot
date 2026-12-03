@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد المستشفى الذكي</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="term-titlebar" aria-hidden="true">
+      <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+    </div>
+    <div class="chat-body">
+      <header class="chat-header">
+        <div class="avatar">+</div>
+        <div class="header-titles">
+          <div class="header-title">مساعد مستشفى الرعاية</div>
+          <div class="header-sub"><span class="status-dot"></span>مدعوم بالذكاء الاصطناعي</div>
+        </div>
+        <button class="account-btn" id="accountBtn" aria-label="الحساب" title="الحساب">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-9 2.24-9 5v1a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-1c0-2.76-4.58-5-9-5z"/>
+          </svg>
+          <span class="account-dot" id="accountDot" hidden></span>
+        </button>
+      </header>
+
+      <div class="offline-banner" id="offlineBanner" role="status" aria-live="polite" hidden>CONNECTION: OFFLINE — FAQ/فحص الأعراض فقط، والحجز/التجديد سيُرسل عند عودة الاتصال</div>
+
+      <div class="chat-messages" id="messages" role="log" aria-live="polite" aria-label="سجل المحادثة">
+        <div class="message bot">
+          <div class="bubble">
+            أهلاً وسهلاً! أنا مساعدك الذكي. كيف أقدر أساعدك اليوم؟
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="quick-replies-wrapper">
+          <!-- Pinned outside the scrollable row, not just first inside it —
+               a flow's only escape hatch must never depend on the user
+               discovering a scrollbar-less horizontal scroll first. -->
+          <button class="flow-cancel-btn" id="flowCancelBtn" style="display:none">إلغاء ✕</button>
+          <div class="quick-replies" id="quickReplies">
+            <button class="quick-chip" onclick="startBookingFlow()">حجز موعد</button>
+            <button class="quick-chip" onclick="quickSend('أريد الاطلاع على حجزي')">تتبع موعد</button>
+            <button class="quick-chip" onclick="quickSend('أريد إلغاء موعدي')">إلغاء موعد</button>
+            <button class="quick-chip" onclick="quickSend('ما نتائج التحاليل؟')">نتائج تحاليل</button>
+            <button class="quick-chip" onclick="quickSend('أريد التحدث مع موظف')">تحدث مع موظف</button>
+            <button class="quick-chip" onclick="quickSend('فحص الأعراض')">فحص الأعراض</button>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">إرسال</button>
+          <input
+            type="text"
+            id="userInput"
+            class="chat-input"
+            placeholder="اكتب رسالتك هنا..."
+            onkeydown="if(event.key==='Enter') sendMessage()"
+            autocomplete="off"
+          />
+          <button class="mic-btn" id="micBtn" aria-label="إدخال صوتي" title="إدخال صوتي">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/>
+              <path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.93V20H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2h-2v-2.07A7 7 0 0 0 19 11z"/>
+            </svg>
+          </button>
+          <button class="mic-btn" id="labImageBtn" aria-label="رفع صورة تقرير مخبري" title="رفع صورة تقرير مخبري">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17l-1.24-1.5A1 1 0 0 0 14.83 3H9.17a1 1 0 0 0-.76.5L7.17 5H4z"/>
+              <circle cx="12" cy="13" r="3.2" fill="var(--bg)"/>
+            </svg>
+          </button>
+          <input type="file" id="labImageInput" accept="image/*" style="display:none" />
+        </div>
+      </div>
+
+      <div class="sheet-scrim" id="sheetScrim"></div>
+      <div class="account-sheet" id="accountSheet" role="dialog" aria-modal="true" aria-label="الحساب">
+        <div class="sheet-handle"></div>
+        <div class="sheet-content" id="sheetContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="offline.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

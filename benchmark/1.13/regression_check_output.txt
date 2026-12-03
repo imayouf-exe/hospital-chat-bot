@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8679.93it/s]
+Regression suite: 116/129 correct (89.9%)
+Correct but below production acceptance gate: 3
+
+=== 13 MISCLASSIFIED (fail) ===
+  [emergency -> book_appointment] conf=0.631 margin=0.564  أبي التدخل السريع، عندي صداع مفاجئ وشديد ما مريت فيه قبل
+  [doctor_info -> working_hours] conf=0.542 margin=0.367  هل الدكتور سارة تشتغل نهاري ولا مسائي؟
+  [doctor_info -> working_hours] conf=0.899 margin=0.890  أبغى أعرف جدول دوام دكتور الجلدية
+  [blood_donation -> complaint] conf=0.234 margin=0.078  ما الأعمار المسموح لها بالتبرع
+  [visitor_info -> department_info] conf=0.903 margin=0.884  وين غرفة انتظار ذوي المرضى
+  [complaint -> second_opinion] conf=0.321 margin=0.224  أبغى أوثق تجربتي السيئة اليوم رسمياً
+  [book_appointment -> patient_records] conf=0.780 margin=0.720  كيف أحجز موعد لتجديد جواز أطفالي الطبي
+  [book_appointment -> second_opinion] conf=0.474 margin=0.289  لغيت موعدي بالغلط، كيف أحدد وحدة جديدة
+  [cancel_appointment -> check_booking] conf=0.718 margin=0.647  كيف أرجع في حجزي من غير غرامة
+  [department_info -> second_opinion] conf=0.844 margin=0.823  وش الأقسام الموجودة بالدور الثاني
+  [goodbye -> second_opinion] conf=0.860 margin=0.830  خلاص شكراً ما أحتاج شي ثاني
+  [greeting -> human_escalation] conf=0.494 margin=0.330  أهلين، أبغى أسأل عن شي
+  [lab_results -> patient_records] conf=0.923 margin=0.910  وين أستلم تقرير التحليل الورقي
+
+=== 3 correct but below the 0.60/0.15 gate (falls to Tier 3) ===
+  [home_care] conf=0.467 margin=0.118  ما تكلفة الرعاية المنزلية
+  [complaint] conf=0.536 margin=0.431  هل فيه نموذج رسمي لتقديم الشكاوى
+  [book_appointment] conf=0.532 margin=0.282  كيف أقدر أحجز عن طريق التطبيق
+

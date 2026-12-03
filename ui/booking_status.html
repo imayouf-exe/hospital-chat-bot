@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الاستعلام عن الحجز — مستشفى الرعاية</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 1rem 0.75rem;
+      box-sizing: border-box;
+    }
+
+    .lookup-container {
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      box-shadow: none;
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+    }
+
+    /* More breathing room on a real desktop screen than the mobile-first
+       520px — same idea as index.html's wider terminal window. */
+    @media (min-width: 701px) {
+      body { padding: 2rem; }
+      .lookup-container { max-width: 640px; }
+    }
+
+    .lookup-header {
+      background: var(--bg);
+      color: var(--fg);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .lookup-header .avatar {
+      font-size: 1rem;
+      font-weight: 700;
+      width: 40px; height: 40px;
+      border: 1px solid var(--line-strong);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* .header-titles (shared, style.css) gives the wrapping div flex:1 +
+       min-width:0 so it can actually shrink instead of overflowing on a
+       narrow phone — same fix applied to index.html's header. */
+    .lookup-header-title {
+      font-size: 1.0625rem; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lookup-header-sub {
+      font-size: 0.78rem; color: var(--fg-dim); margin-top: 2px;
+      overflow: hidden; white-space: nowrap;
+    }
+
+    .lookup-body { padding: 1.75rem; }
+
+    .lookup-body h2 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin: 0 0 1.2rem;
+      color: var(--fg);
+    }
+
+    .lookup-body h2::before { content: "> "; color: var(--fg-dim); }
+
+    .field-group { margin-bottom: 1rem; }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--fg-dim);
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.95rem;
+      font-family: inherit;
+      box-sizing: border-box;
+      transition: border-color 0.15s;
+      direction: ltr;
+      text-align: right;
+      caret-color: var(--fg);
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: var(--fg);
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--fg-faint);
+      margin: 0.5rem 0 1rem;
+      position: relative;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 42%;
+      height: 1px;
+      background: var(--line);
+    }
+    .divider::before { right: 0; }
+    .divider::after  { left: 0; }
+
+    .lookup-btn {
+      width: 100%;
+      padding: 0.7rem;
+      background: var(--fg);
+      color: var(--bg);
+      border: 1px solid var(--fg);
+      border-radius: 0;
+      font-size: 0.95rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.1s, color 0.1s;
+      margin-top: 0.5rem;
+    }
+
+    .lookup-btn:hover    { background: var(--bg); color: var(--fg); }
+    .lookup-btn:disabled { background: var(--bg); color: var(--fg-faint); border-color: var(--fg-faint); cursor: not-allowed; }
+
+    .results { margin-top: 1.5rem; }
+
+    .results-count { font-size: 0.82rem; color: var(--fg-dim); margin-bottom: 0.75rem; }
+    .hint-text { margin-top: 0.5rem; color: var(--fg-faint); font-size: 0.78rem; }
+
+    .result-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.85rem;
+      background: var(--bg);
+    }
+
+    .result-card .booking-id {
+      font-size: 0.75rem;
+      color: var(--fg);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-card .booking-id::before { content: "# "; color: var(--fg-dim); }
+
+    .result-card .detail-row {
+      font-size: 0.88rem;
+      color: var(--fg);
+      margin-bottom: 0.25rem;
+    }
+
+    .result-card .detail-row::before { content: "> "; color: var(--fg-dim); }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      color: var(--fg);
+      background: var(--bg);
+    }
+
+    .status-badge::before { content: "["; color: var(--fg-dim); }
+    .status-badge::after { content: "]"; color: var(--fg-dim); }
+
+    .empty-state {
+      text-align: center;
+      color: var(--fg-dim);
+      padding: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .error-msg {
+      color: var(--fg);
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    .error-msg:not(:empty)::before { content: "[!] "; }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--fg-dim);
+      text-decoration: none;
+    }
+
+    .back-link:hover { color: var(--fg); text-decoration: underline; }
+
+    .spinner {
+      display: none;
+      text-align: center;
+      padding: 1rem 0;
+      color: var(--fg-dim);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="lookup-container">
+  <div class="term-titlebar" aria-hidden="true">
+    <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+  </div>
+  <header class="lookup-header">
+    <div class="avatar">+</div>
+    <div class="header-titles">
+      <div class="lookup-header-title">الاستعلام عن الحجز</div>
+      <div class="lookup-header-sub">مستشفى الرعاية — بدون تسجيل دخول</div>
+    </div>
+  </header>
+
+  <div class="lookup-body">
+    <h2>أدخل رقم جوالك أو رقم الحجز للاستعلام</h2>
+
+    <div class="field-group">
+      <label for="phone">رقم الجوال</label>
+      <input type="tel" id="phone" placeholder="0501234567" inputmode="numeric" />
+    </div>
+
+    <div class="divider">أو</div>
+
+    <div class="field-group">
+      <label for="bookingId">رقم الحجز</label>
+      <input type="text" id="bookingId" placeholder="مثال: 04213" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" />
+    </div>
+
+    <button class="lookup-btn" id="lookupBtn" onclick="doLookup()">استعلام</button>
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="spinner" id="spinner">جاري البحث…</div>
+
+    <div class="results" id="results"></div>
+
+    <a class="back-link" href="index.html">← العودة إلى المحادثة</a>
+  </div>
+</div>
+
+<script>
+// Derived from the page's own URL, not hardcoded — see ui/app.js's
+// API_BASE comment for why a hardcoded 127.0.0.1 breaks on any other host.
+const API = `${window.location.protocol}//${window.location.hostname}:5000/booking/lookup`;
+
+const STATUS_CLASS = {
+  'معلق':  'status-معلق',
+  'مؤكد':  'status-مؤكد',
+  'ملغي':  'status-ملغي',
+  'مكتمل': 'status-مكتمل',
+};
+
+// Found live (2026-10-20, round-2 typing sweep): every field below comes
+// straight from POST /booking/lookup's JSON response and was interpolated
+// into innerHTML completely unescaped -- a stored-XSS hole identical to the
+// one ui/staff_dashboard.html already fixed for ticket message/staff_note
+// (see its own escapeHtml() of the same name/shape). Ported verbatim here.
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str ?? '';
+  return div.innerHTML;
+}
+
+async function doLookup() {
+  const phone     = document.getElementById("phone").value.trim();
+  const bookingId = document.getElementById("bookingId").value.trim();
+  const errorEl   = document.getElementById("errorMsg");
+  const resultsEl = document.getElementById("results");
+  const spinner   = document.getElementById("spinner");
+  const btn       = document.getElementById("lookupBtn");
+
+  errorEl.textContent = "";
+  resultsEl.innerHTML = "";
+
+  if (!phone && !bookingId) {
+    errorEl.textContent = "أدخل رقم الجوال أو رقم الحجز.";
+    return;
+  }
+
+  btn.disabled = true;
+  spinner.style.display = "block";
+
+  const body = {};
+  if (phone)     body.phone        = phone;
+  if (bookingId) body.booking_code = bookingId;
+
+  try {
+    const res  = await fetch(API, {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify(body),
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      errorEl.textContent = data.error || "حدث خطأ، حاول مرة أخرى.";
+      return;
+    }
+
+    if (!data.bookings || data.bookings.length === 0) {
+      resultsEl.innerHTML = '<div class="empty-state">لا توجد حجوزات بهذه البيانات.</div>';
+      return;
+    }
+
+    resultsEl.innerHTML = `<p class="results-count">
+      وجدنا ${data.count} حجز/حجوزات:
+    </p>`;
+
+    data.bookings.forEach(b => {
+      const statusCls = STATUS_CLASS[b.status] || "";
+      const card = document.createElement("div");
+      card.className = "result-card";
+      if ('doctor_name' in b) {
+        card.innerHTML = `
+          <div class="booking-id">رقم الحجز #${escapeHtml(b.booking_code)}</div>
+          <div class="detail-row">${escapeHtml(b.doctor_name)} — ${escapeHtml(b.specialty)}</div>
+          <div class="detail-row">${escapeHtml(b.preferred_day)} (${escapeHtml(b.preferred_date)})</div>
+          <div class="detail-row">تاريخ الحجز: ${escapeHtml(b.created_at ? b.created_at.split("T")[0] : "—")}</div>
+          <span class="status-badge ${statusCls}">${escapeHtml(b.status)}</span>
+        `;
+      } else {
+        const hint = bookingId
+          ? "أدخل رقم الجوال أيضاً لعرض التفاصيل الكاملة."
+          : "أدخل رقم الحجز أيضاً لعرض التفاصيل الكاملة.";
+        card.innerHTML = `
+          <div class="booking-id">رقم الحجز #${escapeHtml(b.booking_code)}</div>
+          <span class="status-badge ${statusCls}">${escapeHtml(b.status)}</span>
+          <div class="detail-row hint-text">
+            ${hint}
+          </div>
+        `;
+      }
+      resultsEl.appendChild(card);
+    });
+
+  } catch {
+    errorEl.textContent = "تعذر الاتصال بالخادم. تأكد من تشغيل API.";
+  } finally {
+    btn.disabled = false;
+    spinner.style.display = "none";
+  }
+}
+
+// Allow pressing Enter in either field
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("phone").addEventListener("keydown", e => { if (e.key === "Enter") doLookup(); });
+  document.getElementById("bookingId").addEventListener("keydown", e => { if (e.key === "Enter") doLookup(); });
+});
+</script>
+
+</body>
+</html>

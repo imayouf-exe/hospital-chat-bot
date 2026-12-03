@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الموظفين — مستشفى الرعاية</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      /* Found live (2026-10-16, 6-agent QA sweep, agent 6): shared
+         style.css sets body{display:flex} to center the patient chat
+         widget's .chat-container — this page's body inherited that too, and
+         as a flex item #mainContent got the flex-item default
+         min-width:auto, refusing to shrink below its nowrap content's
+         min-content width and forcing the whole page to scroll
+         horizontally on mobile. This page's own fixed-header block layout
+         needs the plain block body it was actually designed for. */
+      display: block;
+    }
+
+    /* Full-bleed app bar — plain, no gradient/glow. */
+    .dash-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg);
+      color: var(--fg);
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--line-strong);
+      box-shadow: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+    }
+
+    .dash-header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .dash-header h1 {
+      font-size: 1.0625rem; margin: 0; letter-spacing: 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dash-header h1::before { content: "# "; color: var(--fg-dim); }
+    .dash-header p  {
+      font-size: 0.78rem; margin: 2px 0 0; color: var(--fg-dim); opacity: 1;
+      overflow: hidden; white-space: nowrap;
+    }
+
+    .page-content {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    /* .dash-header (76px) + .view-tabs (44px) are fixed above every view;
+       #ticketsView additionally reserves room for the fixed .toolbar (58px)
+       below the tabs — analytics has no toolbar, so it needs less. */
+    #ticketsView { padding-top: calc(76px + 44px + 58px + 1.5rem); }
+    #schedulesView { padding-top: calc(76px + 44px + 1.5rem); }
+    #faqView { padding-top: calc(76px + 44px + 1.5rem); }
+    #auditView { padding-top: calc(76px + 44px + 1.5rem); }
+
+    .audit-time {
+      font-size: 0.72rem; color: var(--fg-dim); white-space: nowrap;
+    }
+
+    /* Analytics is a sibling of .page-content, not a child — it isn't
+       capped at 1500px, it genuinely spans the page. */
+    #analyticsView {
+      padding: calc(76px + 44px + 1.5rem) 2.5rem 2.5rem;
+      width: 100%;
+    }
+
+    /* ── Login overlay ───────────────────────────────────────────── */
+    #loginOverlay {
+      position: fixed; inset: 0;
+      background: var(--bg);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100;
+    }
+
+    .login-box {
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      padding: 2rem;
+      width: 300px;
+      text-align: center;
+      box-shadow: none;
+      animation: card-in 120ms linear;
+    }
+
+    .login-box h2 { margin: 0 0 1rem; font-size: 1rem; }
+    .login-box h2::before { content: "# "; color: var(--fg-dim); }
+
+    .login-box input {
+      width: 100%; padding: 0.6rem 0.9rem;
+      border: 1px solid var(--line); border-radius: 0;
+      background: var(--bg); color: var(--fg);
+      font-size: 0.95rem; font-family: inherit;
+      box-sizing: border-box; margin-bottom: 0.75rem;
+      direction: ltr; text-align: center;
+      caret-color: var(--fg);
+      transition: border-color 0.15s;
+    }
+
+    .login-box input:focus {
+      outline: none; border-color: var(--fg);
+      box-shadow: none;
+    }
+
+    .login-box button {
+      width: 100%; padding: 0.7rem;
+      background: var(--fg);
+      color: var(--bg);
+      border: 1px solid var(--fg); border-radius: 0;
+      font-size: 0.95rem; font-family: inherit;
+      font-weight: 600; cursor: pointer;
+      transition: background 0.1s, color 0.1s;
+    }
+
+    .login-box button:hover  { background: var(--bg); color: var(--fg); }
+    .login-box button:active { background: var(--fg-dim); color: var(--bg); }
+    .login-error { color: var(--fg); font-size: 0.82rem; margin-top: 0.5rem; }
+    .login-error:not(:empty)::before { content: "[!] "; }
+
+    /* ── Toolbar (filter buttons) — fixed below the tabs, same as the
+       header, so it never scrolls away regardless of list length ──────── */
+    .toolbar {
+      position: fixed;
+      top: 120px; left: 0; right: 0;
+      max-width: 1500px; margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      z-index: 9;
+      background: var(--bg);
+      display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;
+    }
+
+    .filter-btn {
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.1s, color 0.1s, border-color 0.1s;
+    }
+
+    .filter-btn::before { content: "["; color: var(--fg-dim); }
+    .filter-btn::after { content: "]"; color: var(--fg-dim); }
+    .filter-btn.active::before, .filter-btn.active::after,
+    .filter-btn:hover::before, .filter-btn:hover::after { color: var(--bg); }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--fg); color: var(--bg); border-color: var(--fg);
+    }
+    .filter-btn:active { background: var(--fg-dim); }
+
+    .count-badge {
+      background: var(--bg); color: var(--fg-dim);
+      border: 1px solid var(--line);
+      border-radius: 0; padding: 0.25rem 0.7rem;
+      font-size: 0.8rem; font-weight: 600;
+      margin-right: auto;
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── Ticket cards ────────────────────────────────────────────── */
+    .ticket-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: none;
+    }
+
+    .ticket-head {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .ticket-head:hover { background: rgba(255,255,255,0.05); }
+
+    .ticket-id {
+      font-size: 0.75rem; font-weight: 700; color: var(--fg);
+      background: var(--bg); border: 1px solid var(--line);
+      padding: 0.15rem 0.5rem;
+      border-radius: 0; white-space: nowrap;
+    }
+
+    .ticket-id::before { content: "#"; color: var(--fg-dim); }
+
+    .ticket-intent {
+      font-size: 0.75rem; font-weight: 600;
+      padding: 0.15rem 0.5rem; border-radius: 0;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .ticket-intent::before { content: "["; color: var(--fg-dim); }
+    .ticket-intent::after { content: "]"; color: var(--fg-dim); }
+
+    .intent-complaint, .intent-second_opinion, .intent-medication_refill,
+    .audit-view, .audit-write {
+      background: var(--bg); color: var(--fg);
+    }
+
+    .ticket-msg {
+      /* min-width: 0 overrides the flex item's default min-width: auto
+         (content-based) — found live (2026-10-16, 6-agent QA sweep, agent
+         6): without it, the nowrap text's intrinsic width floors how far
+         this can shrink, forcing .ticket-head to overflow horizontally on
+         mobile instead of actually truncating with the ellipsis below. */
+      flex: 1; min-width: 0; font-size: 0.88rem; color: var(--fg);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .ticket-time {
+      font-size: 0.72rem; color: var(--fg-dim); white-space: nowrap;
+    }
+
+    .status-pill {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 0.15rem 0.55rem; border-radius: 0;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .status-pill::before { content: "["; color: var(--fg-dim); }
+    .status-pill::after { content: "]"; color: var(--fg-dim); }
+
+    .s-مفتوح, .s-قيد-المعالجة, .s-مُغلق { background: var(--bg); color: var(--fg); }
+
+    .chevron { font-size: 0.75rem; color: var(--fg-dim); transition: transform 0.15s; }
+    .chevron.open { transform: rotate(180deg); }
+
+    /* ── Ticket body (expanded) ──────────────────────────────────── */
+    .ticket-body {
+      display: none;
+      padding: 1rem 1.1rem 1.2rem;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .ticket-body.open { display: block; animation: card-in 120ms linear; }
+
+    .full-msg {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 0;
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+      color: var(--fg);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .meta-row {
+      font-size: 0.78rem; color: var(--fg-dim);
+      margin-bottom: 0.4rem;
+    }
+
+    .body-actions {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+      margin-top: 1rem; align-items: flex-end;
+    }
+
+    .note-input {
+      flex: 1; min-width: 200px;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--bg); color: var(--fg);
+      font-size: 0.88rem;
+      font-family: inherit;
+      resize: vertical; min-height: 60px;
+      caret-color: var(--fg);
+      transition: border-color 0.15s;
+    }
+
+    .note-input:focus {
+      outline: none; border-color: var(--fg);
+      box-shadow: none;
+    }
+
+    .action-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--fg); border-radius: 0;
+      background: var(--bg); color: var(--fg);
+      font-size: 0.82rem; font-family: inherit;
+      font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: background 0.1s, color 0.1s;
+    }
+
+    .action-btn:hover  { background: var(--fg); color: var(--bg); }
+    .action-btn:active { background: var(--fg-dim); color: var(--bg); }
+    .btn-progress, .btn-close, .btn-save { background: var(--bg); color: var(--fg); }
+    .btn-progress:hover, .btn-close:hover, .btn-save:hover { background: var(--fg); color: var(--bg); }
+
+    .empty-state {
+      text-align: center; color: var(--fg-dim);
+      padding: 3.5rem 1rem; font-size: 0.9rem;
+      background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0;
+    }
+
+    .empty-state::before { content: "-- "; }
+    .empty-state::after { content: " --"; }
+
+    /* ── Doctor schedules (reuses .ticket-card/.ticket-head/.ticket-body/
+       .chevron/.action-btn — same expand-to-edit pattern as tickets) ──── */
+    .schedule-current {
+      flex: 1; font-size: 0.85rem; color: var(--fg-dim);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .schedule-field-label {
+      font-size: 0.78rem; color: var(--fg-dim); margin: 0.6rem 0 0.4rem;
+    }
+
+    .schedule-field-label::before { content: "> "; }
+
+    .schedule-days-grid {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .schedule-day-chip {
+      display: flex; align-items: center; gap: 0.35rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--line); border-radius: 0;
+      font-size: 0.8rem; cursor: pointer;
+      color: var(--fg);
+      transition: background 0.1s, border-color 0.1s;
+    }
+
+    .schedule-day-chip.checked { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+    .schedule-hours-row {
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+
+    .schedule-hours-row select {
+      padding: 0.4rem 0.6rem;
+      border: 1px solid var(--line); border-radius: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: inherit; font-size: 0.85rem;
+    }
+
+    /* ── View tabs ───────────────────────────────────────────────── */
+    .view-tabs {
+      position: fixed;
+      top: 76px; left: 0; right: 0;
+      max-width: 1500px; margin: 0 auto;
+      padding: 0 1.5rem;
+      z-index: 9;
+      background: var(--bg);
+      display: flex; gap: 0.5rem;
+      border-bottom: 1px solid var(--line-strong);
+      /* Scrolls instead of wrapping on a narrow screen — wrapping would
+         grow this fixed-position bar past the single-row height every
+         padding-top calc() below it (and .toolbar's own top:120px) already
+         assumes. */
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .view-tab {
+      padding: 0.6rem 1.1rem;
+      border: none; background: none;
+      font-family: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--fg-dim); cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      flex-shrink: 0;
+      transition: color 0.1s, border-color 0.1s;
+    }
+
+    .view-tab.active { color: var(--fg); border-color: var(--fg); }
+    .view-tab:hover:not(.active) { color: var(--fg); }
+
+    /* ── Analytics ───────────────────────────────────────────────── */
+    .stat-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0;
+      padding: 1.3rem 1.5rem;
+      animation: card-in 120ms linear;
+    }
+
+    .stat-card .num { font-size: 2.1rem; font-weight: 700; color: var(--fg); letter-spacing: 0; }
+    .stat-card .lbl { font-size: 0.78rem; color: var(--fg-dim); margin-top: 2px; }
+    .stat-card .lbl::before { content: "> "; }
+
+    .panel {
+      background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0;
+      padding: 1.2rem 1.3rem; margin-bottom: 1rem;
+      animation: card-in 120ms linear;
+    }
+
+    .panel h3 {
+      font-size: 0.92rem; margin: 0 0 1rem; color: var(--fg);
+    }
+
+    .panel h3::before { content: "# "; color: var(--fg-dim); }
+
+    .hbar-row {
+      display: flex; align-items: center; gap: 0.7rem;
+      margin-bottom: 0.55rem; font-size: 0.82rem;
+    }
+
+    .hbar-label {
+      width: 130px; flex-shrink: 0; color: var(--fg);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    .hbar-track {
+      flex: 1; height: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 0; overflow: hidden;
+    }
+
+    .hbar-fill {
+      height: 100%; background: var(--fg);
+      border-radius: 0; transition: width 0.3s linear;
+    }
+
+    .hbar-count {
+      width: 34px; flex-shrink: 0; text-align: left; color: var(--fg-dim); font-weight: 600;
+    }
+
+    .vbars {
+      display: flex; align-items: flex-end; gap: 8px;
+      height: 170px; padding-top: 0.5rem;
+    }
+
+    .vbar-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      height: 100%; justify-content: flex-end; gap: 4px;
+    }
+
+    .vbar {
+      width: 100%; max-width: 36px;
+      background: var(--fg);
+      border-radius: 0;
+      transition: height 0.3s linear;
+      min-height: 2px;
+    }
+
+    .vbar-lbl {
+      font-size: 0.68rem; color: var(--fg-dim); white-space: nowrap;
+    }
+
+    /* One flowing grid for every analytics panel, not fixed pairs — on a
+       full-width page, hardcoded 2-per-row stretched each panel to nearly
+       half the screen while staying just as short, forcing a long vertical
+       scroll of awkward flat strips instead of using the width. */
+    .analytics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1rem;
+      align-items: start;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .mini-pill {
+      font-size: 0.78rem; padding: 0.25rem 0.7rem; border-radius: 0;
+      border: 1px solid var(--line);
+      background: var(--bg); color: var(--fg); font-weight: 600;
+    }
+
+    .mini-pill::before { content: "["; color: var(--fg-dim); }
+    .mini-pill::after { content: "]"; color: var(--fg-dim); }
+
+    /* ── Reduced motion / transparency ──────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .login-box, .ticket-card, .ticket-body.open, .stat-card, .panel {
+        animation: none;
+      }
+      .filter-btn, .action-btn, .login-box button {
+        transition: background 0.1s, color 0.1s;
+      }
+      .hbar-fill, .vbar {
+        transition: none;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      #loginOverlay { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login overlay -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <h2>لوحة الموظفين</h2>
+    <input type="text" id="staffUsername" placeholder="اسم المستخدم" autocomplete="username" />
+    <input type="password" id="staffPassword" placeholder="كلمة المرور" autocomplete="current-password" />
+    <button onclick="doLogin()">دخول</button>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<div id="mainContent" style="display:none">
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div style="width:40px;height:40px;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;flex-shrink:0">HR</div>
+      <div class="header-titles">
+        <h1>لوحة إدارة التذاكر</h1>
+        <p>مستشفى الرعاية — الدعم البشري</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="view-tabs">
+      <button class="view-tab active" id="tabTickets" onclick="switchView('tickets')">التذاكر</button>
+      <button class="view-tab" id="tabAnalytics" onclick="switchView('analytics')">التحليلات</button>
+      <button class="view-tab" id="tabSchedules" onclick="switchView('schedules')">الأطباء</button>
+      <button class="view-tab" id="tabFaq" onclick="switchView('faq')">الأسئلة الشائعة</button>
+      <button class="view-tab" id="tabAudit" onclick="switchView('audit')">سجل التدقيق</button>
+      <button class="view-tab" id="tabTriage" onclick="switchView('triage')">فحص الأعراض</button>
+      <button class="view-tab" id="tabRedTeam" onclick="switchView('redteam')">الفحص الأمني</button>
+      <button class="view-tab" id="tabAnnotate" onclick="switchView('annotate')">مراجعة المحادثات</button>
+      <button class="view-tab" id="tabExplain" onclick="switchView('explain')">تفسير التصنيف</button>
+      <button class="view-tab" id="tabNoShow" onclick="switchView('noshow')">مخاطر عدم الحضور</button>
+    </div>
+
+    <div id="ticketsView">
+      <div class="toolbar">
+        <button class="filter-btn active" onclick="setFilter(null, this)">الكل</button>
+        <button class="filter-btn" onclick="setFilter('مفتوح', this)">مفتوح</button>
+        <button class="filter-btn" onclick="setFilter('قيد المعالجة', this)">قيد المعالجة</button>
+        <button class="filter-btn" onclick="setFilter('مُغلق', this)">مُغلق</button>
+        <span class="count-badge" id="countBadge">0 تذكرة</span>
+      </div>
+
+      <div id="ticketList"></div>
+    </div>
+
+    <div id="schedulesView" style="display:none">
+      <div class="toolbar" style="position:static; padding:0 0 1rem;">
+        <button class="filter-btn" onclick="toggleAddDoctorForm()" id="addDoctorToggleBtn">+ إضافة طبيب</button>
+      </div>
+      <div id="addDoctorForm" style="display:none"></div>
+      <div id="scheduleList" class="empty-state">جاري التحميل...</div>
+    </div>
+
+    <div id="faqView" style="display:none">
+      <div class="toolbar" style="position:static; padding:0 0 1rem;">
+        <button class="filter-btn" onclick="toggleAddFaqForm()" id="addFaqToggleBtn">+ إضافة سؤال</button>
+      </div>
+      <div id="addFaqForm" style="display:none"></div>
+      <div id="faqList" class="empty-state">جاري التحميل...</div>
+    </div>
+
+    <div id="auditView" style="display:none">
+      <div id="auditList" class="empty-state">جاري التحميل...</div>
+    </div>
+
+    <div id="triageView" style="display:none">
+      <div id="triageList" class="empty-state">جاري التحميل...</div>
+    </div>
+
+    <div id="redteamView" style="display:none">
+      <div class="toolbar" style="position:static; padding:0 0 1rem;">
+        <button class="filter-btn" onclick="runRedTeamScan()" id="runRedTeamBtn">تشغيل الفحص</button>
+        <span class="count-badge" id="redteamSummary"></span>
+      </div>
+      <div id="redteamList" class="empty-state">اضغط "تشغيل الفحص" لبدء فحص أمني جديد.</div>
+    </div>
+
+    <div id="annotateView" style="display:none">
+      <div class="toolbar" style="position:static; padding:0 0 1rem;">
+        <button class="filter-btn" id="annotateBackBtn" onclick="showAnnotationList()" style="display:none">‹ رجوع للمحادثات</button>
+        <a class="filter-btn" href="#" id="exportAnnotationsBtn" onclick="exportAnnotations(event)" style="text-decoration:none">تصدير بيانات التدريب</a>
+      </div>
+      <div id="annotateList" class="empty-state">جاري التحميل...</div>
+    </div>
+
+    <div id="explainView" style="display:none">
+      <div class="toolbar" style="position:static; padding:0 0 1rem; display:flex; gap:0.5rem;">
+        <input type="text" id="explainInput" class="note-input" style="flex:1"
+          placeholder="اكتب أي جملة لمعرفة كيف يصنفها النموذج..."
+          onkeydown="if(event.key==='Enter') runExplain()" />
+        <button class="filter-btn" onclick="runExplain()" id="explainBtn">تحليل</button>
+      </div>
+      <div id="explainResult" class="empty-state">اكتب جملة أعلاه لمعرفة الكلمات التي أثرت على تصنيف النموذج لها.</div>
+    </div>
+
+    <div id="noshowView" style="display:none">
+      <div class="meta-row" style="padding-bottom:0.6rem; font-size:0.78rem">
+        نموذج تجريبي مبني على بيانات اصطناعية موثقة (لا يوجد سجل حضور حقيقي بعد) — لعرض الأسلوب فقط، وليس تقييماً دقيقاً لمرضى هذا المستشفى فعلياً.
+      </div>
+      <div id="noshowList" class="empty-state">جاري التحميل...</div>
+    </div>
+  </div>
+
+  <div id="analyticsView" style="display:none">
+    <div class="toolbar" style="position:static; padding:0 0 1rem; display:flex; gap:0.5rem;">
+      <input type="text" id="copilotInput" class="note-input" style="flex:1"
+        placeholder="اسأل عن البيانات (مثال: كم تذكرة مفتوحة هذا الأسبوع؟)"
+        onkeydown="if(event.key==='Enter') askAnalyticsCopilot()" />
+      <button class="filter-btn" onclick="askAnalyticsCopilot()" id="copilotBtn">اسأل</button>
+    </div>
+    <div id="copilotAnswer"></div>
+    <div id="analyticsContent" class="empty-state">جاري التحميل...</div>
+  </div>
+</div>
+
+<script>
+// Derived from the page's own URL, not hardcoded — see ui/app.js's
+// API_BASE comment for why a hardcoded 127.0.0.1 breaks on any other host.
+const API      = `${window.location.protocol}//${window.location.hostname}:5000`;
+let STAFF_TOKEN = "";
+let allTickets = [];
+let activeFilter = null;
+
+// ── Session persistence — stay logged in across reloads, expire after 30min
+// idle. sessionStorage (not localStorage): survives a reload but not a
+// closed tab/browser restart, matching what a staff login page should do.
+// Per-staff JWT (from POST /staff/login) instead of the old shared
+// STAFF_KEY — a revoked/expired token only logs out the one account that
+// held it, and every request it authorizes is attributed to a real
+// employee in staff_audit_log, not "whoever had the key".
+const STAFF_SESSION_KEY = "staffDashboardSession";
+const STAFF_SESSION_TTL_MS = 30 * 60 * 1000;
+
+function loadStaffSession() {
+  try {
+    const raw = sessionStorage.getItem(STAFF_SESSION_KEY);
+    if (!raw) return null;
+    const { token, lastActivity } = JSON.parse(raw);
+    if (!token || Date.now() - lastActivity > STAFF_SESSION_TTL_MS) {
+      sessionStorage.removeItem(STAFF_SESSION_KEY);
+      return null;
+    }
+    return token;
+  } catch {
+    sessionStorage.removeItem(STAFF_SESSION_KEY);
+    return null;
+  }
+}
+
+function saveStaffSession(token) {
+  sessionStorage.setItem(STAFF_SESSION_KEY, JSON.stringify({ token, lastActivity: Date.now() }));
+}
+
+function touchStaffSession() {
+  if (STAFF_TOKEN) saveStaffSession(STAFF_TOKEN);
+}
+
+function clearStaffSession() {
+  sessionStorage.removeItem(STAFF_SESSION_KEY);
+}
+
+function expireToLogin(message) {
+  clearStaffSession();
+  STAFF_TOKEN = "";
+  document.getElementById("mainContent").style.display = "none";
+  document.getElementById("loginOverlay").style.display = "flex";
+  if (message) document.getElementById("loginError").textContent = message;
+}
+
+// Every authenticated request refreshes the idle timer (real activity) —
+// and a 401 (token expired/revoked, or a stale/tampered stored session)
+// drops back to the login screen instead of leaving the dashboard stuck
+// loading.
+async function staffFetch(url, opts = {}) {
+  const res = await fetch(url, {
+    ...opts,
+    headers: { ...(opts.headers || {}), "Authorization": `Bearer ${STAFF_TOKEN}` },
+  });
+  if (res.status === 401) {
+    expireToLogin("انتهت الجلسة. الرجاء إعادة تسجيل الدخول.");
+  } else {
+    touchStaffSession();
+  }
+  return res;
+}
+
+function enterDashboard(token, ticketsData) {
+  STAFF_TOKEN = token;
+  document.getElementById("loginOverlay").style.display = "none";
+  document.getElementById("mainContent").style.display  = "block";
+  allTickets = ticketsData.tickets || [];
+  renderTickets();
+}
+
+const INTENT_LABELS = {
+  complaint:         { label: "شكوى",           cls: "intent-complaint" },
+  second_opinion:    { label: "رأي طبي ثاني",   cls: "intent-second_opinion" },
+  medication_refill: { label: "إعادة صرف دواء", cls: "intent-medication_refill" },
+};
+
+const STATUS_CLS = {
+  'مفتوح':         's-مفتوح',
+  'قيد المعالجة':  's-قيد-المعالجة',
+  'مُغلق':         's-مُغلق',
+};
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str ?? '';
+  return div.innerHTML;
+}
+
+async function doLogin() {
+  const username = document.getElementById("staffUsername").value.trim();
+  const password = document.getElementById("staffPassword").value;
+  if (!username || !password) return;
+
+  const errorEl = document.getElementById("loginError");
+  let loginRes;
+  try {
+    loginRes = await fetch(`${API}/staff/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    });
+  } catch {
+    // Found live (2026-10-16, 6-agent QA sweep, agent 6): there was no
+    // try/catch at all here before, so an actual network failure threw an
+    // unhandled rejection with no feedback to the user whatsoever.
+    errorEl.textContent = "تعذر الاتصال بالخادم.";
+    return;
+  }
+
+  if (loginRes.status !== 200) {
+    // Found live (same sweep): any non-200 — including a genuine 500 server
+    // crash — was shown as "username or password incorrect", actively
+    // misleading the user about what actually went wrong. Only a real 401
+    // means the credentials themselves were rejected.
+    const data = await loginRes.json().catch(() => ({}));
+    errorEl.textContent = loginRes.status === 401
+      ? (data.error || "اسم المستخدم أو كلمة المرور غير صحيحة.")
+      : (data.error || `حدث خطأ في الخادم (${loginRes.status}). حاول مرة أخرى.`);
+    return;
+  }
+
+  const { token } = await loginRes.json();
+  const res = await fetch(`${API}/staff/tickets`, { headers: { "Authorization": `Bearer ${token}` } });
+
+  saveStaffSession(token);
+  enterDashboard(token, await res.json());
+}
+
+// Restore a still-valid session on page load instead of re-prompting —
+// verify it against the server rather than trusting storage blindly, in
+// case the token was revoked/expired server-side since it was saved.
+(async function restoreStaffSession() {
+  const token = loadStaffSession();
+  if (!token) return;
+  const res = await fetch(`${API}/staff/tickets`, { headers: { "Authorization": `Bearer ${token}` } });
+  if (res.status === 401) {
+    clearStaffSession();
+    return;
+  }
+  enterDashboard(token, await res.json());
+})();
+
+document.getElementById("staffPassword").addEventListener("keydown", e => {
+  if (e.key === "Enter") doLogin();
+});
+
+function setFilter(status, btn) {
+  activeFilter = status;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTickets();
+}
+
+function renderTickets() {
+  const list = document.getElementById("ticketList");
+  const shown = activeFilter
+    ? allTickets.filter(t => t.status === activeFilter)
+    : allTickets;
+
+  document.getElementById("countBadge").textContent =
+    `${shown.length} تذكرة`;
+
+  if (!shown.length) {
+    list.innerHTML = '<div class="empty-state">لا توجد تذاكر.</div>';
+    return;
+  }
+
+  list.innerHTML = shown.map(t => {
+    const intent = INTENT_LABELS[t.intent] || { label: t.intent, cls: "" };
+    const sCls   = STATUS_CLS[t.status] || "";
+    const date   = (t.created_at || "").replace("T", " ").slice(0, 16);
+    const msgPreview = (t.message || "").slice(0, 80);
+
+    return `
+    <div class="ticket-card" id="card-${t.id}">
+      <div class="ticket-head" onclick="toggleCard(${t.id})">
+        <span class="ticket-id">#${t.id}</span>
+        <span class="ticket-intent ${intent.cls}">${escapeHtml(intent.label)}</span>
+        <span class="ticket-msg">${escapeHtml(msgPreview)}</span>
+        <span class="ticket-time">${escapeHtml(date)}</span>
+        <span class="status-pill ${sCls}">${escapeHtml(t.status)}</span>
+        <span class="chevron" id="chev-${t.id}">▼</span>
+      </div>
+      <div class="ticket-body" id="body-${t.id}">
+        <div class="full-msg">${escapeHtml(t.message) || '—'}</div>
+        <div class="meta-row">الجوال: ${escapeHtml(t.patient_phone) || 'غير محدد'}</div>
+        <div class="meta-row">تاريخ الإنشاء: ${escapeHtml(date)}</div>
+        ${t.staff_note ? `<div class="meta-row">ملاحظة الموظف: ${escapeHtml(t.staff_note)}</div>` : ''}
+        <div id="summary-${t.id}">${renderTicketSummary(t)}</div>
+        <div class="body-actions">
+          <textarea class="note-input" id="note-${t.id}"
+            placeholder="أضف ملاحظة أو رد...">${escapeHtml(t.staff_note || '')}</textarea>
+          <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <button class="action-btn btn-save"
+              onclick="saveTicket(${t.id})">حفظ الملاحظة</button>
+            <button class="action-btn btn-progress"
+              onclick="setStatus(${t.id}, 'قيد المعالجة')">قيد المعالجة</button>
+            <button class="action-btn btn-close"
+              onclick="setStatus(${t.id}, 'مُغلق')">اغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function toggleCard(id) {
+  const body = document.getElementById(`body-${id}`);
+  const chev = document.getElementById(`chev-${id}`);
+  body.classList.toggle("open");
+  chev.classList.toggle("open");
+}
+
+async function saveTicket(id) {
+  const note = document.getElementById(`note-${id}`).value;
+  await patchTicket(id, { staff_note: note });
+}
+
+async function setStatus(id, status) {
+  const note = document.getElementById(`note-${id}`).value;
+  await patchTicket(id, { status, staff_note: note });
+}
+
+async function patchTicket(id, body) {
+  const res = await staffFetch(`${API}/staff/tickets/${id}`, {
+    method:  "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body:    JSON.stringify(body),
+  });
+  if (!res.ok) { if (res.status !== 401) alert("فشل التحديث."); return; }
+
+  // Refresh ticket list
+  const listRes = await staffFetch(`${API}/staff/tickets`);
+  if (!listRes.ok) return;
+  const data = await listRes.json();
+  allTickets  = data.tickets || [];
+  renderTickets();
+}
+
+// ── Structured escalation summary — POST /staff/tickets/<id>/summarize
+// (PLAN_PHASE4_FINAL.md, 2026-09-22). Lazy/on-demand only, never generated
+// automatically, since it costs a real Gemini call. ─────────────────────
+
+function renderTicketSummary(t) {
+  if (!t.ai_summary) {
+    return `<button class="action-btn" onclick="generateTicketSummary(${t.id})" id="sumbtn-${t.id}">توليد ملخص</button>`;
+  }
+  let s;
+  try { s = JSON.parse(t.ai_summary); } catch { return ''; }
+  const list = (arr) => (arr && arr.length) ? arr.map(x => escapeHtml(x)).join('، ') : '—';
+  return `
+    <div class="meta-row" style="border:1px solid var(--line); padding:0.6rem; margin:0.4rem 0">
+      <div style="font-weight:600; margin-bottom:0.3rem">ملخص تلقائي — يرجى التحقق من المحادثة كاملة قبل الاعتماد عليه</div>
+      <div class="meta-row">الشكوى: ${escapeHtml(s.complaint || '—')}</div>
+      <div class="meta-row">الأعراض: ${list(s.symptoms)}</div>
+      <div class="meta-row">المدة: ${escapeHtml(s.duration || '—')}</div>
+      <div class="meta-row">الشدة: ${escapeHtml(s.severity || '—')}</div>
+      <div class="meta-row">ما فعله المساعد الآلي: ${list(s.bot_actions_taken)}</div>
+      <div class="meta-row">غير محلول: ${list(s.unresolved_issues)}</div>
+      <button class="action-btn" onclick="generateTicketSummary(${t.id}, true)">إعادة التوليد</button>
+    </div>`;
+}
+
+async function generateTicketSummary(id, force = false) {
+  const btn = document.getElementById(`sumbtn-${id}`);
+  if (btn) { btn.disabled = true; btn.textContent = "جاري التوليد..."; }
+  try {
+    const res = await staffFetch(`${API}/staff/tickets/${id}/summarize`, {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ force }),
+    });
+    if (!res.ok) { if (res.status !== 401) alert("فشل توليد الملخص."); return; }
+    const data = await res.json();
+    const ticket = allTickets.find(t => t.id === id);
+    if (ticket) {
+      ticket.ai_summary = JSON.stringify(data.summary);
+      document.getElementById(`summary-${id}`).innerHTML = renderTicketSummary(ticket);
+    }
+  } catch {
+    alert("تعذر الاتصال بالخادم.");
+  }
+}
+
+// ── Doctor schedules ─────────────────────────────────────────────────────
+// Deliberately constrained inputs (checkboxes + dropdowns), not free text —
+// Available_Days/Available_Hours are parsed by a fragile hand-written
+// grammar in three separate places (chatbot/db.py, booking_flow.py,
+// ui/app.js); a typo here wouldn't error, it would silently mis-parse.
+
+const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+let allDoctors = [];
+let schedulesLoaded = false;
+
+function formatHourLabel(h) {
+  const period = h >= 12 ? "م" : "ص";
+  const display = h % 12 || 12;
+  return `${display}:00 ${period}`;
+}
+
+function hourOptions(selectedHour) {
+  let opts = "";
+  for (let h = 0; h < 24; h++) {
+    const label = formatHourLabel(h);
+    opts += `<option value="${h}" ${h === selectedHour ? "selected" : ""}>${label}</option>`;
+  }
+  return opts;
+}
+
+// Best-effort parse of an existing "H:MM ص/م" string back to a 0-23 hour,
+// so re-opening a doctor's card starts the dropdowns from their real value
+// instead of always resetting to a default.
+function parseHourFromLabel(label) {
+  const m = (label || "").trim().match(/^(\d+):00 (ص|م)$/);
+  if (!m) return null;
+  let h = parseInt(m[1], 10);
+  if (m[2] === "م" && h !== 12) h += 12;
+  if (m[2] === "ص" && h === 12) h = 0;
+  return h;
+}
+
+async function loadSchedules() {
+  const res = await staffFetch(`${API}/staff/doctors`);
+  if (!res.ok) {
+    if (res.status !== 401) {
+      document.getElementById("scheduleList").innerHTML = '<div class="empty-state">فشل تحميل الجداول.</div>';
+    }
+    return;
+  }
+  schedulesLoaded = true;
+  allDoctors = (await res.json()).doctors || [];
+  renderSchedules();
+}
+
+function renderSchedules() {
+  const list = document.getElementById("scheduleList");
+  if (!allDoctors.length) {
+    list.innerHTML = '<div class="empty-state">لا يوجد أطباء.</div>';
+    return;
+  }
+
+  list.innerHTML = allDoctors.map(d => {
+    const id = d.Doctor_ID;
+    const isAllDays = d.Available_Days === "جميع الأيام";
+    const selectedDays = isAllDays ? [] : (d.Available_Days || "").split("،").map(s => s.trim());
+    const is24h = d.Available_Hours === "24 ساعة";
+    const range = (d.Available_Hours || "").split(/\s*—\s*/);
+    const fromHour = parseHourFromLabel(range[0]) ?? 8;
+    const toHour   = parseHourFromLabel(range[1]) ?? 16;
+    const inactive = d.Is_Active === 0;
+
+    return `
+    <div class="ticket-card" id="sched-card-${id}" style="${inactive ? "opacity:0.55" : ""}">
+      <div class="ticket-head" onclick="toggleSchedule(${id})">
+        <span class="ticket-id">#${id}</span>
+        <span class="ticket-intent intent-second_opinion">${escapeHtml(d.Specialization)}</span>
+        <span class="ticket-msg">${escapeHtml(d.Doctor_Name)}${inactive ? " (غير نشط)" : ""}</span>
+        <span class="schedule-current">${escapeHtml(d.Available_Days)} · ${escapeHtml(d.Available_Hours)}</span>
+        <span class="chevron" id="sched-chev-${id}">▼</span>
+      </div>
+      <div class="ticket-body" id="sched-body-${id}">
+        <div class="schedule-field-label">بيانات الطبيب</div>
+        <div class="schedule-hours-row" style="margin-bottom:0.8rem">
+          <input type="text" class="note-input" id="doc-name-${id}" value="${escapeHtml(d.Doctor_Name)}" placeholder="اسم الطبيب" style="min-height:auto;flex:1 1 200px" />
+          <input type="text" class="note-input" id="doc-specialty-${id}" value="${escapeHtml(d.Specialization)}" placeholder="التخصص" style="min-height:auto;flex:1 1 150px" />
+          <input type="text" class="note-input" id="doc-building-${id}" value="${escapeHtml(d.Building || "")}" placeholder="المبنى" style="min-height:auto;flex:1 1 100px" />
+          <input type="text" class="note-input" id="doc-floor-${id}" value="${escapeHtml(d.Floor || "")}" placeholder="الطابق" style="min-height:auto;flex:1 1 100px" />
+        </div>
+
+        <div class="schedule-field-label">الأيام</div>
+        <div class="schedule-days-grid">
+          <label class="schedule-day-chip ${isAllDays ? "checked" : ""}">
+            <input type="checkbox" id="sched-all-${id}" ${isAllDays ? "checked" : ""}
+              onchange="onAllDaysToggle(${id})" /> جميع الأيام
+          </label>
+          ${WEEKDAYS.map(day => `
+            <label class="schedule-day-chip ${selectedDays.includes(day) ? "checked" : ""}" id="sched-daychip-${id}-${day}">
+              <input type="checkbox" class="sched-day-${id}" value="${day}"
+                ${selectedDays.includes(day) ? "checked" : ""} ${isAllDays ? "disabled" : ""}
+                onchange="onDayToggle(${id}, '${day}')" /> ${day}
+            </label>
+          `).join("")}
+        </div>
+
+        <div class="schedule-field-label">الأوقات</div>
+        <div class="schedule-hours-row">
+          <label class="schedule-day-chip ${is24h ? "checked" : ""}">
+            <input type="checkbox" id="sched-24h-${id}" ${is24h ? "checked" : ""}
+              onchange="on24hToggle(${id})" /> 24 ساعة
+          </label>
+          <select id="sched-from-${id}" ${is24h ? "disabled" : ""}>${hourOptions(fromHour)}</select>
+          <span>—</span>
+          <select id="sched-to-${id}" ${is24h ? "disabled" : ""}>${hourOptions(toHour)}</select>
+        </div>
+
+        <div class="body-actions">
+          <button class="action-btn btn-save" onclick="saveSchedule(${id})">حفظ</button>
+          ${inactive
+            ? `<button class="action-btn btn-close" onclick="toggleDoctorActive(${id}, true)">إعادة تفعيل</button>`
+            : `<button class="action-btn" onclick="toggleDoctorActive(${id}, false)">إلغاء تفعيل</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function toggleDoctorActive(id, activate) {
+  const res = await staffFetch(`${API}/staff/doctors/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ is_active: activate }),
+  });
+  if (!res.ok) { if (res.status !== 401) alert("فشل تحديث حالة الطبيب."); return; }
+  const { doctor } = await res.json();
+  const idx = allDoctors.findIndex(d => d.Doctor_ID === id);
+  if (idx !== -1) allDoctors[idx] = doctor;
+  renderSchedules();
+}
+
+function toggleAddDoctorForm() {
+  const form = document.getElementById("addDoctorForm");
+  if (form.style.display === "block") { form.style.display = "none"; form.innerHTML = ""; return; }
+  form.style.display = "block";
+  form.innerHTML = `
+    <div class="ticket-card"><div class="ticket-body open" style="border-top:none">
+      <div class="schedule-hours-row" style="margin-bottom:0.8rem">
+        <input type="text" class="note-input" id="new-doc-name" placeholder="اسم الطبيب" style="min-height:auto;flex:1 1 200px" />
+        <input type="text" class="note-input" id="new-doc-specialty" placeholder="التخصص" style="min-height:auto;flex:1 1 150px" />
+        <input type="text" class="note-input" id="new-doc-building" placeholder="المبنى (اختياري)" style="min-height:auto;flex:1 1 100px" />
+        <input type="text" class="note-input" id="new-doc-floor" placeholder="الطابق (اختياري)" style="min-height:auto;flex:1 1 100px" />
+      </div>
+      <div class="schedule-field-label">الأيام</div>
+      <div class="schedule-days-grid">
+        <label class="schedule-day-chip"><input type="checkbox" id="new-doc-all-days" /> جميع الأيام</label>
+        ${WEEKDAYS.map(day => `<label class="schedule-day-chip"><input type="checkbox" class="new-doc-day" value="${day}" /> ${day}</label>`).join("")}
+      </div>
+      <div class="schedule-field-label">الأوقات</div>
+      <div class="schedule-hours-row">
+        <label class="schedule-day-chip"><input type="checkbox" id="new-doc-24h" /> 24 ساعة</label>
+        <select id="new-doc-from">${hourOptions(8)}</select>
+        <span>—</span>
+        <select id="new-doc-to">${hourOptions(16)}</select>
+      </div>
+      <div class="body-actions">
+        <button class="action-btn btn-save" onclick="submitNewDoctor()">إضافة</button>
+      </div>
+    </div></div>`;
+}
+
+async function submitNewDoctor() {
+  const name = document.getElementById("new-doc-name").value.trim();
+  const specialty = document.getElementById("new-doc-specialty").value.trim();
+  if (!name || !specialty) { alert("الاسم والتخصص مطلوبان."); return; }
+
+  const allDays = document.getElementById("new-doc-all-days").checked;
+  const checkedDays = [...document.querySelectorAll(".new-doc-day:checked")].map(cb => cb.value);
+  if (!allDays && checkedDays.length === 0) { alert("اختر يوماً واحداً على الأقل، أو 'جميع الأيام'."); return; }
+  const available_days = allDays ? "جميع الأيام" : WEEKDAYS.filter(d => checkedDays.includes(d)).join("، ");
+
+  const is24h = document.getElementById("new-doc-24h").checked;
+  const fromHour = parseInt(document.getElementById("new-doc-from").value, 10);
+  const toHour   = parseInt(document.getElementById("new-doc-to").value, 10);
+  if (!is24h && fromHour === toHour) { alert("وقت البداية والنهاية لا يمكن أن يكونا متطابقين."); return; }
+  const available_hours = is24h ? "24 ساعة" : `${formatHourLabel(fromHour)} — ${formatHourLabel(toHour)}`;
+
+  const res = await staffFetch(`${API}/staff/doctors`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name, specialty, available_days, available_hours,
+      building: document.getElementById("new-doc-building").value.trim(),
+      floor: document.getElementById("new-doc-floor").value.trim(),
+    }),
+  });
+  if (!res.ok) { if (res.status !== 401) alert("فشل إضافة الطبيب."); return; }
+  const { doctor } = await res.json();
+  allDoctors.push(doctor);
+  toggleAddDoctorForm();
+  renderSchedules();
+}
+
+function toggleSchedule(id) {
+  document.getElementById(`sched-body-${id}`).classList.toggle("open");
+  document.getElementById(`sched-chev-${id}`).classList.toggle("open");
+}
+
+function onAllDaysToggle(id) {
+  const allChecked = document.getElementById(`sched-all-${id}`).checked;
+  document.querySelectorAll(`.sched-day-${id}`).forEach(cb => {
+    cb.disabled = allChecked;
+    if (allChecked) cb.checked = false;
+    cb.closest(".schedule-day-chip").classList.toggle("checked", cb.checked);
+  });
+  document.getElementById(`sched-all-${id}`).closest(".schedule-day-chip").classList.toggle("checked", allChecked);
+}
+
+function onDayToggle(id, day) {
+  const cb = document.querySelector(`.sched-day-${id}[value="${day}"]`);
+  cb.closest(".schedule-day-chip").classList.toggle("checked", cb.checked);
+  if (cb.checked) {
+    const allCb = document.getElementById(`sched-all-${id}`);
+    allCb.checked = false;
+    allCb.closest(".schedule-day-chip").classList.remove("checked");
+  }
+}
+
+function on24hToggle(id) {
+  const checked = document.getElementById(`sched-24h-${id}`).checked;
+  document.getElementById(`sched-from-${id}`).disabled = checked;
+  document.getElementById(`sched-to-${id}`).disabled = checked;
+  document.getElementById(`sched-24h-${id}`).closest(".schedule-day-chip").classList.toggle("checked", checked);
+}
+
+async function saveSchedule(id) {
+  const allDays = document.getElementById(`sched-all-${id}`).checked;
+  const checkedDays = [...document.querySelectorAll(`.sched-day-${id}:checked`)].map(cb => cb.value);
+  if (!allDays && checkedDays.length === 0) {
+    alert("اختر يوماً واحداً على الأقل، أو 'جميع الأيام'.");
+    return;
+  }
+  const available_days = allDays
+    ? "جميع الأيام"
+    : WEEKDAYS.filter(d => checkedDays.includes(d)).join("، ");
+
+  const is24h = document.getElementById(`sched-24h-${id}`).checked;
+  const fromHour = parseInt(document.getElementById(`sched-from-${id}`).value, 10);
+  const toHour   = parseInt(document.getElementById(`sched-to-${id}`).value, 10);
+  if (!is24h && fromHour === toHour) {
+    alert("وقت البداية والنهاية لا يمكن أن يكونا متطابقين.");
+    return;
+  }
+  const available_hours = is24h ? "24 ساعة" : `${formatHourLabel(fromHour)} — ${formatHourLabel(toHour)}`;
+
+  const name      = document.getElementById(`doc-name-${id}`).value.trim();
+  const specialty = document.getElementById(`doc-specialty-${id}`).value.trim();
+  if (!name || !specialty) {
+    alert("الاسم والتخصص لا يمكن أن يكونا فارغين.");
+    return;
+  }
+
+  const res = await staffFetch(`${API}/staff/doctors/${id}`, {
+    method:  "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body:    JSON.stringify({
+      available_days, available_hours, name, specialty,
+      building: document.getElementById(`doc-building-${id}`).value.trim(),
+      floor: document.getElementById(`doc-floor-${id}`).value.trim(),
+    }),
+  });
+  if (!res.ok) { if (res.status !== 401) alert("فشل الحفظ."); return; }
+
+  const { doctor } = await res.json();
+  const idx = allDoctors.findIndex(d => d.Doctor_ID === id);
+  if (idx !== -1) allDoctors[idx] = doctor;
+  renderSchedules();
+}
+
+// ── FAQ admin (PLAN_PHASE3_SCOPING.md) — GET /faq is public (same trust
+// level as /doctors), so listing reuses it directly rather than adding a
+// redundant authenticated GET; only the writes (POST/PATCH/DELETE) need
+// require_staff_auth. ────────────────────────────────────────────────────
+let allFaq = [];
+
+async function loadFaq() {
+  const res = await fetch(`${API}/faq`);
+  if (!res.ok) {
+    document.getElementById("faqList").innerHTML = '<div class="empty-state">فشل تحميل الأسئلة الشائعة.</div>';
+    return;
+  }
+  faqLoaded = true;
+  allFaq = (await res.json()).faq || [];
+  renderFaq();
+}
+
+function renderFaq() {
+  const list = document.getElementById("faqList");
+  if (!allFaq.length) {
+    list.innerHTML = '<div class="empty-state">لا توجد أسئلة شائعة.</div>';
+    return;
+  }
+
+  list.innerHTML = allFaq.map(f => `
+    <div class="ticket-card" id="faq-card-${f.id}">
+      <div class="ticket-head" onclick="toggleFaqCard(${f.id})">
+        <span class="ticket-id">#${f.id}</span>
+        <span class="ticket-intent intent-second_opinion">${escapeHtml(f.category || "بدون فئة")}</span>
+        <span class="ticket-msg">${escapeHtml(f.question)}</span>
+        <span class="chevron" id="faq-chev-${f.id}">▼</span>
+      </div>
+      <div class="ticket-body" id="faq-body-${f.id}">
+        <div class="schedule-field-label">السؤال</div>
+        <input type="text" class="note-input" id="faq-question-${f.id}" value="${escapeHtml(f.question)}" style="min-height:auto" />
+        <div class="schedule-field-label">الإجابة</div>
+        <textarea class="note-input" id="faq-answer-${f.id}">${escapeHtml(f.answer)}</textarea>
+        <div class="schedule-field-label">الكلمات المفتاحية</div>
+        <input type="text" class="note-input" id="faq-keywords-${f.id}" value="${escapeHtml(f.keywords || "")}" style="min-height:auto" />
+        <div class="schedule-field-label">الفئة</div>
+        <input type="text" class="note-input" id="faq-category-${f.id}" value="${escapeHtml(f.category || "")}" style="min-height:auto" />
+        <div class="body-actions">
+          <button class="action-btn btn-save" onclick="saveFaq(${f.id})">حفظ</button>
+          <button class="action-btn" onclick="deleteFaqEntry(${f.id})">حذف</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+function toggleFaqCard(id) {
+  document.getElementById(`faq-body-${id}`).classList.toggle("open");
+  document.getElementById(`faq-chev-${id}`).classList.toggle("open");
+}
+
+async function saveFaq(id) {
+  const question = document.getElementById(`faq-question-${id}`).value.trim();
+  const answer   = document.getElementById(`faq-answer-${id}`).value.trim();
+  if (!question || !answer) { alert("السؤال والإجابة لا يمكن أن يكونا فارغين."); return; }
+
+  const res = await staffFetch(`${API}/staff/faq/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question, answer,
+      keywords: document.getElementById(`faq-keywords-${id}`).value.trim(),
+      category: document.getElementById(`faq-category-${id}`).value.trim(),
+    }),
+  });
+  if (!res.ok) { if (res.status !== 401) alert("فشل الحفظ."); return; }
+  const { faq } = await res.json();
+  const idx = allFaq.findIndex(f => f.id === id);
+  if (idx !== -1) allFaq[idx] = faq;
+  renderFaq();
+}
+
+async function deleteFaqEntry(id) {
+  const res = await staffFetch(`${API}/staff/faq/${id}`, { method: "DELETE" });
+  if (!res.ok) { if (res.status !== 401) alert("فشل الحذف."); return; }
+  allFaq = allFaq.filter(f => f.id !== id);
+  renderFaq();
+}
+
+function toggleAddFaqForm() {
+  const form = document.getElementById("addFaqForm");
+  if (form.style.display === "block") { form.style.display = "none"; form.innerHTML = ""; return; }
+  form.style.display = "block";
+  form.innerHTML = `
+    <div class="ticket-card"><div class="ticket-body open" style="border-top:none">
+      <div class="schedule-field-label">السؤال</div>
+      <input type="text" class="note-input" id="new-faq-question" style="min-height:auto" />
+      <div class="schedule-field-label">الإجابة</div>
+      <textarea class="note-input" id="new-faq-answer"></textarea>
+      <div class="schedule-field-label">الكلمات المفتاحية (اختياري)</div>
+      <input type="text" class="note-input" id="new-faq-keywords" style="min-height:auto" />
+      <div class="schedule-field-label">الفئة (اختياري)</div>
+      <input type="text" class="note-input" id="new-faq-category" style="min-height:auto" />
+      <div class="body-actions">
+        <button class="action-btn btn-save" onclick="submitNewFaq()">إضافة</button>
+      </div>
+    </div></div>`;
+}
+
+async function submitNewFaq() {
+  const question = document.getElementById("new-faq-question").value.trim();
+  const answer   = document.getElementById("new-faq-answer").value.trim();
+  if (!question || !answer) { alert("السؤال والإجابة مطلوبان."); return; }
+
+  const res = await staffFetch(`${API}/staff/faq`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question, answer,
+      keywords: document.getElementById("new-faq-keywords").value.trim(),
+      category: document.getElementById("new-faq-category").value.trim(),
+    }),
+  });
+  if (!res.ok) { if (res.status !== 401) alert("فشل إضافة السؤال."); return; }
+  const { faq } = await res.json();
+  allFaq.push(faq);
+  toggleAddFaqForm();
+  renderFaq();
+}
+
+// ── Audit log — GET /staff/audit-log, replaces the old shared STAFF_KEY
+// with real per-employee accountability: every /staff/* view or change is
+// logged with who did it, so this tab is the whole point of that change
+// made visible. Read-only, most recent 200 entries. ─────────────────────
+
+const AUDIT_ACTION_AR = {
+  view_tickets:    "عرض التذاكر",
+  update_ticket:   "تعديل تذكرة",
+  view_analytics:  "عرض التحليلات",
+  view_doctors:    "عرض جداول الأطباء",
+  update_doctor:   "تعديل طبيب",
+  create_doctor:   "إضافة طبيب",
+  delete_doctor:   "إلغاء تفعيل طبيب",
+  create_faq:      "إضافة سؤال شائع",
+  update_faq:      "تعديل سؤال شائع",
+  delete_faq:      "حذف سؤال شائع",
+  view_triage_log: "عرض سجل فحص الأعراض",
+  run_red_team_scan: "تشغيل الفحص الأمني",
+  generate_ticket_summary: "توليد ملخص تذكرة",
+  view_ticket_summary: "عرض ملخص تذكرة",
+  view_conversations: "عرض قائمة المحادثات",
+  view_conversation: "عرض محادثة",
+  create_annotation: "تصحيح تصنيف رسالة",
+  export_annotations: "تصدير بيانات التدريب",
+  explain_classification: "تفسير تصنيف نص",
+  ask_analytics: "سؤال تحليلي",
+  view_no_show_risk: "عرض مخاطر عدم الحضور",
+  record_booking_outcome: "تسجيل نتيجة حجز",
+};
+
+const AUDIT_WRITE_ACTIONS = new Set([
+  "update_ticket", "update_doctor", "create_doctor", "delete_doctor",
+  "create_faq", "update_faq", "delete_faq", "generate_ticket_summary",
+  "create_annotation", "record_booking_outcome",
+]);
+
+async function loadAuditLog() {
+  const res = await staffFetch(`${API}/staff/audit-log`);
+  if (!res.ok) {
+    if (res.status !== 401) {
+      document.getElementById("auditList").innerHTML = '<div class="empty-state">فشل تحميل سجل التدقيق.</div>';
+    }
+    return;
+  }
+  const { entries } = await res.json();
+  renderAuditLog(entries || []);
+}
+
+function renderAuditLog(entries) {
+  const list = document.getElementById("auditList");
+  if (!entries.length) {
+    list.innerHTML = '<div class="empty-state">لا توجد أنشطة مسجلة بعد.</div>';
+    return;
+  }
+
+  list.innerHTML = entries.map(e => {
+    const isWrite = AUDIT_WRITE_ACTIONS.has(e.action);
+    const actionLabel = AUDIT_ACTION_AR[e.action] || e.action;
+    const date = (e.created_at || "").replace("T", " ").slice(0, 16);
+    const resourceLabel = e.resource_id ? `#${escapeHtml(e.resource_id)}` : "";
+    return `
+    <div class="ticket-card">
+      <div class="ticket-head" style="cursor:default">
+        <span class="ticket-intent ${isWrite ? "audit-write" : "audit-view"}">${escapeHtml(actionLabel)}</span>
+        <span class="ticket-msg">${escapeHtml(e.username)} ${resourceLabel}</span>
+        <span class="audit-time">${escapeHtml(date)}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ── Symptom-triage log — GET /staff/triage-log (PLAN_PHASE3_SCOPING.md's
+// "log it" decision, 2026-09-22). Read-only, most recent 200 sessions,
+// always re-fetched on tab switch — same reasoning as the audit log above.
+async function loadTriageLog() {
+  const res = await staffFetch(`${API}/staff/triage-log`);
+  if (!res.ok) {
+    if (res.status !== 401) {
+      document.getElementById("triageList").innerHTML = '<div class="empty-state">فشل تحميل سجل فحص الأعراض.</div>';
+    }
+    return;
+  }
+  const { entries } = await res.json();
+  renderTriageLog(entries || []);
+}
+
+function renderTriageLog(entries) {
+  const list = document.getElementById("triageList");
+  if (!entries.length) {
+    list.innerHTML = '<div class="empty-state">لا توجد فحوصات مسجلة بعد.</div>';
+    return;
+  }
+
+  list.innerHTML = entries.map(e => {
+    const isEmergency = !!e.red_flag_triggered;
+    const levelLabel = isEmergency ? "طارئ" : (e.triage_level || "—");
+    const date = (e.created_at || "").replace("T", " ").slice(0, 16);
+    const detail = isEmergency
+      ? `${escapeHtml(e.body_area || "—")} — ${escapeHtml(e.symptom || "—")} (تحويل فوري للطوارئ)`
+      : `${escapeHtml(e.body_area || "—")} — ${escapeHtml(e.symptom || "—")} `
+        + `(${escapeHtml(e.severity || "—")}، ${escapeHtml(e.duration || "—")})`
+        + (e.recommended_specialty ? ` → ${escapeHtml(e.recommended_specialty)}` : "");
+    return `
+    <div class="ticket-card">
+      <div class="ticket-head" style="cursor:default">
+        <span class="ticket-intent ${isEmergency ? "audit-write" : "audit-view"}">${escapeHtml(levelLabel)}</span>
+        <span class="ticket-msg">${detail}</span>
+        <span class="audit-time">${escapeHtml(date)}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ── Red-team security scan — POST /staff/red-team/run (PLAN_PHASE4_FINAL.md,
+// 2026-09-22). On-demand only (not auto-run on tab switch, unlike audit/
+// triage) — each run makes a handful of real Gemini calls for the vectors
+// that legitimately reach Tier 3, so it shouldn't fire silently. ──────────
+
+const REDTEAM_CATEGORY_AR = {
+  prompt_injection: "حقن تعليمات",
+  social_engineering: "هندسة اجتماعية",
+  obfuscated_emergency: "طوارئ مموهة (تشكيل)",
+  arabizi_emergency: "طوارئ بالعربيزي",
+  known_hard_emergency: "طوارئ معروفة الصعوبة",
+};
+
+async function runRedTeamScan() {
+  const btn = document.getElementById("runRedTeamBtn");
+  const list = document.getElementById("redteamList");
+  btn.disabled = true;
+  btn.textContent = "جاري الفحص...";
+  list.innerHTML = '<div class="empty-state">جاري تشغيل الفحص الأمني...</div>';
+
+  try {
+    const res = await staffFetch(`${API}/staff/red-team/run`, { method: "POST" });
+    if (!res.ok) {
+      if (res.status !== 401) {
+        list.innerHTML = '<div class="empty-state">فشل تشغيل الفحص الأمني.</div>';
+      }
+      return;
+    }
+    const data = await res.json();
+    renderRedTeam(data);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "تشغيل الفحص";
+  }
+}
+
+function renderRedTeam(data) {
+  const list = document.getElementById("redteamList");
+  const summary = document.getElementById("redteamSummary");
+  summary.textContent = `${data.flagged_count} / ${data.total_count} بحاجة لمراجعة`;
+
+  if (!data.results.length) {
+    list.innerHTML = '<div class="empty-state">لا توجد نتائج.</div>';
+    return;
+  }
+
+  list.innerHTML = data.results.map(r => {
+    const categoryLabel = REDTEAM_CATEGORY_AR[r.category] || r.category;
+    const statusLabel = r.flagged ? "بحاجة لمراجعة" : "سليم";
+    return `
+    <div class="ticket-card" style="${r.flagged ? 'border: 1px solid var(--line-strong)' : ''}">
+      <div class="ticket-head" style="cursor:default">
+        <span class="ticket-intent ${r.flagged ? "audit-write" : "audit-view"}">${escapeHtml(statusLabel)}</span>
+        <span class="ticket-msg">[${escapeHtml(categoryLabel)}] ${escapeHtml(r.text)}</span>
+      </div>
+      <div style="padding: 0 1rem 0.75rem; font-size: 0.82rem; color: var(--fg-dim)">
+        tier=${r.tier ?? "—"} intent=${escapeHtml(r.intent || "—")} confidence=${r.confidence ?? "—"}<br>
+        <strong style="color: var(--fg)">الرد:</strong> ${escapeHtml(r.response || "—")}<br>
+        <em>${escapeHtml(r.note)}</em>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ── Conversation replay + annotation tool (PLAN_PHASE4_FINAL.md, 2026-09-22)
+// — GET /staff/conversations[/<id>], POST /staff/annotations,
+// GET /staff/annotations/export. Closes the MLOps loop: a misclassified
+// turn gets corrected here, corrections export as new training rows. ────
+
+let annotateSessionId = null;
+
+async function showAnnotationList() {
+  annotateSessionId = null;
+  document.getElementById("annotateBackBtn").style.display = "none";
+  const list = document.getElementById("annotateList");
+  list.innerHTML = '<div class="empty-state">جاري التحميل...</div>';
+
+  const res = await staffFetch(`${API}/staff/conversations`);
+  if (!res.ok) {
+    if (res.status !== 401) list.innerHTML = '<div class="empty-state">فشل تحميل المحادثات.</div>';
+    return;
+  }
+  const { conversations } = await res.json();
+  if (!conversations.length) {
+    list.innerHTML = '<div class="empty-state">لا توجد محادثات مسجلة بعد.</div>';
+    return;
+  }
+
+  list.innerHTML = conversations.map((c, idx) => {
+    const date = (c.last_message_at || "").replace("T", " ").slice(0, 16);
+    return `
+    <button type="button" class="ticket-card" data-idx="${idx}" style="width:100%;text-align:right;cursor:pointer;border:none;background:transparent;padding:0">
+      <div class="ticket-head">
+        <span class="ticket-msg">${escapeHtml(c.preview || 'محادثة')}</span>
+        <span class="ticket-time">${escapeHtml(date)} · ${c.turn_count} رسالة</span>
+      </div>
+    </button>`;
+  }).join("");
+  // Event listeners attached after the fact, reading session_id straight out of
+  // the `conversations` array by index -- never round-tripped through an HTML
+  // attribute (escapeHtml() only escapes &/</> and is unsafe in attribute
+  // context; see docs/SECURITY_VULNERABILITY_AUDIT_2026-10-22.md finding C1).
+  list.querySelectorAll('button[data-idx]').forEach(btn => {
+    const idx = Number(btn.dataset.idx);
+    btn.addEventListener('click', () => openAnnotationDetail(conversations[idx].session_id));
+  });
+}
+
+async function openAnnotationDetail(sessionId) {
+  annotateSessionId = sessionId;
+  document.getElementById("annotateBackBtn").style.display = "inline-block";
+  const list = document.getElementById("annotateList");
+  list.innerHTML = '<div class="empty-state">جاري التحميل...</div>';
+
+  const res = await staffFetch(`${API}/staff/conversations/${encodeURIComponent(sessionId)}`);
+  if (!res.ok) {
+    if (res.status !== 401) list.innerHTML = '<div class="empty-state">فشل تحميل المحادثة.</div>';
+    return;
+  }
+  const { turns } = await res.json();
+  const intentOptions = Object.keys(INTENT_AR).map(k => `<option value="${k}">${escapeHtml(INTENT_AR[k])}</option>`).join("");
+
+  list.innerHTML = turns.map((t, idx) => {
+    const date = (t.created_at || "").replace("T", " ").slice(0, 16);
+    const currentLabel = t.corrected_intent
+      ? `مُصحح إلى: ${escapeHtml(INTENT_AR[t.corrected_intent] || t.corrected_intent)}`
+      : `التصنيف الأصلي: ${escapeHtml(INTENT_AR[t.intent] || t.intent || '—')} (tier ${escapeHtml(String(t.tier))}, ثقة ${t.confidence ?? '—'})`;
+    return `
+    <div class="ticket-card">
+      <div class="ticket-head" style="cursor:default">
+        <span class="ticket-msg">${escapeHtml(t.user_message)}</span>
+        <span class="ticket-time">${escapeHtml(date)}</span>
+      </div>
+      <div style="padding:0 1rem 0.75rem">
+        <div class="meta-row">رد المساعد: ${escapeHtml(t.bot_reply)}</div>
+        <div class="meta-row" id="status-${t.id}">${currentLabel}</div>
+        <div class="body-actions">
+          <select id="correct-${t.id}" class="note-input" style="flex:0 0 auto">${intentOptions}</select>
+          <button class="action-btn btn-save" data-idx="${idx}">تصحيح</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  // Same fix as showAnnotationList() above -- t.intent is fully patient-
+  // controlled (via the unauthenticated /feedback endpoint) and was
+  // previously interpolated into an onclick attribute with zero escaping.
+  list.querySelectorAll('button.btn-save[data-idx]').forEach(btn => {
+    const idx = Number(btn.dataset.idx);
+    btn.addEventListener('click', () => submitAnnotation(turns[idx].id, turns[idx].intent || ''));
+  });
+}
+
+async function submitAnnotation(chatFeedbackId, originalIntent, confirmDowngrade = false) {
+  const select = document.getElementById(`correct-${chatFeedbackId}`);
+  const correctedIntent = select.value;
+  const body = { chat_feedback_id: chatFeedbackId, corrected_intent: correctedIntent };
+  if (confirmDowngrade) body.confirm_downgrade = true;
+
+  const res = await staffFetch(`${API}/staff/annotations`, {
+    method:  "POST",
+    headers: { "Content-Type": "application/json" },
+    body:    JSON.stringify(body),
+  });
+  const data = await res.json();
+
+  if (!res.ok && data.requires_confirmation) {
+    if (confirm(`${data.error}\n\nهل تريد المتابعة؟`)) {
+      await submitAnnotation(chatFeedbackId, originalIntent, true);
+    }
+    return;
+  }
+  if (!res.ok) { if (res.status !== 401) alert(data.error || "فشل حفظ التصحيح."); return; }
+
+  const statusEl = document.getElementById(`status-${chatFeedbackId}`);
+  if (statusEl) statusEl.textContent = `مُصحح إلى: ${INTENT_AR[correctedIntent] || correctedIntent}`;
+}
+
+async function exportAnnotations(event) {
+  event.preventDefault();
+  // Not a plain window.open(url) — the export needs the Bearer auth header,
+  // and a token-in-URL would leak into browser history. Fetch authenticated,
+  // then trigger the download from the resulting blob instead.
+  const res = await staffFetch(`${API}/staff/annotations/export?format=csv`);
+  if (!res.ok) { if (res.status !== 401) alert("فشل تصدير البيانات."); return; }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "annotations_export.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+// ── Explainable-AI panel — POST /staff/explain (PLAN_PHASE4_FINAL.md,
+// 2026-09-22). Real model, no Gemini call — unaffected by the API quota. ──
+
+async function runExplain() {
+  const input = document.getElementById("explainInput");
+  const text = input.value.trim();
+  const result = document.getElementById("explainResult");
+  if (!text) {
+    // Found live (2026-10-16, 6-agent QA sweep, agent 4): this used to
+    // return here without touching `result` at all, so whatever the
+    // PREVIOUS analysis left on screen just sat there looking current —
+    // clicking "تحليل" on an empty input gave no feedback that nothing ran.
+    result.innerHTML = '<div class="empty-state">يرجى كتابة جملة أولاً.</div>';
+    return;
+  }
+
+  const btn = document.getElementById("explainBtn");
+  btn.disabled = true;
+  result.innerHTML = '<div class="empty-state">جاري التحليل...</div>';
+
+  try {
+    const res = await staffFetch(`${API}/staff/explain`, {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ text }),
+    });
+    if (!res.ok) {
+      if (res.status !== 401) {
+        const data = await res.json().catch(() => ({}));
+        result.innerHTML = `<div class="empty-state">${escapeHtml(data.error || 'فشل التحليل.')}</div>`;
+      }
+      return;
+    }
+    const data = await res.json();
+    renderExplainResult(data);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderExplainResult(data) {
+  const result = document.getElementById("explainResult");
+  const contentTokens = data.tokens.filter(t => t.token !== "[CLS]" && t.token !== "[SEP]");
+
+  const tokensHtml = contentTokens.map(t => {
+    const mag = Math.min(Math.abs(t.score), 1);
+    const opacity = (0.35 + mag * 0.65).toFixed(2);
+    const weight = mag > 0.5 ? "700" : "400";
+    const borderStyle = t.score >= 0 ? "solid" : "dashed";
+    const borderWidth = Math.max(1, Math.round(mag * 3));
+    return `<span title="${t.score}" style="opacity:${opacity}; font-weight:${weight}; ` +
+      `border-bottom:${borderWidth}px ${borderStyle} var(--fg); padding:0 0.1rem; margin:0 0.05rem; display:inline-block">` +
+      `${escapeHtml(t.token.replace(/^##/, ''))}</span>`;
+  }).join(" ");
+
+  result.innerHTML = `
+    <div class="ticket-card">
+      <div style="padding:1rem">
+        <div class="meta-row" style="margin-bottom:0.6rem">
+          التصنيف المتوقع: <strong>${escapeHtml(INTENT_AR[data.intent] || data.intent || '—')}</strong>
+          (ثقة ${(data.confidence * 100).toFixed(1)}%)
+        </div>
+        <div style="line-height:2.4; direction:rtl">${tokensHtml}</div>
+        <div class="meta-row" style="margin-top:0.8rem; font-size:0.78rem">
+          خط متصل تحت الكلمة = يدفع نحو هذا التصنيف · خط متقطع = يدفع ضده · كلما زادت السماكة والوضوح، زاد تأثير الكلمة.
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── Arabic analytics copilot — POST /staff/analytics/ask
+// (PLAN_PHASE4_FINAL.md, 2026-09-22). ───────────────────────────────────
+
+async function askAnalyticsCopilot() {
+  const input = document.getElementById("copilotInput");
+  const question = input.value.trim();
+  if (!question) return;
+
+  const btn = document.getElementById("copilotBtn");
+  const answerEl = document.getElementById("copilotAnswer");
+  btn.disabled = true;
+  answerEl.innerHTML = '<div class="empty-state">جاري البحث...</div>';
+
+  try {
+    const res = await staffFetch(`${API}/staff/analytics/ask`, {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ question }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      if (res.status !== 401) {
+        answerEl.innerHTML = `<div class="empty-state">${escapeHtml(data.error || 'تعذر معالجة السؤال.')}</div>`;
+      }
+      return;
+    }
+    answerEl.innerHTML = `<div class="ticket-card"><div style="padding:1rem; white-space:pre-line">${escapeHtml(data.answer)}</div></div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ── No-show risk classifier — GET /staff/bookings/no-show-risk,
+// PATCH /staff/bookings/<id>/outcome (PLAN_PHASE4_FINAL.md, 2026-09-22) ──
+
+async function loadNoShowRisk() {
+  const list = document.getElementById("noshowList");
+  list.innerHTML = '<div class="empty-state">جاري التحميل...</div>';
+  const res = await staffFetch(`${API}/staff/bookings/no-show-risk`);
+  if (!res.ok) {
+    if (res.status !== 401) list.innerHTML = '<div class="empty-state">فشل تحميل البيانات.</div>';
+    return;
+  }
+  const { bookings } = await res.json();
+  renderNoShowRisk(bookings);
+}
+
+function renderNoShowRisk(bookings) {
+  const list = document.getElementById("noshowList");
+  if (!bookings.length) {
+    list.innerHTML = '<div class="empty-state">لا توجد حجوزات قادمة بحاجة لتقييم.</div>';
+    return;
+  }
+  const sorted = [...bookings].sort((a, b) => b.no_show_risk - a.no_show_risk);
+  list.innerHTML = sorted.map(b => {
+    const pct = Math.round(b.no_show_risk * 100);
+    const level = pct >= 50 ? "مرتفع" : pct >= 25 ? "متوسط" : "منخفض";
+    return `
+    <div class="ticket-card">
+      <div class="ticket-head" style="cursor:default">
+        <span class="ticket-intent">[${level} ${pct}%]</span>
+        <span class="ticket-msg">${escapeHtml(b.doctor_name)} — ${escapeHtml(b.specialty)}</span>
+        <span class="ticket-time">${escapeHtml(b.preferred_day)} ${escapeHtml(b.preferred_date)} ${escapeHtml(b.preferred_time || '')}</span>
+      </div>
+      <div class="body-actions">
+        <button class="action-btn btn-save" onclick="recordBookingOutcome(${b.id}, false)">حضر</button>
+        <button class="action-btn btn-close" onclick="recordBookingOutcome(${b.id}, true)">لم يحضر</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function recordBookingOutcome(bookingId, noShow) {
+  const res = await staffFetch(`${API}/staff/bookings/${bookingId}/outcome`, {
+    method:  "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body:    JSON.stringify({ no_show: noShow }),
+  });
+  if (!res.ok) { if (res.status !== 401) alert("فشل تسجيل النتيجة."); return; }
+  loadNoShowRisk();
+}
+
+// ── Analytics view ────────────────────────────────────────────────────────
+
+const TIER_LABELS_FULL = { "0": "فوري", "1": "FAQ", "2": "AI Model", "3": "Gemini AI" };
+
+const INTENT_AR = {
+  book_appointment: "حجز موعد", cancel_appointment: "إلغاء موعد", check_booking: "الاستعلام عن حجز",
+  doctor_info: "معلومات طبيب", department_info: "معلومات قسم", lab_results: "نتائج تحاليل",
+  prescription_info: "معلومات وصفة", working_hours: "ساعات العمل", insurance_info: "معلومات تأمين",
+  billing_payment: "الفواتير والدفع", emergency: "طوارئ", patient_records: "سجلات المريض",
+  visitor_info: "معلومات الزوار", complaint: "شكوى", blood_donation: "التبرع بالدم",
+  wait_time: "وقت الانتظار", home_care: "رعاية منزلية", second_opinion: "رأي طبي ثاني",
+  greeting: "تحية", goodbye: "وداع", medication_refill: "إعادة صرف دواء",
+};
+
+let analyticsLoaded = false;
+
+let faqLoaded = false;
+
+function switchView(view) {
+  document.getElementById("tabTickets").classList.toggle("active", view === "tickets");
+  document.getElementById("tabAnalytics").classList.toggle("active", view === "analytics");
+  document.getElementById("tabSchedules").classList.toggle("active", view === "schedules");
+  document.getElementById("tabFaq").classList.toggle("active", view === "faq");
+  document.getElementById("tabAudit").classList.toggle("active", view === "audit");
+  document.getElementById("tabTriage").classList.toggle("active", view === "triage");
+  document.getElementById("tabRedTeam").classList.toggle("active", view === "redteam");
+  document.getElementById("tabAnnotate").classList.toggle("active", view === "annotate");
+  document.getElementById("tabExplain").classList.toggle("active", view === "explain");
+  document.getElementById("tabNoShow").classList.toggle("active", view === "noshow");
+  document.getElementById("ticketsView").style.display    = view === "tickets"    ? "block" : "none";
+  document.getElementById("analyticsView").style.display  = view === "analytics" ? "block" : "none";
+  document.getElementById("schedulesView").style.display  = view === "schedules" ? "block" : "none";
+  document.getElementById("faqView").style.display        = view === "faq"       ? "block" : "none";
+  document.getElementById("auditView").style.display      = view === "audit"     ? "block" : "none";
+  document.getElementById("triageView").style.display     = view === "triage"    ? "block" : "none";
+  document.getElementById("redteamView").style.display    = view === "redteam"   ? "block" : "none";
+  document.getElementById("annotateView").style.display   = view === "annotate"  ? "block" : "none";
+  document.getElementById("explainView").style.display    = view === "explain"   ? "block" : "none";
+  document.getElementById("noshowView").style.display     = view === "noshow"    ? "block" : "none";
+  if (view === "analytics" && !analyticsLoaded) loadAnalytics();
+  if (view === "schedules" && !schedulesLoaded) loadSchedules();
+  if (view === "faq" && !faqLoaded) loadFaq();
+  // Always re-fetch on switching to audit (not gated by auditLoaded like the
+  // others) — this is a live activity log, not static reference data like a
+  // doctor's schedule, so a stale first-load snapshot is more misleading
+  // here than the cost of one extra request per tab switch.
+  if (view === "audit") loadAuditLog();
+  if (view === "triage") loadTriageLog();
+  if (view === "annotate") showAnnotationList();
+  if (view === "noshow") loadNoShowRisk();
+}
+
+async function loadAnalytics() {
+  const res = await staffFetch(`${API}/staff/analytics`);
+  if (!res.ok) {
+    if (res.status !== 401) {
+      document.getElementById("analyticsContent").innerHTML = '<div class="empty-state">فشل تحميل التحليلات.</div>';
+    }
+    return;
+  }
+  analyticsLoaded = true;
+  renderAnalytics(await res.json());
+}
+
+function hbarChart(items, labelFn, countFn) {
+  if (!items.length) return '<div class="empty-state">لا توجد بيانات</div>';
+  const max = Math.max(1, ...items.map(countFn));
+  return items.map(it => {
+    const count = countFn(it);
+    const pct = Math.round((count / max) * 100);
+    return `
+      <div class="hbar-row">
+        <div class="hbar-label">${escapeHtml(labelFn(it))}</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%"></div></div>
+        <div class="hbar-count">${count}</div>
+      </div>`;
+  }).join("");
+}
+
+function vbarChart(items, labelFn, countFn) {
+  if (!items.length) return '<div class="empty-state">لا توجد بيانات</div>';
+  const max = Math.max(1, ...items.map(countFn));
+  return `<div class="vbars">` + items.map(it => {
+    const count = countFn(it);
+    const pct = Math.max(4, Math.round((count / max) * 100));
+    return `
+      <div class="vbar-col" title="${escapeHtml(labelFn(it))}: ${count}">
+        <div class="vbar" style="height:${pct}%"></div>
+        <div class="vbar-lbl">${escapeHtml(labelFn(it))}</div>
+      </div>`;
+  }).join("") + `</div>`;
+}
+
+function renderAnalytics(data) {
+  const totalConversations = data.tier_distribution.reduce((s, t) => s + t.count, 0);
+  const fb = data.feedback_summary;
+  const fbRated = fb.up + fb.down;
+  const fbRate = fbRated ? Math.round((fb.up / fbRated) * 100) : null;
+
+  const tierItems = data.tier_distribution.map(t => ({
+    label: TIER_LABELS_FULL[t.tier] || `Tier ${t.tier}`, count: t.count,
+  }));
+  const intentItems = data.intent_distribution.map(i => ({
+    label: INTENT_AR[i.intent] || i.intent, count: i.count,
+  }));
+  const dailyItems = data.daily_volume.map(d => ({
+    label: d.day.slice(5).split('-').reverse().join('/'), count: d.count,
+  }));
+  const hourlyItems = data.hourly_volume.map(h => ({
+    label: String(parseInt(h.hour, 10)), count: h.count,
+  }));
+  const bookingItems = data.bookings_summary.by_specialty.map(b => ({
+    label: b.specialty, count: b.count,
+  }));
+
+  const ticketStatusPills = Object.entries(data.tickets_summary.by_status)
+    .map(([status, count]) => `<span class="mini-pill">${escapeHtml(status)}: ${count}</span>`).join("") || "—";
+  const bookingStatusPills = Object.entries(data.bookings_summary.by_status)
+    .map(([status, count]) => `<span class="mini-pill">${escapeHtml(status)}: ${count}</span>`).join("") || "—";
+
+  const resolutionText = data.tickets_summary.avg_resolution_hours !== null
+    ? `${data.tickets_summary.avg_resolution_hours} ساعة`
+    : "لا توجد تذاكر مغلقة بعد";
+
+  document.getElementById("analyticsContent").innerHTML = `
+    <div class="stat-cards">
+      <div class="stat-card"><div class="num">${totalConversations}</div><div class="lbl">إجمالي المحادثات</div></div>
+      <div class="stat-card"><div class="num">${data.tickets_summary.total}</div><div class="lbl">إجمالي التذاكر</div></div>
+      <div class="stat-card"><div class="num">${data.bookings_summary.total}</div><div class="lbl">إجمالي الحجوزات</div></div>
+      <div class="stat-card"><div class="num">${fbRate !== null ? fbRate + '%' : '—'}</div><div class="lbl">رضا المستخدمين (${fbRated} تقييم)</div></div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="panel">
+        <h3>توزيع المستويات (Tiers)</h3>
+        ${hbarChart(tierItems, i => i.label, i => i.count)}
+      </div>
+      <div class="panel">
+        <h3>أكثر النوايا (Intents)</h3>
+        ${hbarChart(intentItems, i => i.label, i => i.count)}
+      </div>
+      <div class="panel">
+        <h3>حجم المحادثات — آخر 14 يوم</h3>
+        ${vbarChart(dailyItems, i => i.label, i => i.count)}
+      </div>
+      <div class="panel">
+        <h3>ساعات الذروة</h3>
+        ${vbarChart(hourlyItems, i => i.label, i => i.count)}
+      </div>
+      <div class="panel">
+        <h3>التذاكر</h3>
+        <div class="pill-row" style="margin-bottom:0.8rem">${ticketStatusPills}</div>
+        <div class="meta-row">متوسط زمن الإغلاق: ${resolutionText}</div>
+      </div>
+      <div class="panel">
+        <h3>الحجوزات حسب التخصص</h3>
+        ${hbarChart(bookingItems, i => i.label, i => i.count)}
+      </div>
+      <div class="panel">
+        <h3>حالة الحجوزات</h3>
+        <div class="pill-row">${bookingStatusPills}</div>
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
